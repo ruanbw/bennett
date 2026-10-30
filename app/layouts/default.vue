@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import { defineAsyncComponent } from 'vue'
 import Footer from './_components/Footer.vue'
 import Header from './_components/Header.vue'
-// 性能：背景动效按需异步加载，避免 pixi (830k) 阻塞首屏 LCP/INP
-const AntfuCanvasBackground = defineAsyncComponent(() => import('@/components/background/AntfuCanvasBackground.vue'))
+
 // SEO head generation based on nuxt-i18n.
 // https://i18n.nuxtjs.org/docs/guide/seo
 const route = useRoute()
@@ -38,18 +36,13 @@ const title = computed(() => {
       </template>
     </Head>
     <Body>
-      <section class="relative z-0 flex min-h-screen flex-col bg-background">
-        <ClientOnly>
-          <AntfuCanvasBackground />
-        </ClientOnly>
+      <div class="flex min-h-screen flex-col bg-background">
         <Header />
-        <main class="relative z-10 flex-1">
+        <main class="flex-1">
           <NuxtPage />
         </main>
         <Footer />
-      </section>
+      </div>
     </Body>
   </Html>
 </template>
-
-<style></style>

@@ -3,7 +3,7 @@ import type { TocLink } from '@nuxtjs/mdc'
 
 /**
  * 文章目录：桌面端作为右侧 sticky 栏，移动端折叠为顶部的 <details>。
- * 视觉沿用编辑排版风：小号大写标签 + 细左线 + 当前项高亮。
+ * 视觉：大写小标签 + 左侧细线（当前项换成朱砂），与正文的细线体系一致。
  */
 const props = defineProps<{
   links: TocLink[]
@@ -71,24 +71,20 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav
-    v-if="flat.length"
-    aria-label="目录"
-    class="border-l border-border pl-5 text-sm"
-  >
-    <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
+  <nav v-if="flat.length" aria-label="目录">
+    <p class="border-b border-border pb-3 text-label font-medium uppercase text-muted-foreground">
       目录
     </p>
-    <ul class="mt-4 space-y-2.5">
+    <ul class="mt-3">
       <li v-for="{ link, depth } in flat" :key="link.id">
         <a
           :href="`#${link.id}`"
-          class="block border-l-2 py-0.5 leading-snug transition-colors"
+          class="-ml-px block border-l py-1.5 leading-snug transition-colors"
           :class="[
-            depth > 2 ? 'pl-6 text-xs' : 'pl-0 text-[13px]',
+            depth > 2 ? 'pl-6 text-[0.8125rem]' : 'pl-3 text-small',
             activeId === link.id
-              ? '-ml-px border-foreground text-foreground'
-              : '-ml-px border-transparent text-muted-foreground hover:text-foreground',
+              ? 'border-brand text-foreground'
+              : 'border-transparent text-muted-foreground hover:text-foreground',
           ]"
           :aria-current="activeId === link.id ? 'location' : undefined"
           @click="activeId = link.id"

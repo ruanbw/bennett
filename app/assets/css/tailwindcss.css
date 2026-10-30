@@ -5,40 +5,60 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 编辑排版字体：Instrument Serif 用于展示级标题，DM Sans 用于正文与 UI。
-   定义在 @theme 之外，绕开上面 --font-* 的 Roboto 占位（font-serif 目前解析不到衬线体）。 */
-@utility font-display {
-  font-family: 'Instrument Serif', ui-serif, serif;
-}
+/* ══════════════════════════════════════════════════════════════
+   主题：技术刊物 · 纸墨（DESIGN.md 是这套令牌的说明书）
 
-@utility font-ui {
-  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-}
+   三层结构，改动时按顺序往下走：
+     1. 原始色  --paper-* / --ink-* / --rule-* / --brand-*
+     2. 语义角色 --background / --foreground / --muted ...（组件只认这一层）
+     3. 组件类  页面 class（bg-background、text-muted-foreground、border-border）
+   页面里不写死色值，也不绕过语义层直接用原始色。
+   ══════════════════════════════════════════════════════════════ */
 
-@layer base {
-  /* 站点已加载 DM Sans，统一正文族；中文按 fallback 走系统字体 */
-  body {
-    font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-  }
-}
-
-/* tailwindcss v4 字体配置 */
 @theme {
-  --font-display: "Roboto", "sans-serif";
-  --font-body: "Roboto", "sans-serif";
-  --font-mono: "Roboto", "sans-serif";
-  --font-sans: "Roboto", "sans-serif";
-  --font-serif: "Roboto", "sans-serif";
-  --font-mono: "Roboto", "sans-serif";
-  --font-sans: "Roboto", "sans-serif";
-  --font-serif: "Roboto", "sans-serif";
+  /* 字体：Instrument Serif 只做展示级标题，DM Sans 承担正文与 UI，
+     JetBrains Mono 只出现在代码与数字对齐处。中文标题按 fallback 落到宋体，
+     与衬线展示体同一气质。 */
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Songti SC", "Noto Serif SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 字号阶梯：全站只保留六档。页面标题用 display / title，
+     分区标题与日期用 label，正文尺寸由 .prose 统一。 */
+  --text-display: clamp(2.4rem, 7vw, 4.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(1.9rem, 4.6vw, 2.75rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.018em;
+  --text-heading: 1.375rem;
+  --text-heading--line-height: 1.35;
+  --text-subhead: 1.75rem;
+  --text-subhead--line-height: 1.25;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.16em;
+
+  /* 版心与节奏：一个页面只用一个版心，段间距只有一档 */
+  --container-page: 72rem;
+  --container-measure: 68ch;
+  --spacing-section: 7rem;
+  --spacing-block: 3rem;
+
+  /* 线性缓动：纸张翻动的观感，不用弹性回弹 */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: calc(var(--radius) - 1px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -54,9 +74,19 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+
+  /* 主题自有语义色 */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-rule: var(--rule);
+  --color-faint: var(--ink-3);
+  --color-rule-strong: var(--rule-strong);
+  --color-highlight: var(--highlight);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -73,83 +103,267 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* ── 1. 原始色：暖纸与墨 ───────────────────────────────── */
+  --paper-0: oklch(0.987 0.003 95); /* 页面底：暖白纸，不用纯白 */
+  --paper-1: oklch(0.973 0.004 93); /* 浮起面：卡片、弹层、目录栏 */
+  --paper-2: oklch(0.953 0.005 90); /* 下沉面：代码块、行内码、按钮底 */
+  --ink-1: oklch(0.205 0.012 75); /* 标题与正文，铜版墨 */
+  --ink-2: oklch(0.44 0.012 78); /* 次要文字：摘要、说明、导航 */
+  --ink-3: oklch(0.585 0.011 80); /* 仅限标签、占位、装饰性编号 */
+  --rule: oklch(0.9 0.006 88); /* 排版细线 */
+  --rule-strong: oklch(0.74 0.008 85);
+  --brand-ink: oklch(0.5 0.16 32); /* 朱砂：全站唯一强调色 */
+  --brand-wash: oklch(0.5 0.16 32 / 0.12);
+
+  /* ── 2. 语义角色 ───────────────────────────────────────── */
+  --radius: 0.375rem;
+  --background: var(--paper-0);
+  --foreground: var(--ink-1);
+  --card: var(--paper-1);
+  --card-foreground: var(--ink-1);
+  --popover: var(--paper-1);
+  --popover-foreground: var(--ink-1);
+  --primary: var(--ink-1);
+  --primary-foreground: var(--paper-0);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink-1);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-2);
+  --accent: var(--paper-2);
+  --accent-foreground: var(--ink-1);
+  --brand: var(--brand-ink);
+  --brand-foreground: var(--paper-0);
+  --highlight: var(--brand-wash);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--paper-0);
+  --border: var(--rule);
+  --input: var(--rule-strong);
+  --ring: var(--brand-ink);
+
+  --chart-1: oklch(0.55 0.14 32);
+  --chart-2: oklch(0.55 0.09 190);
+  --chart-3: oklch(0.62 0.1 130);
+  --chart-4: oklch(0.72 0.12 85);
+  --chart-5: oklch(0.5 0.04 250);
+
+  --sidebar: var(--paper-1);
+  --sidebar-foreground: var(--ink-1);
+  --sidebar-primary: var(--ink-1);
+  --sidebar-primary-foreground: var(--paper-0);
+  --sidebar-accent: var(--paper-2);
+  --sidebar-accent-foreground: var(--ink-1);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--brand-ink);
+
+  /* 3. 动效：三档时长，一种缓动 */
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 700ms;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* 暗色不是把亮色反相：纸变成暖炭，墨变成暖白，朱砂提亮以保住对比度 */
+  --paper-0: oklch(0.168 0.006 75);
+  --paper-1: oklch(0.205 0.007 76);
+  --paper-2: oklch(0.24 0.008 78);
+  --ink-1: oklch(0.925 0.006 90);
+  --ink-2: oklch(0.745 0.008 86);
+  --ink-3: oklch(0.62 0.008 82);
+  --rule: oklch(0.315 0.008 78);
+  --rule-strong: oklch(0.45 0.009 78);
+  --brand-ink: oklch(0.735 0.135 34);
+  --brand-wash: oklch(0.735 0.135 34 / 0.18);
+
+  --destructive: oklch(0.68 0.17 25);
+
+  --chart-1: oklch(0.735 0.135 34);
+  --chart-2: oklch(0.74 0.09 190);
+  --chart-3: oklch(0.76 0.1 130);
+  --chart-4: oklch(0.8 0.11 85);
+  --chart-5: oklch(0.68 0.04 250);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-foreground antialiased;
+    caret-color: var(--brand);
+  }
+
+  html {
+    scrollbar-color: var(--rule-strong) var(--background);
+    scrollbar-width: thin;
+  }
+
+  /* 代码与数字：等宽只在真代码里出现，正文永远用正文族 */
+  :where(code, kbd, samp, pre) {
+    font-family: var(--font-mono);
+    font-feature-settings: "liga" 0;
+  }
+
+  ::selection {
+    background: var(--highlight);
+    color: var(--foreground);
+  }
+
+  mark {
+    background: var(--highlight);
+    color: inherit;
+    padding-inline: 0.15em;
   }
 }
 
+/* ══════════════════════════════════════════════════════════════
+   正文排版（博客与项目详情共用一套）
+
+   排版插件的默认色是 Tailwind 自带的中性灰，这里全部换成本主题令牌；
+   暗色不再靠 prose-invert 另开一套色，令牌本身会翻转，所以 invert 变量
+   跟亮色指向同一组值。
+   ══════════════════════════════════════════════════════════════ */
+.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--ink-2);
+  --tw-prose-links: var(--brand);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--ink-3);
+  --tw-prose-bullets: var(--rule-strong);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--brand);
+  --tw-prose-captions: var(--ink-2);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--paper-2);
+  --tw-prose-th-borders: var(--rule-strong);
+  --tw-prose-td-borders: var(--border);
+
+  --tw-prose-invert-body: var(--foreground);
+  --tw-prose-invert-headings: var(--foreground);
+  --tw-prose-invert-lead: var(--ink-2);
+  --tw-prose-invert-links: var(--brand);
+  --tw-prose-invert-bold: var(--foreground);
+  --tw-prose-invert-counters: var(--ink-3);
+  --tw-prose-invert-bullets: var(--rule-strong);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--foreground);
+  --tw-prose-invert-quote-borders: var(--brand);
+  --tw-prose-invert-captions: var(--ink-2);
+  --tw-prose-invert-code: var(--foreground);
+  --tw-prose-invert-pre-code: var(--foreground);
+  --tw-prose-invert-pre-bg: var(--paper-2);
+  --tw-prose-invert-th-borders: var(--rule-strong);
+  --tw-prose-invert-td-borders: var(--border);
+
+  font-size: var(--text-body);
+  line-height: 1.8;
+}
+
+/* 正文标题也走展示体，与页面标题同一气质 */
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.prose :where(h2) {
+  font-size: var(--text-subhead);
+  line-height: 1.25;
+  margin-top: 2.6em;
+}
+
+.prose :where(h3) {
+  font-size: var(--text-heading);
+  line-height: 1.3;
+}
+
+/* MDC 会在标题里生成锚点链接：标题颜色必须跟正文标题一致，不能被链接色染成朱砂 */
+.prose :where(h1, h2, h3, h4, h5, h6) a,
+.prose :where(h1, h2, h3, h4, h5, h6) a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 链接用朱砂 + 一条随字走的细下划线，不靠颜色加粗加亮 */
+.prose :where(a) {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in oklch, var(--brand) 45%, transparent);
+  font-weight: inherit;
+}
+
+.prose :where(a:hover) {
+  text-decoration-color: currentColor;
+}
+
+.prose :where(code):not(:where(pre *)) {
+  background: var(--paper-2);
+  border-radius: var(--radius-sm);
+  padding: 0.16em 0.36em;
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+.prose :where(code):not(:where(pre *))::before,
+.prose :where(code):not(:where(pre *))::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* 引用不做斜体（中文斜体是伪斜），也不用彩色左侧粗线：
+   一条上方细线加留白，是刊物里拉版引文的做法。 */
+.prose :where(blockquote) {
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  font-style: normal;
+  color: var(--foreground);
+  border: 0;
+  border-top: 1px solid var(--border);
+  padding: 1.2em 0 0;
+  margin-inline: 0;
+}
+
+.prose :where(blockquote) > p:first-child {
+  margin-top: 0;
+}
+
+.prose :where(blockquote p:first-of-type)::before,
+.prose :where(blockquote p:last-of-type)::after {
+  content: none;
+}
+
+.prose :where(img, video) {
+  border-radius: 0;
+}
+
+.prose :where(figcaption) {
+  font-size: var(--text-small);
+}
+
+.prose :where(table) {
+  font-size: var(--text-small);
+}
+
+.prose :where(th) {
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   暗色切换的圆形扩散动画（View Transitions）
+   ══════════════════════════════════════════════════════════════ */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -163,4 +377,3 @@
 .dark::view-transition-new(root) {
   z-index: 1;
 }
-

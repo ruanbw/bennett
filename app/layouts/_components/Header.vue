@@ -1,58 +1,54 @@
 <script setup lang="ts">
-import { Book, FolderOpen } from '@lucide/vue'
-
-// const isDark = useDark()
+/**
+ * 页眉：刊物刊头。左侧头像 + 名字 + 一句定位，右侧文字导航与主题切换。
+ * 不用图标按钮承担导航——图标没有可读的名字，也撑不起「刊物」这个形态。
+ */
+const navs = [
+  { name: '作品', href: '/projects' },
+  { name: '写作', href: '/blogs' },
+]
 </script>
 
 <template>
-  <header class="flex justify-between min-h-16 items-center px-4">
-    <!-- 网站标题、头像 -->
-    <NuxtLink to="/" class="transition-colors" aria-label="首页">
-      <NuxtImg
-        src="/avatar.jpg"
-        alt="Bennett"
-        width="36"
-        height="36"
-        sizes="36px"
-        densities="1x 2x"
-        quality="80"
-        format="webp"
-        preload
-        fetchpriority="high"
-        decoding="async"
-        class="h-9 w-9 rounded-full object-cover ring-1 ring-black/5 dark:ring-white/10"
-      />
-    </NuxtLink>
-
-    <!-- 导航栏 -->
-    <!-- <nav class="mx-auto">
-      <NuxtLink v-for="nav in navs" :key="nav.href" :to="nav.href"
-        class="rounded-md px-3 py-2 text-muted-foreground transition-colors hover:text-foreground"
-        active-class="text-foreground">
-        {{ nav.name }}
+  <header class="border-b border-border">
+    <PageContainer class="flex min-h-18 items-center justify-between gap-6">
+      <NuxtLink to="/" class="flex shrink-0 items-center gap-3" aria-label="首页">
+        <NuxtImg
+          src="/avatar.jpg"
+          alt="Bennett"
+          width="34"
+          height="34"
+          sizes="34px"
+          densities="1x 2x"
+          quality="80"
+          format="webp"
+          preload
+          fetchpriority="high"
+          decoding="async"
+          class="size-[34px] rounded-full object-cover ring-1 ring-border"
+        />
+        <span class="font-display text-lg leading-none">Bennett</span>
+        <span class="hidden text-small text-muted-foreground sm:inline">前端工程 · 记录</span>
       </NuxtLink>
-    </nav> -->
 
-    <!-- 其他功能按钮 -->
-    <div class="flex items-center gap-2">
-      <nav class="flex items-center gap-2">
+      <nav class="flex items-center gap-1" aria-label="主导航">
         <NuxtLink
-          to="/projects"
-          class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
-          aria-label="项目"
+          v-for="nav in navs"
+          :key="nav.href"
+          :to="nav.href"
+          class="rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          active-class="text-foreground"
         >
-          <FolderOpen class="size-4" />
+          {{ nav.name }}
         </NuxtLink>
-        <NuxtLink
-          to="/blogs"
-          class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground"
-          aria-label="博客"
-        >
-          <Book class="size-4" />
-        </NuxtLink>
+        <a
+          href="https://github.com/ruanbw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+        >GitHub</a>
+        <ThemeToggle />
       </nav>
-
-      <ThemeToggle />
-    </div>
+    </PageContainer>
   </header>
 </template>

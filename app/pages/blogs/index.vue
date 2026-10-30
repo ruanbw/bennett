@@ -12,7 +12,7 @@ useSeoMeta({
   ogTitle: '博客 | Bennett',
   ogDescription: 'Bennett 的博客列表，分享前端工程化、Vue/Nuxt 实战、SSR 与性能优化心得，记录开源项目与开发体验的思考。',
   twitterTitle: '博客 | Bennett',
-  twitterDescription: 'Bennett 的博客列表，分享前端工程化、Vue/Nuxt 实战、SSR 与性能优化心得，记录开源项目与开发体验的思考。',
+  twitterDescription: '博客 | Bennett',
 })
 
 useHead({
@@ -29,7 +29,9 @@ const postsByYear = computed(() => {
   const list = posts.value ?? []
   const map = new Map<number, BlogListItem[]>()
   for (const post of list) {
-    const y = new Date(post.date as string | Date).getUTCFullYear()
+    const date = new Date(post.date as string | Date)
+    // 分组用 UTC 年，避免时区把跨年文章分到不同年份
+    const y = date.getUTCFullYear()
     const arr = map.get(y)
     if (arr)
       arr.push(post)
@@ -38,73 +40,90 @@ const postsByYear = computed(() => {
   }
   return [...map.entries()].sort((a, b) => b[0] - a[0])
 })
+
+/** 年份已经在分区标题上，条目里只留月日 */
+function monthDay(v: string | Date | number) {
+  const d = new Date(v)
+  if (Number.isNaN(d.getTime()))
+    return ''
+  return `${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`
+}
+
+const latest = computed(() => {
+  const first = posts.value?.[0]
+  return first ? formatDate(first.date as string | Date) : ''
+})
 </script>
 
 <template>
   <PageContainer>
-    <!-- 页首：与首页同构 -->
-    <header class="grid gap-8 border-b border-border pb-12 pt-14 sm:pb-16 sm:pt-24 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-8">
-        <h1
-          class="font-display text-balance text-[clamp(2.4rem,7vw,4.5rem)] leading-[0.95] tracking-[-0.02em]"
-        >
-          Writing <span class="italic text-muted-foreground">notes.</span>
-        </h1>
-        <p class="mt-6 max-w-[46ch] text-[15px] leading-relaxed text-muted-foreground">
-          前端工程化、Vue/Nuxt SSR、性能优化与开发者体验的实践记录。
+    <header class="pt-14 sm:pt-22">
+      <h1 class="font-display text-display text-balance">
+        写作
+      </h1>
+      <div class="mt-7 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <p class="max-w-[50ch] text-body text-muted-foreground lg:col-span-8">
+          前端工程化、Vue/Nuxt SSR、性能优化与开发者体验的实践记录。尽量写清结论怎么来的，而不只是结论。
         </p>
+        <dl class="grid gap-5 border-t border-border pt-5 lg:col-span-4 lg:content-end lg:justify-items-end lg:border-t-0 lg:pt-0 lg:text-right">
+          <div>
+            <dt class="text-label uppercase text-muted-foreground">
+              篇数
+            </dt>
+            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+              {{ posts?.length || 0 }}
+            </dd>
+          </div>
+          <div v-if="latest">
+            <dt class="text-label uppercase text-muted-foreground">
+              最近更新
+            </dt>
+            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+              {{ latest }}
+            </dd>
+          </div>
+        </dl>
       </div>
-      <dl class="flex flex-row gap-10 lg:col-span-4 lg:justify-end lg:text-right">
-        <div>
-          <dt class="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
-            Entries
-          </dt>
-          <dd
-            class="mt-1.5 font-display text-2xl tabular-nums"
-          >
-            {{ posts?.length || 0 }}
-          </dd>
-        </div>
-      </dl>
     </header>
 
-    <p v-if="!posts?.length" class="pt-16 text-sm text-muted-foreground">
+    <p v-if="!posts?.length" class="py-16 text-small text-muted-foreground">
       {{ $t('pages.blog.empty') }}
     </p>
 
-    <div v-else class="pt-4">
+    <template v-else>
       <section
         v-for="([year, items], i) in postsByYear"
         :key="year"
-        :class="i ? 'mt-16 sm:mt-20' : 'mt-12'"
+        class="pb-12"
+        :class="i ? 'pt-4' : 'pt-12'"
       >
-        <SectionHeading :index="String(i + 1).padStart(2, '0')" :title="String(year)" :label="`${year} 年`" />
+        <SectionHeading :title="String(year)" :label="`${year} 年`">
+          <span class="text-[0.75rem] text-faint">{{ items.length }} 篇</span>
+        </SectionHeading>
 
-        <ul class="mt-2">
+        <ul>
           <li
             v-for="post in items"
             :key="post.path"
-            class="border-b border-border/70 last:border-b-0"
+            class="border-b border-border last:border-b-0"
           >
             <NuxtLink
               :to="post.path"
-              class="group grid gap-1 py-7 transition-opacity hover:opacity-100 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:opacity-85"
+              class="group grid gap-1 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-7"
             >
               <time
                 :datetime="new Date(post.date as string | Date).toISOString()"
-                class="text-xs tabular-nums text-muted-foreground sm:col-span-2"
+                class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
               >
-                {{ formatDate(post.date as string | Date) }}
+                {{ monthDay(post.date as string | Date) }}
               </time>
               <div class="sm:col-span-10">
-                <h3
-                  class="font-display text-[26px] leading-snug"
-                >
+                <h3 class="font-display text-heading leading-snug transition-colors group-hover:text-brand">
                   {{ post.title }}
                 </h3>
                 <p
                   v-if="post.description"
-                  class="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-muted-foreground"
+                  class="mt-1.5 max-w-[62ch] text-small text-muted-foreground"
                 >
                   {{ post.description }}
                 </p>
@@ -113,8 +132,6 @@ const postsByYear = computed(() => {
           </li>
         </ul>
       </section>
-    </div>
-
-    <div class="h-20 sm:h-28" />
+    </template>
   </PageContainer>
 </template>

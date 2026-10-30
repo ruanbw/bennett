@@ -41,27 +41,57 @@ watch(
 </script>
 
 <template>
-  <footer class="p-4">
-    <div class="flex flex-col items-center justify-center gap-1.5 border-t border-border/80 pt-4 text-center text-sm text-muted-foreground">
-      <ClientOnly>
-        <div class="flex flex-wrap items-center justify-center text-xs text-muted-foreground/80">
+  <footer class="mt-12 border-t border-border pt-14 pb-10">
+    <PageContainer>
+      <!-- 页脚是一次收尾，不是站点地图：名字回到整幅宽度 -->
+      <p class="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.95] tracking-[-0.03em]">
+        Bennett
+      </p>
+
+      <div class="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-[1fr_auto] sm:items-start">
+        <nav class="flex flex-wrap gap-x-5 gap-y-2 text-small" aria-label="页脚导航">
+          <NuxtLink to="/projects" class="text-muted-foreground transition-colors hover:text-foreground">
+            作品
+          </NuxtLink>
+          <NuxtLink to="/blogs" class="text-muted-foreground transition-colors hover:text-foreground">
+            写作
+          </NuxtLink>
+          <a
+            href="https://github.com/ruanbw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted-foreground transition-colors hover:text-foreground"
+          >GitHub</a>
+          <a
+            href="https://www.npmjs.com/~ruanbw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-muted-foreground transition-colors hover:text-foreground"
+          >npm</a>
+          <NuxtLink to="/demos/components" class="text-muted-foreground transition-colors hover:text-foreground">
+            组件演示
+          </NuxtLink>
+        </nav>
+        <p class="max-w-[26ch] text-small text-muted-foreground">
+          前端工程化、SSR 与性能优化。写代码，也写清楚为什么这么写。
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-[0.75rem] text-muted-foreground">
+        <ClientOnly>
           <span id="busuanzi_container_site_pv" style="display: none;">
             总访问量
-            <span id="busuanzi_value_site_pv" class="ml-1 font-medium tabular-nums text-foreground">--</span>
-            <span class="ml-0.5">次</span>
+            <span id="busuanzi_value_site_pv" class="tabular-nums text-foreground">--</span>
+            次
           </span>
-          <span
-            id="busuanzi_container_site_uv"
-            style="display: none;"
-            class="before:mx-2 before:text-muted-foreground/40 before:content-['·']"
-          >
+          <span id="busuanzi_container_site_uv" style="display: none;">
             总访客数
-            <span id="busuanzi_value_site_uv" class="ml-1 font-medium tabular-nums text-foreground">--</span>
-            <span class="ml-0.5">人</span>
+            <span id="busuanzi_value_site_uv" class="tabular-nums text-foreground">--</span>
+            人
           </span>
-        </div>
-      </ClientOnly>
-      <p>Copyright © 2026 Bennett</p>
-    </div>
+        </ClientOnly>
+        <span>© 2026 Bennett</span>
+      </div>
+    </PageContainer>
   </footer>
 </template>

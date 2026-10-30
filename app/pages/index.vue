@@ -141,80 +141,82 @@ const statsUpdated = computed(() => {
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-5 sm:px-8">
-    <!-- ══ Hero：纯排版，无卡片无边框 ══ -->
-    <section class="border-b border-border pb-16 pt-14 sm:pb-24 sm:pt-24">
-      <div class="rise rise-1 flex items-center gap-2.5">
-        <span class="relative flex size-2" aria-hidden="true">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/60 motion-reduce:animate-none" />
-          <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
-        </span>
-        <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">Available for work</span>
-      </div>
-
-      <div class="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
+  <PageContainer>
+    <!-- ══ 首屏：纯排版，无卡片无边框 ══ -->
+    <section class="pt-14 pb-12 sm:pt-22 sm:pb-16">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
         <div class="lg:col-span-8">
-          <h1
-            class="rise rise-2 font-display text-balance text-[clamp(2.6rem,8.5vw,5.25rem)] leading-[1.04] tracking-[-0.02em] sm:leading-[0.92]"
-          >
-            造好用的产品，<br>
-            <span class="italic text-muted-foreground">写清楚的博客。</span>
+          <h1 class="rise rise-1 font-display text-display text-balance">
+            造好用的产品，<br>写清楚的博客。
           </h1>
-          <p class="rise rise-3 mt-8 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
-            前端工程化、Vue/Nuxt SSR 与性能优化。做过视频点播平台、Telegram Bot
-            工具链和知识库系统，也把踩过的坑写成了文章。
+          <p class="rise rise-2 mt-7 max-w-[50ch] text-body text-muted-foreground">
+            前端工程化、Vue/Nuxt SSR 与性能优化。做过视频点播平台、Telegram Bot 工具链和 AI 对话平台，也把踩过的坑写成了文章。
           </p>
 
-          <div class="rise rise-4 mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
+          <div class="rise rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
             <NuxtLink
               to="/projects"
-              class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground"
+              class="group inline-flex items-center gap-1.5 text-small font-medium text-foreground"
             >
-              <span class="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-foreground">查看作品</span>
-              <Icon name="carbon:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <span class="border-b border-rule-strong pb-0.5 transition-colors group-hover:border-foreground">查看作品</span>
+              <Icon
+                name="carbon:arrow-right"
+                class="size-4 transition-transform duration-300 ease-editorial group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </NuxtLink>
-            <NuxtLink to="/blogs" class="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-              <span class="border-b border-foreground/30 pb-0.5 transition-colors group-hover:border-foreground">写点东西</span>
-              <Icon name="carbon:arrow-right" class="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            <NuxtLink
+              to="/blogs"
+              class="group inline-flex items-center gap-1.5 text-small font-medium text-foreground"
+            >
+              <span class="border-b border-rule-strong pb-0.5 transition-colors group-hover:border-foreground">写点东西</span>
+              <Icon
+                name="carbon:arrow-right"
+                class="size-4 transition-transform duration-300 ease-editorial group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </NuxtLink>
             <a
               href="https://github.com/ruanbw"
               target="_blank"
               rel="noopener noreferrer"
-              class="group inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              class="text-small text-muted-foreground transition-colors hover:text-foreground"
             >
-              <span class="border-b border-muted-foreground/30 pb-0.5 transition-colors group-hover:border-foreground">GitHub</span>
-              <Icon name="carbon:arrow-up-right" class="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              GitHub ↗
             </a>
           </div>
         </div>
 
-        <!-- 右侧竖排 meta，替代原来的 Explore 卡片 -->
-        <dl class="rise rise-4 flex flex-col gap-5 text-sm lg:col-span-4 lg:items-end lg:text-right">
+        <dl class="rise rise-3 grid gap-5 border-t border-border pt-5 lg:col-span-4 lg:content-end lg:justify-items-end lg:border-t-0 lg:pt-0 lg:text-right">
           <div>
-            <dt class="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              Based in
+            <dt class="text-label uppercase text-muted-foreground">
+              所在地
             </dt>
-            <dd class="mt-1.5 text-foreground">
-              {{ ghProfile?.location || 'China' }}
+            <dd class="mt-1 text-[0.9375rem]">
+              {{ ghProfile?.location || '中国 · 远程' }}
             </dd>
           </div>
           <div>
-            <dt class="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              Stack
+            <dt class="text-label uppercase text-muted-foreground">
+              技术栈
             </dt>
-            <dd class="mt-1.5 text-foreground">
+            <dd class="mt-1 text-[0.9375rem]">
               {{ topLanguages || 'TypeScript · Vue · Nuxt' }}
             </dd>
           </div>
           <div>
-            <dt class="text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
-              Also on
+            <dt class="text-label uppercase text-muted-foreground">
+              也在
             </dt>
-            <dd class="mt-1.5 flex gap-4 lg:justify-end">
-              <a href="https://www.npmjs.com/~ruanbw" target="_blank" rel="noopener noreferrer" class="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground">npm</a>
-              <NuxtLink to="/demos/components" class="text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground">
-                demos
+            <dd class="mt-1 flex gap-3 text-[0.9375rem] lg:justify-end">
+              <a
+                href="https://www.npmjs.com/~ruanbw"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-muted-foreground transition-colors hover:text-foreground"
+              >npm</a>
+              <NuxtLink to="/demos/components" class="text-muted-foreground transition-colors hover:text-foreground">
+                组件演示
               </NuxtLink>
             </dd>
           </div>
@@ -223,140 +225,155 @@ const statsUpdated = computed(() => {
     </section>
 
     <!-- ══ 01 作品 ══ -->
-    <section aria-labelledby="section-work">
-      <div class="pt-16 sm:pt-20">
-        <SectionHeading id="section-work" index="01" title="Selected work">
-          <NuxtLink to="/projects" class="group inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground">
-            全部项目
-            <Icon name="carbon:arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </NuxtLink>
-        </SectionHeading>
-      </div>
+    <section aria-labelledby="section-work" class="py-12 sm:py-16">
+      <SectionHeading id="section-work" title="精选作品">
+        <NuxtLink
+          to="/projects"
+          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          全部项目 →
+        </NuxtLink>
+      </SectionHeading>
 
-      <div v-if="projects?.length" class="grid gap-x-8 gap-y-12 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-if="projects?.length" class="grid gap-x-8 gap-y-10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
         <ProjectEntry
           v-for="project in projects"
           :key="project.path"
           :project="project"
         />
       </div>
-      <p v-else class="pt-10 text-sm text-muted-foreground">
+      <p v-else class="pt-10 text-small text-muted-foreground">
         暂无项目。
       </p>
     </section>
 
     <!-- ══ 02 写作 ══ -->
-    <section aria-labelledby="section-writing" class="mt-20 sm:mt-28">
-      <SectionHeading id="section-writing" index="02" title="Writing">
-        <NuxtLink to="/blogs" class="group inline-flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground">
-          全部文章
-          <Icon name="carbon:arrow-right" class="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+    <section aria-labelledby="section-writing" class="py-12 sm:py-16">
+      <SectionHeading id="section-writing" title="写作">
+        <NuxtLink
+          to="/blogs"
+          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          全部文章 →
         </NuxtLink>
       </SectionHeading>
 
-      <ul v-if="recentPosts?.length" class="mt-2">
-        <li v-for="post in recentPosts" :key="post.path" class="border-b border-border/70 last:border-b-0">
+      <ul v-if="recentPosts?.length">
+        <li
+          v-for="post in recentPosts"
+          :key="post.path"
+          class="border-b border-border last:border-b-0"
+        >
           <NuxtLink
             :to="post.path"
-            class="group grid gap-1 py-7 transition-opacity hover:opacity-100 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:opacity-85"
+            class="group grid gap-1 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-7"
           >
-            <time :datetime="new Date(post.date as any).toISOString()" class="text-xs tabular-nums text-muted-foreground sm:col-span-2">
+            <time
+              :datetime="new Date(post.date as any).toISOString()"
+              class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
+            >
               {{ formatDate(post.date as any) }}
             </time>
             <div class="sm:col-span-10">
-              <h3 class="font-display text-[26px] leading-snug">
+              <h3 class="font-display text-heading leading-snug transition-colors group-hover:text-brand">
                 {{ post.title }}
               </h3>
-              <p v-if="post.description" class="mt-1.5 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
+              <p v-if="post.description" class="mt-1.5 max-w-[62ch] text-small text-muted-foreground">
                 {{ post.description }}
               </p>
             </div>
           </NuxtLink>
         </li>
       </ul>
-      <p v-else class="pt-10 text-sm text-muted-foreground">
+      <p v-else class="pt-10 text-small text-muted-foreground">
         暂无文章。
       </p>
     </section>
 
     <!-- ══ 03 开源 ══ -->
-    <section aria-labelledby="section-oss" class="mt-20 pb-20 sm:mt-28 sm:pb-28">
-      <SectionHeading id="section-oss" index="03" title="Open source" />
+    <section aria-labelledby="section-oss" class="py-12 sm:py-16">
+      <SectionHeading id="section-oss" title="开源">
+        <a
+          href="https://github.com/ruanbw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+        >GitHub ↗</a>
+      </SectionHeading>
 
-      <div class="flex flex-col gap-8 pt-8 sm:flex-row sm:items-start sm:justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-6 pt-10">
         <div class="flex items-center gap-4">
           <NuxtImg
             v-if="ghProfile?.avatarUrl"
             :src="ghProfile.avatarUrl"
             :alt="`${ghProfile.login} 的 GitHub 头像`"
-            width="56"
-            height="56"
-            sizes="56px"
+            width="46"
+            height="46"
+            sizes="46px"
             densities="1x 2x"
             quality="80"
             format="webp"
             loading="lazy"
             decoding="async"
-            class="size-14 rounded-full object-cover"
+            class="size-[46px] rounded-full object-cover ring-1 ring-border"
           />
-          <div v-else class="size-14 rounded-full bg-muted" />
+          <div v-else class="size-[46px] rounded-full bg-muted" />
           <div class="min-w-0">
-            <p class="font-display truncate text-[22px] leading-tight">
+            <p class="font-display text-[1.25rem] leading-tight">
               {{ ghProfile?.name || 'Bennett' }}
             </p>
             <a
               :href="ghProfile?.profileUrl || 'https://github.com/ruanbw'"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-sm text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+              class="text-small text-muted-foreground transition-colors hover:text-foreground"
             >@{{ ghProfile?.login || 'ruanbw' }}</a>
           </div>
         </div>
 
-        <!-- 一行式指标，取代原来的两大统计卡片 -->
-        <dl class="flex flex-wrap gap-x-10 gap-y-5 sm:justify-end">
-          <div class="min-w-24">
-            <dt class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
-              <Icon name="carbon:star-filled" class="size-3 text-amber-500" aria-hidden="true" />Stars
+        <dl class="ml-auto flex flex-wrap justify-end gap-x-10 gap-y-5">
+          <div class="grid gap-1">
+            <dt class="text-[0.75rem] text-faint">
+              Stars
             </dt>
-            <dd class="mt-1.5 font-display text-2xl tabular-nums">
+            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
               {{ ghStars ? fmtInt(ghStars.totalStars) : '—' }}
             </dd>
           </div>
-          <div class="min-w-24">
-            <dt class="flex items-center gap-1.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
-              <Icon name="carbon:download" class="size-3" aria-hidden="true" />NPM 下载
+          <div class="grid gap-1">
+            <dt class="text-[0.75rem] text-faint">
+              NPM 下载
             </dt>
-            <dd class="mt-1.5 font-display text-2xl tabular-nums">
+            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
               {{ npmStats ? fmtCompact(npmStats.totals.total) : '—' }}
             </dd>
           </div>
-          <div class="min-w-20">
-            <dt class="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
+          <div class="grid gap-1">
+            <dt class="text-[0.75rem] text-faint">
               公开包
             </dt>
-            <dd class="mt-1.5 font-display text-2xl tabular-nums">
+            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
               {{ npmStats ? fmtInt(npmStats.totals.packageCount) : '—' }}
             </dd>
           </div>
-          <div class="min-w-20">
-            <dt class="text-[11px] uppercase tracking-[0.14em] text-muted-foreground/70">
+          <div class="grid gap-1">
+            <dt class="text-[0.75rem] text-faint">
               仓库
             </dt>
-            <dd class="mt-1.5 font-display text-2xl tabular-nums">
+            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
               {{ ghProfile ? fmtInt(ghProfile.publicRepos) : '—' }}
             </dd>
           </div>
         </dl>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border/70 pt-5 text-[11px] text-muted-foreground/80">
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-[0.75rem] text-faint">
         <p>
           仅统计公开仓库，fork 不计入<span v-if="statsUpdated"> · 数据缓存每小时更新</span>
         </p>
         <button
           type="button"
-          class="group inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
+          class="group inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
           @click="refreshAll"
         >
           <Icon
@@ -369,7 +386,7 @@ const statsUpdated = computed(() => {
         </button>
       </div>
     </section>
-  </div>
+  </PageContainer>
 </template>
 
 <style scoped>
@@ -387,13 +404,12 @@ const statsUpdated = computed(() => {
 }
 
 .rise {
-  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation: rise var(--duration-slow) var(--ease-editorial) backwards;
 }
 
-.rise-1 { animation-delay: 0.05s; }
-.rise-2 { animation-delay: 0.15s; }
-.rise-3 { animation-delay: 0.25s; }
-.rise-4 { animation-delay: 0.35s; }
+.rise-1 { animation-delay: 40ms; }
+.rise-2 { animation-delay: 120ms; }
+.rise-3 { animation-delay: 200ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise {
