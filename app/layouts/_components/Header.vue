@@ -28,7 +28,6 @@ const navs = [
           class="size-[34px] rounded-full object-cover ring-1 ring-border"
         />
         <span class="font-display text-lg leading-none">Bennett</span>
-        <span class="hidden text-small text-muted-foreground sm:inline">前端工程 · 记录</span>
       </NuxtLink>
 
       <nav class="flex items-center gap-1" aria-label="主导航">
