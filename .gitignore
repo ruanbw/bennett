@@ -23,6 +23,11 @@ logs
 .idea
 .pi/
 
+# 本机 AI 工具安装的 skills（skills CLI 生成，不入库）
+.agents/
+.cursor/skills/
+.impeccable/
+
 # Local env files
 .env
 .env.*
