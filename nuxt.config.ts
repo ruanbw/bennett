@@ -173,7 +173,7 @@ export default defineNuxtConfig({
       script: [
         {
           key: 'theme-init',
-          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode?mode==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var root=document.documentElement;root.classList.toggle('dark',dark);root.style.colorScheme=dark?'dark':'light'}catch(_){}})();`,
+          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode?mode==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var root=document.documentElement;root.classList.toggle('dark',dark);root.style.colorScheme=dark?'dark':'light';if(document.startViewTransition)root.classList.add('vt')}catch(_){}})();`,
         },
       ],
     },

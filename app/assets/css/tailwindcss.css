@@ -398,33 +398,42 @@
 /* ══════════════════════════════════════════════════════════════
    View Transitions：路由切换与主题切换共用同一套快照机制
 
-   路由：整页快照做一次「翻页」——旧页快速退上，新页自下而上淡入。
+   路由：旧页淡出到纸底，新页再从纸底淡入（约 340ms）。
    Nuxt（experimental.viewTransition）在支持 View Transitions 的浏览器里
    用整页快照接管路由切换，所以过渡必须写在伪元素上；页面内部的
    .page-enter-* 只作为不支持时（Firefox / 旧 Safari）的回退。
    ══════════════════════════════════════════════════════════════ */
-@keyframes vt-page-out {
+@keyframes vt-fade-out {
   to {
     opacity: 0;
-    transform: translateY(-6px);
   }
 }
 
-@keyframes vt-page-in {
+@keyframes vt-fade-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
+}
+
+/* 整页快照不做位移：位移会在快照边缘露出下面的新页面，看起来像抖。
+   这里只做透明度交叉：旧快照淡出，新快照稍后淡入，底下的实时页面
+   本身就是不透明的，所以不会闪出一层纸白。 */
+html.vt .page-enter-from,
+html.vt .page-leave-to {
+  /* 支持 View Transitions 时关掉 Vue 自带的页面过渡，
+     否则 DOM 在快照底下又淡一次，两层节奏叠在一起就是「抖」 */
+  opacity: 1;
 }
 
 ::view-transition-old(root) {
-  animation: vt-page-out var(--duration-fast) var(--ease-editorial) both;
+  /* 透明度用缓入缓出，编辑感强的 ease 会显得「啪」地一下 */
+  animation: vt-fade-out 180ms cubic-bezier(0.4, 0, 0.2, 1) both;
   /* 默认的 plus-lighter 会让新旧两页叠加发亮，这里统一回到正常混合 */
   mix-blend-mode: normal;
 }
 
 ::view-transition-new(root) {
-  animation: vt-page-in var(--duration-base) var(--ease-editorial) both;
+  animation: vt-fade-in 260ms cubic-bezier(0.4, 0, 0.2, 1) 100ms both;
   mix-blend-mode: normal;
 }
 
