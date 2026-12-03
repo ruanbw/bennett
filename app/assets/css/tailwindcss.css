@@ -220,6 +220,9 @@
   html {
     scrollbar-color: var(--rule-strong) var(--background);
     scrollbar-width: thin;
+    /* 换页时文档高度会变，滚动条出现/消失会让整页横向挪一截；
+       预留槽位后高度变化不再牵动横向布局 */
+    scrollbar-gutter: stable;
   }
 
   /* 代码与数字：等宽只在真代码里出现，正文永远用正文族 */
