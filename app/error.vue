@@ -22,7 +22,9 @@ function goHome() {
 </script>
 
 <template>
-  <section class="relative z-0 flex min-h-screen flex-col bg-background">
+  <!-- 用 div 而不是 section：section 会让里面的 header/footer 失去 banner/contentinfo 语义，
+       404 页的页眉页脚因此被 axe 判成「内容不在 landmark 内」 -->
+  <div class="relative z-0 flex min-h-screen flex-col bg-background">
     <Header />
     <main class="relative z-10 flex-1">
       <PageContainer>
@@ -72,5 +74,5 @@ function goHome() {
       </PageContainer>
     </main>
     <Footer />
-  </section>
+  </div>
 </template>

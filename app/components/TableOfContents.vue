@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import type { TocLink } from '@nuxtjs/mdc'
+/** 目录项：与 @nuxt/content 生成的 toc 结构一致（这里自己声明，避免依赖未直接安装的类型包） */
+interface TocLink {
+  id: string
+  text: string
+  depth?: number
+  children?: TocLink[]
+}
 
 /**
  * 文章目录：桌面端作为右侧 sticky 栏，移动端折叠为顶部的 <details>。

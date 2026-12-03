@@ -13,13 +13,33 @@ const title = computed(() => {
     return t(key)
   return t('layouts.title')
 })
+
+// useLocaleHead 的 link/meta 是联合类型（canonical 没有 hreflang、alternate 没有 key），
+// 模板里逐项读会报 TS2339；这里统一收敛成渲染需要的形状。
+interface HeadLink {
+  id?: string
+  key?: string
+  rel: string
+  href: string
+  hreflang?: string
+}
+
+interface HeadMeta {
+  id?: string
+  key?: string
+  property?: string
+  content: string | number
+}
+
+const localeLinks = computed(() => (head.value.link ?? []) as HeadLink[])
+const localeMetas = computed(() => (head.value.meta ?? []) as HeadMeta[])
 </script>
 
 <template>
   <Html :lang="head.htmlAttrs.lang" :dir="head.htmlAttrs.dir">
     <Head>
       <Title>{{ title }}</Title>
-      <template v-for="link in head.link" :key="link.id ?? link.key">
+      <template v-for="link in localeLinks" :key="link.id ?? link.key">
         <Link
           :id="link.id ?? link.key"
           :rel="link.rel"
@@ -27,11 +47,11 @@ const title = computed(() => {
           :hreflang="link.hreflang"
         />
       </template>
-      <template v-for="meta in head.meta" :key="meta.id ?? meta.key">
+      <template v-for="meta in localeMetas" :key="meta.id ?? meta.key">
         <Meta
           :id="meta.id ?? meta.key"
           :property="meta.property"
-          :content="meta.content"
+          :content="String(meta.content)"
         />
       </template>
     </Head>

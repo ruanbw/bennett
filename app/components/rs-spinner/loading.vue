@@ -66,18 +66,22 @@ function onTransitionEnd() {
 </script>
 
 <template>
-  <div :class="cn(
-    'absolute left-0 top-0 z-100 flex size-full flex-col items-center justify-center bg-overlay-content transition-all duration-500 dark:bg-overlay',
-    {
-      'invisible opacity-0': !showSpinner,
-    },
-    props.class,
-  )
-    " @transitionend="onTransitionEnd">
+  <div
+    :class="cn(
+      'absolute left-0 top-0 z-100 flex size-full flex-col items-center justify-center bg-overlay-content transition-all duration-500 dark:bg-overlay',
+      {
+        'invisible opacity-0': !showSpinner,
+      },
+      props.class,
+    )
+    " @transitionend="onTransitionEnd"
+  >
     <slot v-if="renderSpinner" name="icon">
       <span class="dot relative inline-block size-9 text-3xl">
-        <i v-for="index in 4" :key="index"
-          class="absolute block size-4 origin-[50%_50%] scale-75 rounded-full bg-primary opacity-30" />
+        <i
+          v-for="index in 4" :key="index"
+          class="absolute block size-4 origin-[50%_50%] scale-75 rounded-full bg-primary opacity-30"
+        />
       </span>
     </slot>
 

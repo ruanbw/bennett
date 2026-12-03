@@ -17,7 +17,7 @@ useSeoMeta({
 
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://bennett-website.vercel.app/blogs' },
+    { rel: 'canonical', href: `${useSiteUrl()}/blogs` },
   ],
 })
 

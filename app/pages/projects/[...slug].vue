@@ -16,7 +16,7 @@ if (!doc.value) {
   })
 }
 
-const SITE_URL = 'https://bennett-website.vercel.app'
+const SITE_URL = useSiteUrl()
 // canonical 必须是本站绝对地址；doc.url 是站外演示地址，仅保留为页面“访问项目”外链
 const canonicalUrl = `${SITE_URL}${route.path}`
 const coverImage = doc.value.cover.startsWith('http') ? doc.value.cover : `${SITE_URL}${doc.value.cover}`
@@ -193,11 +193,12 @@ useHead({
         <div class="prose min-w-0 max-w-[var(--container-measure)] lg:col-span-8">
           <ContentRenderer :value="doc" />
         </div>
-        <aside v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
+        <!-- 目录只是版面右栏，不是独立的 complementary landmark：用 div，避免 aside 嵌在 main 里 -->
+        <div v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
           <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
             <TableOfContents :links="tocLinks" />
           </div>
-        </aside>
+        </div>
       </div>
 
       <!-- 演示视频 -->

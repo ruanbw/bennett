@@ -23,8 +23,8 @@ Loading 组件提供了多种加载状态的展示方式，包括组件和指令
 
 ```vue
 <script setup lang="ts">
-import { Loading } from '~/components/loading'
 import { ref } from 'vue'
+import { Loading } from '~/components/loading'
 
 const isLoading = ref(false)
 
@@ -69,7 +69,9 @@ function handleLoad() {
       </div>
     </Loading>
 
-    <button @click="handleLoad">开始加载</button>
+    <button @click="handleLoad">
+      开始加载
+    </button>
   </div>
 </template>
 ```
@@ -90,8 +92,8 @@ function handleLoad() {
 
 ```vue
 <script setup lang="ts">
-import { Spinner } from '~/components/loading'
 import { ref } from 'vue'
+import { Spinner } from '~/components/loading'
 
 const isLoading = ref(false)
 </script>
@@ -197,7 +199,7 @@ export default defineNuxtPlugin((app) => {
   const vueApp = app.vueApp
   // 自定义指令名称
   registerLoadingDirective(vueApp, {
-    loading: 'custom-loading',  // 将 v-loading 改为 v-custom-loading
+    loading: 'custom-loading', // 将 v-loading 改为 v-custom-loading
     spinning: 'custom-spinning' // 将 v-spinning 改为 v-custom-spinning
   })
 })
@@ -235,7 +237,8 @@ async function handleSubmit() {
   isSubmitting.value = true
   try {
     await submitForm()
-  } finally {
+  }
+  finally {
     isSubmitting.value = false
   }
 }
@@ -260,7 +263,8 @@ async function handleClick() {
   isLoading.value = true
   try {
     await doSomething()
-  } finally {
+  }
+  finally {
     isLoading.value = false
   }
 }
@@ -268,7 +272,9 @@ async function handleClick() {
 
 <template>
   <div v-loading="isLoading" class="relative inline-block">
-    <button @click="handleClick">提交</button>
+    <button @click="handleClick">
+      提交
+    </button>
   </div>
 </template>
 ```

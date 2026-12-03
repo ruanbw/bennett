@@ -1,3 +1,5 @@
+import { queryCollection } from '@nuxt/content/server'
+
 function escapeXml(value: string): string {
   return value
     .replaceAll('&', '&amp;')
@@ -8,9 +10,11 @@ function escapeXml(value: string): string {
 }
 
 export default defineEventHandler(async (event) => {
-  const siteUrl = 'https://bennett-website.vercel.app'
-  const siteName = 'Bennett - 前端工程化与 Nuxt 实战'
-  const siteDescription = 'Bennett 的个人站：关注前端工程化、Vue/Nuxt 性能优化与开发者体验，分享实战博客与开源项目。'
+  // 与站内 canonical / JSON-LD 同源：换域名只改 NUXT_PUBLIC_SITE_URL
+  const config = useRuntimeConfig(event)
+  const siteUrl = String(config.public.siteUrl).replace(/\/$/, '')
+  const siteName = String(config.public.siteTitle)
+  const siteDescription = String(config.public.siteDescription)
 
   let posts: Array<{ title: string, path: string, description?: string, date: string | Date }> = []
   try {

@@ -27,7 +27,7 @@ function loadBusuanzi() {
 function scheduleBusuanzi() {
   if (import.meta.server)
     return
-  if ('requestIdleCallback' in window)
+  if (typeof window.requestIdleCallback === 'function')
     window.requestIdleCallback(() => loadBusuanzi(), { timeout: 3000 })
   else
     window.setTimeout(loadBusuanzi, 1200)

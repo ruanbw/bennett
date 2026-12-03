@@ -18,13 +18,14 @@ if (!doc.value) {
   })
 }
 
-const SITE_URL = 'https://bennett-website.vercel.app'
+const SITE_URL = useSiteUrl()
 const canonicalUrl = `${SITE_URL}${route.path}`
-// blog 集合目前无封面字段：有则用绝对地址，否则回退站内默认头像
+// blog 集合目前无封面字段：有则用绝对地址，否则回退站内默认分享图。
+// 原来回退到 avatar.jpg——一张 460×460 头像被塞进 1.91:1 的分享卡，会被平台裁成一条。
 const docCover = (doc.value as { cover?: unknown }).cover
 const ogImage = typeof docCover === 'string' && docCover.length > 0
   ? (docCover.startsWith('http') ? docCover : `${SITE_URL}${docCover}`)
-  : `${SITE_URL}/avatar.jpg`
+  : `${SITE_URL}/og-image.png`
 const publishedTime = doc.value.date ? new Date(doc.value.date).toISOString() : undefined
 
 // 相关阅读：同集合按时间倒序取 3 篇（排除当前）
@@ -160,11 +161,12 @@ useHead({
         </div>
 
         <!-- 桌面端右侧 sticky 目录 -->
-        <aside v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
+        <!-- 目录只是版面右栏，不是独立的 complementary landmark：用 div，避免 aside 嵌在 main 里 -->
+        <div v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
           <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
             <TableOfContents :links="tocLinks" />
           </div>
-        </aside>
+        </div>
       </div>
     </article>
 

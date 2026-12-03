@@ -1,5 +1,7 @@
 import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
+import shikiBennettDark from './theme/shiki-bennett-dark'
+import shikiBennettLight from './theme/shiki-bennett-light'
 
 const isProd = process.env.NODE_ENV === 'production'
 const isDev = !isProd
@@ -11,9 +13,23 @@ const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? 'https://bennett-website.ver
 const siteName = 'Bennett - 前端工程化与 Nuxt 实战'
 const siteDescription = 'Bennett 的个人站：关注前端工程化、Vue/Nuxt 性能优化与开发者体验，分享实战博客与开源项目。'
 
-// Google Fonts：非阻塞加载（preload + print 媒体切换），避免阻塞首屏渲染；display=swap 避免 FOIT
-// 只请求真正用到的字重：Inter Tight 3 个、IBM Plex Mono 2 个。
-const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap'
+// 字体自托管（public/fonts + app/assets/css/fonts.css）：不再请求 fonts.googleapis.com。
+// 原先的「preload + media="print" onload=换 media」在 Nuxt 里会失败——SSR 出来的 link
+// 在水合后拿不到 load 事件，media 永远停在 print，@font-face 一个都不注册（实测 document.fonts.size = 0）。
+// 只预加载首屏大字用到的 Inter Tight 500，其余字重由 CSS 自然发现。
+
+// 代码块横向可滚，但没有键盘入口：给每个 <pre> 加 tabindex="0"，
+// 否则 axe 报 scrollable-region-focusable（文章页一处不漏，单篇就 18 个）。
+function focusablePre() {
+  return (tree: any) => {
+    const walk = (node: any) => {
+      if (node?.type === 'element' && node.tagName === 'pre')
+        node.properties = { ...node.properties, tabindex: '0' }
+      node?.children?.forEach(walk)
+    }
+    walk(tree)
+  }
+}
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -30,10 +46,17 @@ export default defineNuxtConfig({
     build: {
       markdown: {
         highlight: {
+          // 亮/暗两套主题都是 github-light / github-dark 的副本，只改了注释色：
+          // 原色 #6a737d 在纸底是 4.20:1、在暗色代码块上是 3.42:1，都不过 AA（正文 4.5:1）。
+          // 副本见 theme/shiki-bennett-*.json，改色后分别是 5.57:1 / 5.35:1。
+          // 直接传主题对象（不是名字）：传名字时 @nuxt/content 会去 shiki/dist/themes/ 里找同名文件。
           theme: {
-            default: 'github-light',
-            dark: 'github-dark',
-          },
+            default: shikiBennettLight,
+            dark: shikiBennettDark,
+          } as any,
+        },
+        rehypePlugins: {
+          'focusable-pre': { instance: focusablePre },
         },
       },
     },
@@ -42,13 +65,9 @@ export default defineNuxtConfig({
     '@nuxt/content',
     // vueuse
     '@vueuse/nuxt',
-    // pinia
-    '@pinia/nuxt',
-    'pinia-plugin-persistedstate/nuxt',
     '@nuxt/icon',
     // nuxt/image
     '@nuxt/image',
-    'nuxt-og-image',
     '@nuxtjs/i18n',
     '@nuxtjs/sitemap',
     '@nuxtjs/robots',
@@ -111,7 +130,12 @@ export default defineNuxtConfig({
       ],
     },
   },
-  css: ['~/assets/css/main.css', '~/assets/css/tailwindcss.css'],
+  css: [
+    // 自带 @font-face，必须排在使用字体的样式之前
+    '~/assets/css/fonts.css',
+    '~/assets/css/main.css',
+    '~/assets/css/tailwindcss.css',
+  ],
   site: {
     url: siteUrl,
     name: siteName,
@@ -120,6 +144,8 @@ export default defineNuxtConfig({
   },
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
+    // 组件 Demo 是内部页，不该被爬
+    exclude: ['/demos/**'],
     defaults: {
       changefreq: 'weekly',
       priority: 0.8,
@@ -130,7 +156,12 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      titleTemplate: '%s · Bennett',
+      // 列表页的 title 自带「| Bennett」，详情页只给裸标题。
+      // 原来固定 '%s · Bennett' 会把前者拼成「博客 | Bennett · Bennett」。
+      // SAFETY: unhead 运行时接受函数式 titleTemplate（已在本仓库 SSR 验证）；
+      // Nuxt 的配置类型只声明了 string，故断言，行为不变。
+      titleTemplate: ((title?: string) =>
+        !title || title.includes('Bennett') ? (title ?? '') : `${title} · Bennett`) as unknown as string,
       htmlAttrs: {
         lang: 'zh-CN',
       },
@@ -147,6 +178,11 @@ export default defineNuxtConfig({
         { property: 'og:title', content: siteName },
         { property: 'og:description', content: siteDescription },
         { property: 'og:image', content: `${siteUrl}/og-image.png` },
+        // 尺寸/alt 显式声明：微信与部分解析器不声明就自己猜，猜错就裁图
+        { property: 'og:image:type', content: 'image/png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Bennett — 前端工程化、Vue/Nuxt 实战与开源' },
         { property: 'og:url', content: siteUrl },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'zh_CN' },
@@ -156,18 +192,19 @@ export default defineNuxtConfig({
         { name: 'twitter:title', content: siteName },
         { name: 'twitter:description', content: siteDescription },
         { name: 'twitter:image', content: `${siteUrl}/og-image.png` },
+        { name: 'twitter:image:alt', content: 'Bennett — 前端工程化、Vue/Nuxt 实战与开源' },
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
         { rel: 'alternate', type: 'application/rss+xml', title: `${siteName} RSS`, href: `${siteUrl}/rss.xml` },
-        // Google Fonts 性能优化：preconnect + dns-prefetch 减少握手耗时
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        { rel: 'dns-prefetch', href: 'https://fonts.googleapis.com' },
-        { rel: 'dns-prefetch', href: 'https://fonts.gstatic.com' },
-        // 字体：非阻塞加载 —— preload 预热 + media=print 按需应用，避免阻塞首屏渲染
-        { rel: 'preload', as: 'style', href: googleFontsUrl },
-        { rel: 'stylesheet', href: googleFontsUrl, media: 'print', onload: 'this.media=\'all\'' },
+        // 字体：只预加载首屏标题用的那一档，其余由 CSS 发现；同源，无需 preconnect
+        {
+          rel: 'preload',
+          as: 'font',
+          type: 'font/woff2',
+          href: '/fonts/inter-tight-500-latin.woff2',
+          crossorigin: 'anonymous',
+        },
       ],
       script: [
         {
@@ -198,6 +235,8 @@ export default defineNuxtConfig({
       siteTitle: siteName,
       siteDescription,
       siteKeywords: ['前端', 'Vue', 'Nuxt', 'SSR', '性能优化', '开源', '前端工程化'],
+      /** 站点绝对地址（去掉尾斜杠），页面 canonical / JSON-LD / RSS 统一读这里 */
+      siteUrl: siteUrl.replace(/\/$/, ''),
     },
   },
   // 性能：仅开发环境开启 sourcemap，生产环境关闭以减小体积并避免源码泄露
@@ -232,6 +271,11 @@ export default defineNuxtConfig({
       cache: { maxAge: 60 * 60, swr: true },
       headers: { 'cache-control': 'public, s-maxage=3600, stale-while-revalidate=600' },
     },
+    // 本地字体文件名带字重与子集，内容变了就换名，因此可以长期不可变缓存
+    '/fonts/**': {
+      headers: { 'cache-control': 'public, max-age=31536000, immutable' },
+    },
+
   },
   image: {
     domains: ['avatars.githubusercontent.com'],
@@ -249,15 +293,11 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: ['pixi.js', 'simplex-noise'],
       exclude: ['@nuxt/content'],
     },
     build: {
       sourcemap: isDev,
-      // 性能：pixi（约 830k）只在背景动效初始化时按需加载，不计入首屏；
-      // 注意不要用 manualChunks 强行拆 pixi——实测 Rolldown 会把动态 import 的 helper 经由该分包 re-export，
-      // 在背景块与 pixi 块之间制造静态依赖边，导致首屏 modulepreload 整个 pixi。默认异步分包无此问题。
-      // 阈值放宽至 900 只是为了屏蔽该已知懒加载大块的警告。
+      // 阈值放宽至 900 只为屏蔽已知懒加载大块（内容渲染相关）的告警
       chunkSizeWarningLimit: 900,
       cssCodeSplit: true,
     },

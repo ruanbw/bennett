@@ -132,8 +132,8 @@ import { EllipsisText } from '~/components/ellipsis-text'
 
 ```vue
 <script setup lang="ts">
-import { EllipsisText } from '~/components/ellipsis-text'
 import { ref } from 'vue'
+import { EllipsisText } from '~/components/ellipsis-text'
 
 const isExpanded = ref(false)
 
@@ -165,8 +165,8 @@ import { EllipsisText } from '~/components/ellipsis-text'
 <template>
   <div class="w-64">
     <EllipsisText
-      :tooltip-background-color="'#333'"
-      :tooltip-color="'#fff'"
+      tooltip-background-color="#333"
+      tooltip-color="#fff"
       :tooltip-font-size="14"
       :tooltip-max-width="300"
       placement="bottom"

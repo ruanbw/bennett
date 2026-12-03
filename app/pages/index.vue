@@ -13,9 +13,11 @@ useSeoMeta({
   twitterDescription: 'Bennett 的个人网站，专注前端工程化与 Vue/Nuxt 实战，分享 SSR 服务端渲染、性能优化与开发者体验心得，记录开源项目与 NPM 工具库的实践经验。',
 })
 
+const siteUrl = useSiteUrl()
+
 useHead({
   link: [
-    { rel: 'canonical', href: 'https://bennett-website.vercel.app/' },
+    { rel: 'canonical', href: `${siteUrl}/` },
   ],
   script: [
     {
@@ -24,7 +26,7 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         'name': 'Bennett',
-        'url': 'https://bennett-website.vercel.app/',
+        'url': `${siteUrl}/`,
       }),
     },
     {
@@ -33,7 +35,7 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'Person',
         'name': 'Bennett',
-        'url': 'https://bennett-website.vercel.app/',
+        'url': `${siteUrl}/`,
         'jobTitle': '前端工程师',
         'sameAs': [
           'https://github.com/ruanbw',
@@ -228,7 +230,7 @@ const figures = computed(() => {
         </div>
       </div>
 
-      <aside class="col-span-6 lg:col-span-3 lg:self-end">
+      <div class="col-span-6 lg:col-span-3 lg:self-end">
         <dl class="border-t border-foreground">
           <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5">
             <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
@@ -263,7 +265,7 @@ const figures = computed(() => {
             </dd>
           </div>
         </dl>
-      </aside>
+      </div>
     </section>
 
     <!-- ══ 01 作品 ══ -->

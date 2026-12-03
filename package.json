@@ -4,10 +4,10 @@
   "private": true,
   "author": "Bennett",
   "license": "MIT",
-  "homepage": "https://bennett.com",
+  "homepage": "https://bennett-website.vercel.app",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bennett/bennett-website.git"
+    "url": "git+https://github.com/ruanbw/bennett.git"
   },
   "scripts": {
     "build": "dotenv -e .env.production nuxt build",
@@ -15,10 +15,12 @@
     "dev": "dotenv -e .env.development nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
-    "@antfu/eslint-config": "^9.5.1",
     "@iconify/json": "^2.2.550",
     "@lucide/vue": "^1.64.0",
     "@nuxt/content": "^3.16.2",
@@ -27,36 +29,32 @@
     "@nuxtjs/i18n": "^10.6.0",
     "@nuxtjs/robots": "^6.2.4",
     "@nuxtjs/sitemap": "^8.6.2",
-    "@pinia/nuxt": "^1.0.3",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.3",
-    "@takumi-rs/core": "^2.18.2",
-    "@types/node": "^24.19.2",
     "@vue/shared": "^3.5.44",
     "@vueuse/core": "^14.4.0",
     "@vueuse/nuxt": "^14.4.0",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "dotenv-cli": "^11.1.0",
-    "eslint": "^10.13.0",
-    "lint-staged": "^17.6.0",
     "nuxt": "^4.6.3",
-    "nuxt-og-image": "^6.10.4",
-    "pinia": "^4.1.0",
-    "pinia-plugin-persistedstate": "^4.7.1",
     "reka-ui": "^2.11.0",
     "shadcn-nuxt": "2.8.2",
-    "simple-git-hooks": "^2.14.0",
-    "sweetalert2": "^11.26.25",
-    "swiper": "^14.3.0",
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^4.3.3",
     "tailwindcss-animate": "^1.0.7",
-    "vaul-vue": "^0.4.1",
     "vue": "^3.5.44",
     "vue-router": "^5.4.0",
     "vue-sonner": "^2.0.9",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "9.5.1",
+    "@types/node": "24.19.2",
+    "dotenv-cli": "^11.1.0",
+    "eslint": "10.13.0",
+    "lint-staged": "^17.6.3",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "5.9.3",
+    "vue-tsc": "^3.3.14"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm lint-staged"

@@ -21,7 +21,7 @@ const props = defineProps<SpinnerProps>()
 <template>
   <div :class="cn('relative min-h-20', props.class)">
     <slot />
-      <RsSpinner
+    <RsSpinner
       :min-loading-time="props.minLoadingTime"
       :spinning="props.spinning"
     />
