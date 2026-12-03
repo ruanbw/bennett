@@ -3,15 +3,35 @@ import { nextTick, onMounted, watch } from 'vue'
 
 const route = useRoute()
 
-useHead({
-  script: [
-    {
-      key: 'busuanzi',
-      src: 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
-      async: true,
-    },
-  ],
-})
+/**
+ * 访问量统计（不蒜子）不在关键路径上：
+ * 页面 load 后用 requestIdleCallback 注入，既不和首屏抢主线程，
+ * 也不会在慢网下拖住 LCP。脚本自己会把 display:none 的容器显示出来。
+ */
+let loaded = false
+function loadBusuanzi() {
+  if (import.meta.server || loaded)
+    return
+  loaded = true
+  useHead({
+    script: [
+      {
+        key: 'busuanzi',
+        src: 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js',
+        async: true,
+      },
+    ],
+  })
+}
+
+function scheduleBusuanzi() {
+  if (import.meta.server)
+    return
+  if ('requestIdleCallback' in window)
+    window.requestIdleCallback(() => loadBusuanzi(), { timeout: 3000 })
+  else
+    window.setTimeout(loadBusuanzi, 1200)
+}
 
 function refreshBusuanzi() {
   if (import.meta.server)
@@ -27,7 +47,10 @@ function refreshBusuanzi() {
 }
 
 onMounted(() => {
-  refreshBusuanzi()
+  if (document.readyState === 'complete')
+    scheduleBusuanzi()
+  else
+    window.addEventListener('load', scheduleBusuanzi, { once: true })
 })
 
 watch(
@@ -44,7 +67,7 @@ watch(
   <footer class="mt-12 border-t border-border pt-14 pb-10">
     <PageContainer>
       <!-- 页脚是一次收尾，不是站点地图：名字回到整幅宽度 -->
-      <p class="font-display text-[clamp(2.5rem,9vw,5rem)] leading-[0.95] tracking-[-0.03em]">
+      <p class="font-display text-masthead">
         Bennett
       </p>
 
@@ -77,7 +100,7 @@ watch(
         </p>
       </div>
 
-      <div class="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-[0.75rem] text-muted-foreground">
+      <div class="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-foreground">
         <ClientOnly>
           <span id="busuanzi_container_site_pv" style="display: none;">
             总访问量

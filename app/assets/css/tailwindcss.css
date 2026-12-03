@@ -19,8 +19,8 @@
   /* 字体：Instrument Serif 只做展示级标题，DM Sans 承担正文与 UI，
      JetBrains Mono 只出现在代码与数字对齐处。中文标题按 fallback 落到宋体，
      与衬线展示体同一气质。 */
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, "Songti SC", "Noto Serif SC", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* 字号阶梯：全站只保留六档。页面标题用 display / title，
@@ -28,6 +28,10 @@
   --text-display: clamp(2.4rem, 7vw, 4.5rem);
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.02em;
+  /* 报头：页脚只出现一次的名字，比 display 更大一档 */
+  --text-masthead: clamp(2.5rem, 9vw, 5rem);
+  --text-masthead--line-height: 0.95;
+  --text-masthead--letter-spacing: -0.03em;
   --text-title: clamp(1.9rem, 4.6vw, 2.75rem);
   --text-title--line-height: 1.04;
   --text-title--letter-spacing: -0.018em;
@@ -42,6 +46,19 @@
   --text-label: 0.6875rem;
   --text-label--line-height: 1.2;
   --text-label--letter-spacing: 0.16em;
+
+  /* 辅助档：日期、面包屑、说明性元信息。比分档更小，但必须仍是可读正文，
+     所以字号不低于 12px，颜色走 --ink-3（已调到 4.5:1 以上）。 */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  /* 规格值：首页与列表页 dl 里的地名、篇数、时间跨度
+     （0.9375rem 落在 body 与 small 之间，单列一档免得再出现魔数） */
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.6;
+  /* 统计数字：展示体 + 等宽数字，比 heading 大、比 subhead 小 */
+  --text-stat: 1.75rem;
+  --text-stat--line-height: 1.1;
+  --text-stat--letter-spacing: -0.01em;
 
   /* 版心与节奏：一个页面只用一个版心，段间距只有一档 */
   --container-page: 72rem;
@@ -109,9 +126,11 @@
   --paper-2: oklch(0.953 0.005 90); /* 下沉面：代码块、行内码、按钮底 */
   --ink-1: oklch(0.205 0.012 75); /* 标题与正文，铜版墨 */
   --ink-2: oklch(0.44 0.012 78); /* 次要文字：摘要、说明、导航 */
-  --ink-3: oklch(0.585 0.011 80); /* 仅限标签、占位、装饰性编号 */
+  /* 0.52 是「最淡但仍可读」的下限：纸底 5.3:1、下沉面 4.8:1，
+     小字号元信息（日期、面包屑）过得了 WCAG AA。 */
+  --ink-3: oklch(0.52 0.011 80); /* 仅限标签、占位、装饰性编号 */
   --rule: oklch(0.9 0.006 88); /* 排版细线 */
-  --rule-strong: oklch(0.74 0.008 85);
+  --rule-strong: oklch(0.66 0.008 85); /* 3:1：链接下划线、输入框描边、滚动条 */
   --brand-ink: oklch(0.5 0.16 32); /* 朱砂：全站唯一强调色 */
   --brand-wash: oklch(0.5 0.16 32 / 0.12);
 
@@ -158,7 +177,7 @@
   /* 3. 动效：三档时长，一种缓动 */
   --duration-fast: 150ms;
   --duration-base: 280ms;
-  --duration-slow: 700ms;
+  --duration-slow: 520ms;
 }
 
 .dark {
@@ -168,9 +187,9 @@
   --paper-2: oklch(0.24 0.008 78);
   --ink-1: oklch(0.925 0.006 90);
   --ink-2: oklch(0.745 0.008 86);
-  --ink-3: oklch(0.62 0.008 82);
+  --ink-3: oklch(0.66 0.008 82);
   --rule: oklch(0.315 0.008 78);
-  --rule-strong: oklch(0.45 0.009 78);
+  --rule-strong: oklch(0.5 0.009 78);
   --brand-ink: oklch(0.735 0.135 34);
   --brand-wash: oklch(0.735 0.135 34 / 0.18);
 
@@ -207,6 +226,14 @@
   :where(code, kbd, samp, pre) {
     font-family: var(--font-mono);
     font-feature-settings: "liga" 0;
+  }
+
+  /* 键盘可见性：只给原生可聚焦元素一个统一的环，组件里显式 outline-none
+     的（shadcn 按钮等）继续用自己的 box-shadow ring，两套不叠加。 */
+  :where(a, button, [role='button'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
   }
 
   ::selection {
@@ -272,6 +299,13 @@
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.012em;
+  /* 标题断行求均，避免末行剩一个孤字 */
+  text-wrap: balance;
+}
+
+/* 段落断行求「美」：不为抢救最后一行为上一行硬拉一个词 */
+.prose :where(p, li) {
+  text-wrap: pretty;
 }
 
 .prose :where(h2) {
@@ -362,18 +396,58 @@
 }
 
 /* ══════════════════════════════════════════════════════════════
-   暗色切换的圆形扩散动画（View Transitions）
+   View Transitions：路由切换与主题切换共用同一套快照机制
+
+   路由：整页快照做一次「翻页」——旧页快速退上，新页自下而上淡入。
+   Nuxt（experimental.viewTransition）在支持 View Transitions 的浏览器里
+   用整页快照接管路由切换，所以过渡必须写在伪元素上；页面内部的
+   .page-enter-* 只作为不支持时（Firefox / 旧 Safari）的回退。
    ══════════════════════════════════════════════════════════════ */
-::view-transition-old(root),
+@keyframes vt-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+::view-transition-old(root) {
+  animation: vt-page-out var(--duration-fast) var(--ease-editorial) both;
+  /* 默认的 plus-lighter 会让新旧两页叠加发亮，这里统一回到正常混合 */
+  mix-blend-mode: normal;
+}
+
 ::view-transition-new(root) {
+  animation: vt-page-in var(--duration-base) var(--ease-editorial) both;
+  mix-blend-mode: normal;
+}
+
+/* 主题切换：关掉上面对快照的默认动画，改由 useTheme 的 WAAPI 圆形扩散驱动。
+   用 html 上的临时类隔开，避免路由切换时也被一并关掉。 */
+html.theme-transition::view-transition-old(root),
+html.theme-transition::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-.dark::view-transition-old(root) {
+html.theme-transition.dark::view-transition-old(root) {
   z-index: 9999;
 }
 
-.dark::view-transition-new(root) {
+html.theme-transition.dark::view-transition-new(root) {
   z-index: 1;
+}
+
+/* 兜底：即使某个浏览器没按 Nuxt 的 prefers-reduced-motion 检查走，也不做整页位移 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

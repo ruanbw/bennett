@@ -88,7 +88,7 @@ useHead({
   <PageContainer v-if="doc">
     <nav
       aria-label="面包屑"
-      class="flex items-center gap-1.5 pt-10 text-[0.75rem] text-faint sm:pt-14"
+      class="flex items-center gap-1.5 pt-10 text-caption text-faint sm:pt-14"
     >
       <NuxtLink to="/" class="text-muted-foreground transition-colors hover:text-foreground">
         首页
@@ -107,7 +107,7 @@ useHead({
         <p v-if="doc.description" class="mt-5 max-w-[62ch] text-body text-muted-foreground">
           {{ doc.description }}
         </p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.75rem] text-faint">
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-faint">
           <time
             v-if="doc.date"
             :datetime="new Date(doc.date as string | Date).toISOString()"
@@ -156,7 +156,7 @@ useHead({
       <SectionHeading title="相关阅读">
         <NuxtLink
           to="/blogs"
-          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
         >
           全部文章 →
         </NuxtLink>
@@ -173,7 +173,7 @@ useHead({
           >
             <time
               :datetime="new Date(post.date as string | Date).toISOString()"
-              class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
+              class="text-caption tabular-nums text-faint sm:col-span-2"
             >
               {{ formatDate(post.date as string | Date) }}
             </time>

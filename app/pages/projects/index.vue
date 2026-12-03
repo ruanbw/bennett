@@ -59,7 +59,7 @@ const span = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               项目数
             </dt>
-            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+            <dd class="mt-1 text-note tabular-nums">
               {{ projects?.length || 0 }}
             </dd>
           </div>
@@ -67,7 +67,7 @@ const span = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               时间跨度
             </dt>
-            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+            <dd class="mt-1 text-note tabular-nums">
               {{ span }}
             </dd>
           </div>

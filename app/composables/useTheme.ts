@@ -27,10 +27,16 @@ export function toggleDark(event?: MouseEvent) {
     Math.max(y, innerHeight - y),
   )
 
+  const root = document.documentElement
+  // 标记「这次快照是主题切换」：样式层据此关掉路由切换的默认快照动画
+  root.classList.add('theme-transition')
+
   const transition = document.startViewTransition(async () => {
     isDark.value = !isDark.value
     await nextTick()
   })
+
+  transition.finished.finally(() => root.classList.remove('theme-transition'))
 
   transition.ready.then(() => {
     const clipPath = [

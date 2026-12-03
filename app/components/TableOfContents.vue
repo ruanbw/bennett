@@ -58,15 +58,40 @@ function onScroll() {
   })
 }
 
-onMounted(() => {
+/**
+ * 只在宽屏挂监听：移动端目录在折叠的 <details> 里，看不到高亮，
+ * 挂上去只会让每帧滚动多做 N 次 getBoundingClientRect。
+ */
+let mql: MediaQueryList | null = null
+
+function connect() {
   syncActive()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
+}
+
+function disconnect() {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
+}
+
+function onViewportChange(e: MediaQueryListEvent) {
+  if (e.matches)
+    connect()
+  else
+    disconnect()
+}
+
+onMounted(() => {
+  mql = window.matchMedia('(min-width: 64rem)')
+  mql.addEventListener('change', onViewportChange)
+  if (mql.matches)
+    connect()
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  mql?.removeEventListener('change', onViewportChange)
+  disconnect()
 })
 </script>
 
@@ -81,7 +106,7 @@ onBeforeUnmount(() => {
           :href="`#${link.id}`"
           class="-ml-px block border-l py-1.5 leading-snug transition-colors"
           :class="[
-            depth > 2 ? 'pl-6 text-[0.8125rem]' : 'pl-3 text-small',
+            depth > 2 ? 'pl-6 text-caption' : 'pl-3 text-small',
             activeId === link.id
               ? 'border-brand text-foreground'
               : 'border-transparent text-muted-foreground hover:text-foreground',

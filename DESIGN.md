@@ -7,9 +7,9 @@ colors:
   paper-sunk: "oklch(0.953 0.005 90)"
   ink: "oklch(0.205 0.012 75)"
   ink-secondary: "oklch(0.44 0.012 78)"
-  ink-faint: "oklch(0.585 0.011 80)"
+  ink-faint: "oklch(0.52 0.011 80)"
   rule: "oklch(0.9 0.006 88)"
-  rule-strong: "oklch(0.74 0.008 85)"
+  rule-strong: "oklch(0.66 0.008 85)"
   vermilion: "oklch(0.5 0.16 32)"
   vermilion-wash: "oklch(0.5 0.16 32 / 0.12)"
   paper-night: "oklch(0.168 0.006 75)"
@@ -17,9 +17,9 @@ colors:
   paper-night-sunk: "oklch(0.24 0.008 78)"
   ink-night: "oklch(0.925 0.006 90)"
   ink-night-secondary: "oklch(0.745 0.008 86)"
-  ink-night-faint: "oklch(0.62 0.008 82)"
+  ink-night-faint: "oklch(0.66 0.008 82)"
   rule-night: "oklch(0.315 0.008 78)"
-  rule-night-strong: "oklch(0.45 0.009 78)"
+  rule-night-strong: "oklch(0.5 0.009 78)"
   vermilion-night: "oklch(0.735 0.135 34)"
   vermilion-night-wash: "oklch(0.735 0.135 34 / 0.18)"
 typography:
@@ -142,8 +142,8 @@ components:
 - **下沉面 paper-sunk** (`oklch(0.953 0.005 90)`): 代码块、行内码、次按钮底、hover 面。
 - **墨 ink** (`oklch(0.205 0.012 75)`): 标题与正文。正文段落不用灰。
 - **墨次 ink-secondary** (`oklch(0.44 0.012 78)`): 摘要、说明、导航、日期。对比度 8:1 以上，是「退后一级」而不是「变淡」。
-- **墨微 ink-faint** (`oklch(0.585 0.011 80)`): 只给 11px 标签、占位符、装饰性编号。正文永远不用它。
-- **细线 rule** (`oklch(0.9 0.006 88)`) / **细线重 rule-strong** (`oklch(0.74 0.008 85)`): 分节线、表格框线、分隔条目用 rule；需要更实的边界（输入框、表头）用 rule-strong。
+- **墨微 ink-faint** (`oklch(0.52 0.011 80)`): 只给 12px 日期、面包屑、占位符与标签。它是「最淡但仍可读」的下限——纸底 5.3:1、下沉面 4.8:1，小字号也过 WCAG AA。正文仍然不用它。
+- **细线 rule** (`oklch(0.9 0.006 88)`) / **细线重 rule-strong** (`oklch(0.66 0.008 85)`): 分节线、表格框线、分隔条目用 rule；需要更实的边界（输入框、表头、作为下划线承担链接语义的细线）用 rule-strong——它至少 3:1，能被看作界面元素而不是装饰。
 - **暖炭 paper-night** (`oklch(0.168 0.006 75)`) 与配套的 `paper-night-raised`、`paper-night-sunk`、`ink-night`、`ink-night-secondary`、`ink-night-faint`、`rule-night`、`rule-night-strong`: 暗色模式的同一组角色。
 
 ### Named Rules
@@ -165,7 +165,11 @@ components:
 - **Heading** (400, `1.375rem`, 1.35): 条目名、正文 `h2`/`h3`、卡片标题。
 - **Body** (400, `1.0625rem` / 17px, 1.75): 正文与长段落，行宽 68ch。
 - **Small** (400, `0.875rem`, 1.6): 摘要、元信息、列表说明。
-- **Label** (500, `0.6875rem` / 11px, 0.16em, 大写): 分区标题、日期、标签串。这是全站唯一允许大写加字距的地方。
+- **Label** (500, `0.6875rem` / 11px, 0.16em, 大写): 分区标题、标签串。这是全站唯一允许大写加字距的地方。
+- **Caption** (400, `0.75rem` / 12px, 1.5): 日期、面包屑、条目下方的计数与说明。比 label 小一档，但不需要字距和大写。
+- **Note** (400, `0.9375rem` / 15px, 1.6): 首屏与列表页右栏的规格值（所在地、篇数、时间跨度）。
+- **Stat** (400, `1.75rem` / 28px, 1.1, -0.01em): 开源区与列表页的统计数字，配 `tabular-nums`。
+- **Masthead** (400, `clamp(2.5rem, 9vw, 5rem)`, 0.95, -0.03em): 页脚报头，全站只出现一次。
 
 ### Named Rules
 **The Two Faces Rule.** 一个页面最多两种字族。等宽只在真代码、命令行和数字表格里出现，不用它表达「技术感」。
@@ -213,7 +217,7 @@ components:
 - **Primary:** 墨底纸字（`bg-primary text-primary-foreground`），无阴影、无渐变，hover 时底色降到 90% 不透明度。
 - **Outline:** 纸底 + `rule-strong` 细线 + 墨字，hover 换成下沉面。
 - **Ghost:** 透明底 + `ink-secondary` 字，hover 换成下沉面。图标按钮同尺寸方形。
-- **Focus:** `focus-visible:ring-1 ring-ring`，环色是朱砂；不做双环、不做外发光。
+- **Focus:** 原生可聚焦元素（链接、按钮、`summary`）由 base 层统一给 `2px` 朱砂外描边、`2px` 偏移；shadcn 组件继续用 `focus-visible:ring-1 ring-ring`。两者不叠加，也不做外发光。
 - **Disabled:** `opacity-50`，不改颜色，不动布局。
 
 ### Tags / Labels
@@ -235,7 +239,7 @@ components:
 
 ### Navigation
 - **Style:** 刊头式页眉，底部一条 `rule` 细线。左侧头像（34px 圆形，1px 纸色环）+ 名字 + 一句定位，右侧 2–3 个文字入口加主题切换。
-- **Typography:** 入口用 `small`（14px）墨次色，hover 换成下沉面底；当前页转墨色。
+- **Typography:** 入口用 `small`（14px）墨次色，hover 换成下沉面底；当前页转墨色并加一条贴着文字下缘的朱砂细线（`after:` 伪元素，1px）。`aria-current="page"` 由 NuxtLink 自动带上，视觉与语义同时成立。
 - **Mobile:** 不折叠成汉堡菜单；藏掉定位语与 GitHub，保留两个入口与主题切换，单行不换行。
 
 ### Section Heading
@@ -249,7 +253,7 @@ components:
 - **Do** 让正文落在墨色上；需要退后一级时用 `ink-secondary`（8:1 以上），不要用 `ink-faint`。
 - **Do** 用字号和留白建立层级：一个大标题，一个小标签，中间不要第三档。
 - **Do** 只在链接、选中文字、需要被指出的词上用朱砂；一屏最多两处。
-- **Do** 给每个可交互元素键盘焦点：`focus-visible:ring-1 ring-ring`。
+- **Do** 给每个可交互元素键盘焦点：优先靠 base 层的外描边，组件内自定义时用 `focus-visible:ring-1 ring-ring`；不要 `outline-none` 之后什么都不给。
 - **Do** 标题最多两行；放不下先删字，再考虑加宽版心。
 - **Do** 一个页面一种字族组合：展示体 + 正文体，代码才用等宽。
 

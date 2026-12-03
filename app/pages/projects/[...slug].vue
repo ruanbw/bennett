@@ -86,7 +86,7 @@ useHead({
   <PageContainer v-if="doc">
     <nav
       aria-label="面包屑"
-      class="flex items-center gap-1.5 pt-10 text-[0.75rem] text-faint sm:pt-14"
+      class="flex items-center gap-1.5 pt-10 text-caption text-faint sm:pt-14"
     >
       <NuxtLink to="/" class="text-muted-foreground transition-colors hover:text-foreground">
         首页
@@ -200,7 +200,7 @@ useHead({
       <!-- 界面截图 -->
       <section v-if="doc.images?.length" class="pt-14">
         <SectionHeading :title="$t('pages.projects.screenshots')">
-          <span class="text-[0.75rem] text-faint">{{ doc.images.length }} 张</span>
+          <span class="text-caption text-faint">{{ doc.images.length }} 张</span>
         </SectionHeading>
         <div class="grid gap-6 pt-8 sm:grid-cols-2">
           <figure v-for="(img, i) in doc.images" :key="img">
@@ -216,7 +216,7 @@ useHead({
               quality="80"
               sizes="100vw sm:50vw"
             />
-            <figcaption class="mt-2 text-[0.75rem] text-faint">
+            <figcaption class="mt-2 text-caption text-faint">
               {{ doc.title }} · 截图 {{ i + 1 }}
             </figcaption>
           </figure>
@@ -228,7 +228,7 @@ useHead({
       <SectionHeading title="相关项目">
         <NuxtLink
           to="/projects"
-          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
         >
           全部项目 →
         </NuxtLink>
@@ -245,7 +245,7 @@ useHead({
           >
             <time
               :datetime="new Date(project.date as string | Date).toISOString()"
-              class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
+              class="text-caption tabular-nums text-faint sm:col-span-2"
             >
               {{ formatDate(project.date as string | Date) }}
             </time>

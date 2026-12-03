@@ -56,25 +56,25 @@ const tooltipColor = ref('#F9FAFB')
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl space-y-10 p-6">
+  <PageContainer class="space-y-10 py-14">
     <header class="space-y-2">
-      <h1 class="text-2xl font-semibold">
+      <h1 class="font-display text-title">
         组件使用 Demo
       </h1>
-      <p class="text-sm text-muted-foreground">
+      <p class="text-small text-muted-foreground">
         包含：`@rs-ellipsis-text`、`@rs-loading`、`@rs-spinner`、`@rs-tooltip`
       </p>
     </header>
 
-    <section class="space-y-4 rounded-lg border p-4">
-      <h2 class="text-lg font-medium">
+    <section class="space-y-4 rounded-md border-border bg-card p-5">
+      <h2 class="font-display text-heading">
         @rs-ellipsis-text
       </h2>
 
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>行数</span>
-          <select v-model.number="ellipsisLine" class="rounded-md border px-2 py-1">
+          <select v-model.number="ellipsisLine" class="rounded-md border-input bg-background px-2 py-1">
             <option :value="1">
               1
             </option>
@@ -84,23 +84,23 @@ const tooltipColor = ref('#F9FAFB')
           </select>
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>最大宽度(px)</span>
           <input
             v-model.number="ellipsisMaxWidth"
-            class="w-24 rounded-md border px-2 py-1"
+            class="w-24 rounded-md border-input bg-background px-2 py-1"
             type="number"
             min="80"
             max="600"
           >
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>Tooltip</span>
           <input v-model="ellipsisTooltip" type="checkbox">
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>仅省略时显示</span>
           <input
             v-model="ellipsisTooltipWhenEllipsis"
@@ -109,14 +109,14 @@ const tooltipColor = ref('#F9FAFB')
           >
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>点击展开</span>
           <input v-model="ellipsisExpand" type="checkbox">
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>Tooltip 位置</span>
-          <select v-model="ellipsisPlacement" class="rounded-md border px-2 py-1">
+          <select v-model="ellipsisPlacement" class="rounded-md border-input bg-background px-2 py-1">
             <option value="top">
               top
             </option>
@@ -155,28 +155,28 @@ const tooltipColor = ref('#F9FAFB')
       </div>
     </section>
 
-    <section class="space-y-4 rounded-lg border p-4">
-      <h2 class="text-lg font-medium">
+    <section class="space-y-4 rounded-md border-border bg-card p-5">
+      <h2 class="font-display text-heading">
         @rs-loading
       </h2>
 
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>最小加载时间(ms)</span>
           <input
             v-model.number="loadingMinLoadingTime"
-            class="w-24 rounded-md border px-2 py-1"
+            class="w-24 rounded-md border-input bg-background px-2 py-1"
             type="number"
             min="0"
             max="5000"
           >
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>模拟持续(ms)</span>
           <input
             v-model.number="loadingDuration"
-            class="w-24 rounded-md border px-2 py-1"
+            class="w-24 rounded-md border-input bg-background px-2 py-1"
             type="number"
             min="0"
             max="8000"
@@ -209,16 +209,16 @@ const tooltipColor = ref('#F9FAFB')
       </RsLoading>
     </section>
 
-    <section class="space-y-4 rounded-lg border p-4">
-      <h2 class="text-lg font-medium">
+    <section class="space-y-4 rounded-md border-border bg-card p-5">
+      <h2 class="font-display text-heading">
         @rs-spinner
       </h2>
 
-      <label class="flex items-center justify-between gap-3 text-sm">
+      <label class="flex items-center justify-between gap-3 text-small">
         <span>最小加载时间(ms)</span>
         <input
           v-model.number="spinnerMinLoadingTime"
-          class="w-24 rounded-md border px-2 py-1"
+          class="w-24 rounded-md border-input bg-background px-2 py-1"
           type="number"
           min="0"
           max="5000"
@@ -247,26 +247,26 @@ const tooltipColor = ref('#F9FAFB')
       </div>
     </section>
 
-    <section class="space-y-4 rounded-lg border p-4">
-      <h2 class="text-lg font-medium">
+    <section class="space-y-4 rounded-md border-border bg-card p-5">
+      <h2 class="font-display text-heading">
         @rs-tooltip
       </h2>
 
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>延迟(ms)</span>
           <input
             v-model.number="tooltipDelayDuration"
-            class="w-24 rounded-md border px-2 py-1"
+            class="w-24 rounded-md border-input bg-background px-2 py-1"
             type="number"
             min="0"
             max="5000"
           >
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>方向(side)</span>
-          <select v-model="tooltipSide" class="rounded-md border px-2 py-1">
+          <select v-model="tooltipSide" class="rounded-md border-input bg-background px-2 py-1">
             <option value="top">
               top
             </option>
@@ -282,14 +282,14 @@ const tooltipColor = ref('#F9FAFB')
           </select>
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>背景色</span>
-          <input v-model="tooltipBg" class="w-40 rounded-md border px-2 py-1" type="text">
+          <input v-model="tooltipBg" class="w-40 rounded-md border-input bg-background px-2 py-1" type="text">
         </label>
 
-        <label class="flex items-center justify-between gap-3 text-sm">
+        <label class="flex items-center justify-between gap-3 text-small">
           <span>文字色</span>
-          <input v-model="tooltipColor" class="w-40 rounded-md border px-2 py-1" type="text">
+          <input v-model="tooltipColor" class="w-40 rounded-md border-input bg-background px-2 py-1" type="text">
         </label>
       </div>
 
@@ -316,6 +316,5 @@ const tooltipColor = ref('#F9FAFB')
         </RsTooltip>
       </div>
     </section>
-  </div>
+  </PageContainer>
 </template>
-

@@ -192,7 +192,7 @@ const statsUpdated = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               所在地
             </dt>
-            <dd class="mt-1 text-[0.9375rem]">
+            <dd class="mt-1 text-note">
               {{ ghProfile?.location || '中国 · 远程' }}
             </dd>
           </div>
@@ -200,7 +200,7 @@ const statsUpdated = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               技术栈
             </dt>
-            <dd class="mt-1 text-[0.9375rem]">
+            <dd class="mt-1 text-note">
               {{ topLanguages || 'TypeScript · Vue · Nuxt' }}
             </dd>
           </div>
@@ -208,7 +208,7 @@ const statsUpdated = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               也在
             </dt>
-            <dd class="mt-1 flex gap-3 text-[0.9375rem] lg:justify-end">
+            <dd class="mt-1 flex gap-3 text-note lg:justify-end">
               <a
                 href="https://www.npmjs.com/~ruanbw"
                 target="_blank"
@@ -229,7 +229,7 @@ const statsUpdated = computed(() => {
       <SectionHeading id="section-work" title="精选作品">
         <NuxtLink
           to="/projects"
-          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
         >
           全部项目 →
         </NuxtLink>
@@ -252,7 +252,7 @@ const statsUpdated = computed(() => {
       <SectionHeading id="section-writing" title="写作">
         <NuxtLink
           to="/blogs"
-          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
         >
           全部文章 →
         </NuxtLink>
@@ -270,7 +270,7 @@ const statsUpdated = computed(() => {
           >
             <time
               :datetime="new Date(post.date as any).toISOString()"
-              class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
+              class="text-caption tabular-nums text-faint sm:col-span-2"
             >
               {{ formatDate(post.date as any) }}
             </time>
@@ -297,7 +297,7 @@ const statsUpdated = computed(() => {
           href="https://github.com/ruanbw"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-[0.75rem] text-muted-foreground transition-colors hover:text-foreground"
+          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
         >GitHub ↗</a>
       </SectionHeading>
 
@@ -319,7 +319,7 @@ const statsUpdated = computed(() => {
           />
           <div v-else class="size-[46px] rounded-full bg-muted" />
           <div class="min-w-0">
-            <p class="font-display text-[1.25rem] leading-tight">
+            <p class="font-display text-heading leading-tight">
               {{ ghProfile?.name || 'Bennett' }}
             </p>
             <a
@@ -333,41 +333,41 @@ const statsUpdated = computed(() => {
 
         <dl class="ml-auto flex flex-wrap justify-end gap-x-10 gap-y-5">
           <div class="grid gap-1">
-            <dt class="text-[0.75rem] text-faint">
+            <dt class="text-caption text-faint">
               Stars
             </dt>
-            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
+            <dd class="font-display text-stat tabular-nums">
               {{ ghStars ? fmtInt(ghStars.totalStars) : '—' }}
             </dd>
           </div>
           <div class="grid gap-1">
-            <dt class="text-[0.75rem] text-faint">
+            <dt class="text-caption text-faint">
               NPM 下载
             </dt>
-            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
+            <dd class="font-display text-stat tabular-nums">
               {{ npmStats ? fmtCompact(npmStats.totals.total) : '—' }}
             </dd>
           </div>
           <div class="grid gap-1">
-            <dt class="text-[0.75rem] text-faint">
+            <dt class="text-caption text-faint">
               公开包
             </dt>
-            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
+            <dd class="font-display text-stat tabular-nums">
               {{ npmStats ? fmtInt(npmStats.totals.packageCount) : '—' }}
             </dd>
           </div>
           <div class="grid gap-1">
-            <dt class="text-[0.75rem] text-faint">
+            <dt class="text-caption text-faint">
               仓库
             </dt>
-            <dd class="font-display text-[1.75rem] leading-tight tabular-nums">
+            <dd class="font-display text-stat tabular-nums">
               {{ ghProfile ? fmtInt(ghProfile.publicRepos) : '—' }}
             </dd>
           </div>
         </dl>
       </div>
 
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-[0.75rem] text-faint">
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-caption text-faint">
         <p>
           仅统计公开仓库，fork 不计入<span v-if="statsUpdated"> · 数据缓存每小时更新</span>
         </p>
@@ -394,7 +394,7 @@ const statsUpdated = computed(() => {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
 
   to {
@@ -403,13 +403,14 @@ const statsUpdated = computed(() => {
   }
 }
 
+/* 首屏是 LCP 元素，时长压在 500ms 内：再慢就变成「等页面出现」 */
 .rise {
   animation: rise var(--duration-slow) var(--ease-editorial) backwards;
 }
 
-.rise-1 { animation-delay: 40ms; }
-.rise-2 { animation-delay: 120ms; }
-.rise-3 { animation-delay: 200ms; }
+.rise-1 { animation-delay: 0ms; }
+.rise-2 { animation-delay: 70ms; }
+.rise-3 { animation-delay: 140ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise {

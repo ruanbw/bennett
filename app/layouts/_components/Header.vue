@@ -35,8 +35,8 @@ const navs = [
           v-for="nav in navs"
           :key="nav.href"
           :to="nav.href"
-          class="rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          active-class="text-foreground"
+          class="relative rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          active-class="font-medium text-foreground after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:bg-brand after:content-['']"
         >
           {{ nav.name }}
         </NuxtLink>

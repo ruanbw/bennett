@@ -1,17 +1,21 @@
-/* 页面切换过渡（与 nuxt.config.ts 中的 pageTransition 同名） */
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
+/* 页面切换过渡（与 nuxt.config.ts 中的 pageTransition 同名）。
+   只动 opacity/transform，走合成层；偏好减少动效时整段不生效。 */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    will-change: opacity, transform;
+  }
 
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(8px);
-}
+  .page-enter-from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
+  .page-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 /* 正文里的宽表格在窄屏自行横向滚动。

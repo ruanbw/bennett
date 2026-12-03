@@ -70,7 +70,7 @@ const latest = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               篇数
             </dt>
-            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+            <dd class="mt-1 text-note tabular-nums">
               {{ posts?.length || 0 }}
             </dd>
           </div>
@@ -78,7 +78,7 @@ const latest = computed(() => {
             <dt class="text-label uppercase text-muted-foreground">
               最近更新
             </dt>
-            <dd class="mt-1 text-[0.9375rem] tabular-nums">
+            <dd class="mt-1 text-note tabular-nums">
               {{ latest }}
             </dd>
           </div>
@@ -98,7 +98,7 @@ const latest = computed(() => {
         :class="i ? 'pt-4' : 'pt-12'"
       >
         <SectionHeading :title="String(year)" :label="`${year} 年`">
-          <span class="text-[0.75rem] text-faint">{{ items.length }} 篇</span>
+          <span class="text-caption text-faint">{{ items.length }} 篇</span>
         </SectionHeading>
 
         <ul>
@@ -113,7 +113,7 @@ const latest = computed(() => {
             >
               <time
                 :datetime="new Date(post.date as string | Date).toISOString()"
-                class="text-[0.75rem] tabular-nums text-faint sm:col-span-2"
+                class="text-caption tabular-nums text-faint sm:col-span-2"
               >
                 {{ monthDay(post.date as string | Date) }}
               </time>

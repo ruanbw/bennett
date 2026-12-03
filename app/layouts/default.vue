@@ -37,8 +37,14 @@ const title = computed(() => {
     </Head>
     <Body>
       <div class="flex min-h-screen flex-col bg-background">
+        <!-- 键盘用户第一个 Tab 即可跳过页眉与导航。
+             始终 absolute：不参与流式布局，展开时不会把页面推下去 -->
+        <a
+          href="#main-content"
+          class="absolute top-0 left-4 z-50 -translate-y-full rounded-md border border-border bg-card px-4 py-2 text-small text-foreground transition-transform focus:translate-y-3 motion-reduce:transition-none"
+        >跳到正文</a>
         <Header />
-        <main class="flex-1">
+        <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
           <NuxtPage />
         </main>
         <Footer />

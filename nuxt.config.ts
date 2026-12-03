@@ -12,7 +12,9 @@ const siteName = 'Bennett - 前端工程化与 Nuxt 实战'
 const siteDescription = 'Bennett 的个人站：关注前端工程化、Vue/Nuxt 性能优化与开发者体验，分享实战博客与开源项目。'
 
 // Google Fonts：非阻塞加载（preload + print 媒体切换），避免阻塞首屏渲染；display=swap 避免 FOIT
-const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap'
+// 只请求真正用到的轴与字重（源码里没有任何 italic，DM Sans 也不需要斜体轴），
+// 少一条轴就少一组 woff2 请求：Instrument Serif 1 个、DM Sans 3 个、JetBrains Mono 1 个。
+const googleFontsUrl = 'https://fonts.googleapis.com/css2?family=Instrument+Serif&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400&display=swap'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -137,7 +139,9 @@ export default defineNuxtConfig({
         { name: 'description', content: siteDescription },
         { name: 'keywords', content: 'Bennett,前端,Vue,Nuxt,SSR,性能优化,开源,前端工程化' },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
-        { name: 'theme-color', content: '#ffffff' },
+        // 浏览器界面色跟鞋纸走（亮/暗分开声明，移动端地址栏不再跳白）
+        { name: 'theme-color', content: '#fbfbf8', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#110f0c', media: '(prefers-color-scheme: dark)' },
         { name: 'author', content: 'Bennett' },
         // og
         { property: 'og:site_name', content: 'Bennett' },
@@ -199,11 +203,11 @@ export default defineNuxtConfig({
   sourcemap: isDev,
   experimental: {
     payloadExtraction: true,
-    treeshakeClientOnly: true,
     renderJsonPayloads: true,
     inlineRouteRules: true,
     viewTransition: true,
     // 性能：客户端组件仅在客户端渲染时才包含其 JS（减少首屏）
+    // （Nuxt 4 已移除 experimental.treeshakeClientOnly，行为由 clientFallback 接管）
     clientFallback: true,
   },
   nitro: {

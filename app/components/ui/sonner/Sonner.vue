@@ -23,24 +23,24 @@ const delegatedProps = reactiveOmit(props, 'toastOptions')
     v-bind="delegatedProps"
   >
     <template #success-icon>
-      <Icon name="carbon:checkmark" class="size-4 text-green-500" />
+      <Icon name="carbon:checkmark" class="size-4 text-brand" />
     </template>
     <template #info-icon>
-      <Icon name="carbon:information" class="size-4 text-blue-500" />
+      <Icon name="carbon:information" class="size-4 text-muted-foreground" />
     </template>
     <template #warning-icon>
-      <Icon name="carbon:warning" class="size-4 text-yellow-500" />
+      <Icon name="carbon:warning" class="size-4 text-foreground" />
     </template>
     <template #error-icon>
-      <Icon name="carbon:error" class="size-4 text-red-500" />
+      <Icon name="carbon:error" class="size-4 text-destructive" />
     </template>
     <template #loading-icon>
       <div>
-        <Icon name="carbon:circle-dash" class="size-4 animate-spin text-gray-500" />
+        <Icon name="carbon:circle-dash" class="size-4 animate-spin text-muted-foreground" />
       </div>
     </template>
     <template #close-icon>
-      <Icon name="carbon:close" class="size-4 text-gray-500" />
+      <Icon name="carbon:close" class="size-4 text-muted-foreground" />
     </template>
   </Sonner>
 </template>
