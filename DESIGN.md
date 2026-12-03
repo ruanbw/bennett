@@ -1,268 +1,317 @@
 ---
 name: Bennett
-description: 一个前端工程师的个人刊物——作品、写作与开源
+description: 一个前端工程师的工程规格表——作品、写作与开源
 colors:
-  paper: "oklch(0.987 0.003 95)"
-  paper-raised: "oklch(0.973 0.004 93)"
-  paper-sunk: "oklch(0.953 0.005 90)"
-  ink: "oklch(0.205 0.012 75)"
-  ink-secondary: "oklch(0.44 0.012 78)"
-  ink-faint: "oklch(0.52 0.011 80)"
-  rule: "oklch(0.9 0.006 88)"
-  rule-strong: "oklch(0.66 0.008 85)"
-  vermilion: "oklch(0.5 0.16 32)"
-  vermilion-wash: "oklch(0.5 0.16 32 / 0.12)"
-  paper-night: "oklch(0.168 0.006 75)"
-  paper-night-raised: "oklch(0.205 0.007 76)"
-  paper-night-sunk: "oklch(0.24 0.008 78)"
-  ink-night: "oklch(0.925 0.006 90)"
-  ink-night-secondary: "oklch(0.745 0.008 86)"
-  ink-night-faint: "oklch(0.66 0.008 82)"
-  rule-night: "oklch(0.315 0.008 78)"
-  rule-night-strong: "oklch(0.5 0.009 78)"
-  vermilion-night: "oklch(0.735 0.135 34)"
-  vermilion-night-wash: "oklch(0.735 0.135 34 / 0.18)"
+  paper: "#f2f2ee"
+  paper-raised: "#ecece6"
+  paper-sunk: "#e5e5de"
+  ink: "#0e0e0c"
+  ink-secondary: "#5a5a52"
+  ink-faint: "#6a6a61"
+  rule: "#d7d7cf"
+  rule-strong: "#8a8a80"
+  signal: "#ff481c"
+  signal-ink: "#c9350c"
+  signal-wash: "rgb(255 72 28 / 0.12)"
+  paper-night: "#0c0d0b"
+  paper-night-raised: "#131511"
+  paper-night-sunk: "#191c17"
+  ink-night: "#ecebe3"
+  ink-night-secondary: "#a4a49a"
+  ink-night-faint: "#7f8176"
+  rule-night: "#272a23"
+  rule-night-strong: "#6f7467"
+  signal-night: "#ff6a3d"
+  signal-night-bright: "#ff8a63"
 typography:
   display:
-    fontFamily: "Instrument Serif, ui-serif, Georgia, Songti SC, Noto Serif SC, serif"
-    fontSize: "clamp(2.4rem, 7vw, 4.5rem)"
-    fontWeight: 400
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "clamp(2.25rem, 10.5vw, 5.75rem)"
+    fontWeight: 500
     lineHeight: 0.98
-    letterSpacing: "-0.02em"
+    letterSpacing: "-0.055em"
   title:
-    fontFamily: "Instrument Serif, ui-serif, Georgia, Songti SC, Noto Serif SC, serif"
-    fontSize: "clamp(1.9rem, 4.6vw, 2.75rem)"
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: "-0.018em"
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "clamp(2.25rem, 5vw, 4rem)"
+    fontWeight: 500
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
   heading:
-    fontFamily: "Instrument Serif, ui-serif, Georgia, Songti SC, Noto Serif SC, serif"
-    fontSize: "1.375rem"
-    fontWeight: 400
-    lineHeight: 1.35
-    letterSpacing: "-0.012em"
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.02em"
   body:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
-    fontSize: "1.0625rem"
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.75
     letterSpacing: "0em"
   small:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
-    fontSize: "0.875rem"
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
+  caption:
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
   label:
-    fontFamily: "DM Sans, ui-sans-serif, system-ui, PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.6875rem"
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.2
-    letterSpacing: "0.16em"
+    letterSpacing: "0.1em"
+  stat:
+    fontFamily: "Inter Tight, PingFang SC, Noto Sans SC, sans-serif"
+    fontSize: "clamp(2.25rem, 4vw, 3.5rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "-0.05em"
 rounded:
-  sm: "4px"
-  md: "5px"
-  lg: "6px"
-  xl: "10px"
+  sm: "0px"
+  md: "0px"
+  lg: "0px"
+  xl: "0px"
 spacing:
   block: "3rem"
-  section: "7rem"
+  section: "6rem"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    typography: "{typography.small}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 1rem"
-    height: "2.25rem"
+    height: "2.5rem"
   button-primary-hover:
-    backgroundColor: "oklch(0.205 0.012 75 / 0.9)"
+    backgroundColor: "{colors.signal}"
+    textColor: "#ffffff"
   button-outline:
-    backgroundColor: "{colors.paper}"
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    typography: "{typography.small}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 1rem"
-    height: "2.25rem"
+    height: "2.5rem"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.ink-secondary}"
-    typography: "{typography.small}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
     padding: "0 0.75rem"
-    height: "2.25rem"
+    height: "2.5rem"
   entry:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "0"
+    padding: "1.25rem 0"
   section-heading:
     backgroundColor: "transparent"
     textColor: "{colors.ink}"
     typography: "{typography.label}"
-    padding: "0 0 1rem"
+    padding: "0 0 0.75rem"
   toc-link:
     backgroundColor: "transparent"
     textColor: "{colors.ink-secondary}"
     typography: "{typography.small}"
-    padding: "0.25rem 0"
+    padding: "0.375rem 0"
 ---
 
 # Design System: Bennett
 
 ## Overview
 
-**Creative North Star: "纸上的技术刊物"**
+**Creative North Star: "一张正在运行的工程规格表"**
 
-这个站是一本自己编的刊物。纸不是屏幕的白，而是微微偏暖的纸白；字不是 UI 的灰，而是铜版墨的黑；层级不靠卡片、阴影和描边堆出来，而靠字号跳跃、留白和纸色的三档明度差。读者先看到排版，再看到内容——排版本身要证明「这个人写得清楚」。
+这个站不是作品集模板，而是一张被排版过的工程规格纸。它要传达的不是「我很会设计」，而是「我做事有刻度」：每个区块有编号，每个条目有年份和技术栈，每个数字可核对，每条线都有理由。
 
-形态上它是单栏向多栏过渡的刊物版式：一条 72rem 的版心贯穿全站，大标题压在网格里，右栏放日期、指标和目录，段落永远左对齐。强调色只有一种——朱砂，出现在链接、选中文字和被标记的词上，一屏不超过两处。它的稀有就是它的意思。
+纸是偏灰的冷纸（`#f2f2ee`），不是暖米色，也不是纯白；墨是接近黑的炭墨；全站只有一个彩色——信号橙，像印刷校样上的套准标记，只在需要指出位置时出现。版式靠 12 栏、强横线、等宽元数据和巨大的字距收紧来建立秩序，不靠卡片、阴影、渐变或圆角。
 
-暗色不是把亮色反相，而是把纸换成暖炭、墨换成暖白、朱砂提亮到能在暗底上读清。两套模式的令牌同构，所以组件不用为暗色写第二套样式。
+形态上它是一张连续的纸：顶栏是 54px 的规格线，首屏是 2 / 7 / 3 的三段式，作品是带编号的行式索引，写作是按日期排列的日志，页脚是一行被裁掉下缘的超大字标。详情页把标题区做成规格表（年份 / 技术栈 / 链接），正文落在 8 栏、目录落在 4 栏。
 
 **Key Characteristics:**
-- 暖纸底，不用纯白；墨黑正文，不用中性灰
-- 一个强调色（朱砂），稀缺使用
-- 衬线展示体 + 无衬线正文 + 等宽只在代码里
-- 平面优先：静止元素无阴影，层级靠纸色阶差
-- 细线是排版设备（分栏、分节），不是卡片边框
-- 六档字号、一档段间距、一个版心
+- 冷纸 + 炭墨 + 一个信号橙
+- 一套无衬线（Inter Tight）负责标题、正文与 UI；等宽（IBM Plex Mono）只做元数据
+- 12 栏硬网格，分区线用墨色，条目线用细灰
+- 行式索引，不用卡片网格
+- 0 圆角，直角是版面基线
+- 等宽小标签 + 负字距大标题
+- 大面积留白 + 可核对的数字
 
 ## Colors
 
-一套暖中性色加一点朱砂：纸白到墨黑之间只有三档明度，朱砂是唯一的彩色。
+一套三档冷灰加一个信号橙。暗色不是反相，而是把纸换成暖炭、墨换成暖白。
 
 ### Primary
-- **朱砂 vermilion** (`oklch(0.5 0.16 32)`): 正文链接、`::selection`、`<mark>` 底色（12% 透明）、焦点环，以及极少数需要「指出来」的标记。它不在按钮底色上大面积出现，也不出现在标题里。
-- **朱砂夜 vermilion-night** (`oklch(0.735 0.135 34)`): 暗色模式下同一角色的提亮版本，保证在暖炭底上 4.5:1 以上。
+- **Signal** (`#ff481c`): 只用于大字号、色块、图形、悬停反色后的强调，以及页脚字标的最后一个字母。它在纸底只有 3.0:1，**不能**承担小字正文。
+- **Signal Ink** (`#c9350c`): 同一角色的文字安全版。纸底 4.68:1，用于 10–12px 的编号、链接下划线、当前目录项。小字一律用它。
+- **Signal Night** (`#ff6a3d`): 暗色下同一角色的文字版，暗底 6.85:1；`#ff8a63` 只给图形。
 
 ### Neutral
-- **纸白 paper** (`oklch(0.987 0.003 95)`): 页面底色。永远不用 `#fff`。
-- **纸面 paper-raised** (`oklch(0.973 0.004 93)`): 浮起面——卡片、弹层、目录栏、抽屉。
-- **下沉面 paper-sunk** (`oklch(0.953 0.005 90)`): 代码块、行内码、次按钮底、hover 面。
-- **墨 ink** (`oklch(0.205 0.012 75)`): 标题与正文。正文段落不用灰。
-- **墨次 ink-secondary** (`oklch(0.44 0.012 78)`): 摘要、说明、导航、日期。对比度 8:1 以上，是「退后一级」而不是「变淡」。
-- **墨微 ink-faint** (`oklch(0.52 0.011 80)`): 只给 12px 日期、面包屑、占位符与标签。它是「最淡但仍可读」的下限——纸底 5.3:1、下沉面 4.8:1，小字号也过 WCAG AA。正文仍然不用它。
-- **细线 rule** (`oklch(0.9 0.006 88)`) / **细线重 rule-strong** (`oklch(0.66 0.008 85)`): 分节线、表格框线、分隔条目用 rule；需要更实的边界（输入框、表头、作为下划线承担链接语义的细线）用 rule-strong——它至少 3:1，能被看作界面元素而不是装饰。
-- **暖炭 paper-night** (`oklch(0.168 0.006 75)`) 与配套的 `paper-night-raised`、`paper-night-sunk`、`ink-night`、`ink-night-secondary`、`ink-night-faint`、`rule-night`、`rule-night-strong`: 暗色模式的同一组角色。
+- **Paper** (`#f2f2ee`): 页面底。永远不用 `#fff`。
+- **Paper Raised** (`#ecece6`): 浮起面——弹层、下拉、输入面板。
+- **Paper Sunk** (`#e5e5de`): 代码块、行内码、悬停面、图片占位。
+- **Ink** (`#0e0e0c`): 标题与正文。
+- **Ink Secondary** (`#5a5a52`): 摘要、说明、导航。纸底 6.3:1。
+- **Ink Faint** (`#6a6a61`): 日期、坐标、计数、图注。纸底 4.86:1、下沉面 4.55:1，12px 也过 AA。
+- **Rule** (`#d7d7cf`): 条目分隔线、表格线。
+- **Rule Strong** (`#8a8a80`): 输入框、表头、需要被看作界面元素的边界，至少 3.1:1。
+- **暖炭与配套** (`#0c0d0b` / `#131511` / `#191c17` / `#ecebe3` / `#a4a49a` / `#7f8176` / `#272a23` / `#6f7467`): 暗色模式的同一组角色。
 
 ### Named Rules
-**The One Accent Rule.** 全站只有一个彩色。一屏内朱砂出现在两处以上，就说明有一处该改成墨色加下划线。
+**The One Signal Rule.** 全站只有一个彩色。一屏内信号橙出现两处以上，就说明有一处该改成墨色加下划线。
 
-**The No Pure White Rule.** 底色只用纸白；`#fff`、`bg-white` 和纯黑正文一律不出现，它们会把暖纸衬成脏色。
+**The Graphic vs Text Rule.** `#ff481c` 只给大字号、色块和图形；小字用 `#c9350c`。两者是同一色相的两个明度，不是两种颜色。
+
+**The No Pure White Rule.** 底色只用冷纸；`#fff`、`bg-white` 和纯黑正文一律不出现。
 
 ## Typography
 
-**Display Font:** Instrument Serif（中文回落 Songti SC / Noto Serif SC）
-**Body Font:** DM Sans（中文回落 PingFang SC / Microsoft YaHei）
-**Label/Mono Font:** JetBrains Mono，仅用于代码块与需要对齐的数字
+**Display / Body Font:** Inter Tight（中文回落 PingFang SC / Noto Sans SC）
+**Label / Mono Font:** IBM Plex Mono，只用于标签、日期、坐标、图注、代码与需要对齐的数字
 
-**Character:** 展示体是一支有笔锋的老衬线，负责把「写得清楚」这件事喊出来；正文是几何无衬线，负责让长文在屏幕上耐读。两者字面宽度接近，混排时行首不容易抖。中文标题落到宋体，与衬线展示体是同一类气质，不是妥协。
+**Character:** Inter Tight 是紧凑的几何无衬线，标题压到负字距后像工程图纸上的字，正文回到 16px / 1.75 又足够耐读。IBM Plex Mono 带一点机械感，但只出现在元数据里——它标记「这是注脚」，不负责表达「技术感」。
 
 ### Hierarchy
-- **Display** (400, `clamp(2.4rem, 7vw, 4.5rem)`, 0.98, -0.02em): 首页与列表页的 `h1`。最多两行，超出就删字，不改字号。
-- **Title** (400, `clamp(1.9rem, 4.6vw, 2.75rem)`, 1.04, -0.018em): 文章与项目详情页的 `h1`。
-- **Heading** (400, `1.375rem`, 1.35): 条目名、正文 `h2`/`h3`、卡片标题。
-- **Body** (400, `1.0625rem` / 17px, 1.75): 正文与长段落，行宽 68ch。
-- **Small** (400, `0.875rem`, 1.6): 摘要、元信息、列表说明。
-- **Label** (500, `0.6875rem` / 11px, 0.16em, 大写): 分区标题、标签串。这是全站唯一允许大写加字距的地方。
-- **Caption** (400, `0.75rem` / 12px, 1.5): 日期、面包屑、条目下方的计数与说明。比 label 小一档，但不需要字距和大写。
-- **Note** (400, `0.9375rem` / 15px, 1.6): 首屏与列表页右栏的规格值（所在地、篇数、时间跨度）。
-- **Stat** (400, `1.75rem` / 28px, 1.1, -0.01em): 开源区与列表页的统计数字，配 `tabular-nums`。
-- **Masthead** (400, `clamp(2.5rem, 9vw, 5rem)`, 0.95, -0.03em): 页脚报头，全站只出现一次。
+- **Display** (500, `clamp(2.25rem, 10.5vw, 5.75rem)`, 0.98, -0.055em): 首页与列表页的 `h1`。最多两行，超出就删字。
+- **Title** (500, `clamp(2.25rem, 5vw, 4rem)`, 1.02, -0.045em): 文章与项目详情页的 `h1`。
+- **Heading** (500, `1.5rem`, 1.2, -0.02em): 条目名、正文 `h2`、卡片标题。
+- **Body** (400, `1rem` / 16px, 1.75): 正文与长段落，行宽 68ch。
+- **Small** (400, `0.8125rem` / 13px, 1.6): 摘要、说明、列表副行。
+- **Caption** (400, `0.75rem` / 12px, 1.5): 日期、图注、计数。全站最小正文档。
+- **Label** (400, `0.6875rem` / 11px, 0.1em, 大写): 分区英文注脚、技术栈、坐标。等宽。
+- **Note** (400, `0.8125rem` / 13px, 1.6): 规格表里的值。
+- **Stat** (500, `clamp(2.25rem, 4vw, 3.5rem)`, 1, -0.05em): 开源数字，配 `tabular-nums`。
+- **Masthead** (600, `clamp(3.25rem, 15vw, 13.125rem)`, 0.76, -0.07em): 页脚报头，全站只出现一次，下缘被裁掉。
 
 ### Named Rules
-**The Two Faces Rule.** 一个页面最多两种字族。等宽只在真代码、命令行和数字表格里出现，不用它表达「技术感」。
+**The Two Faces Rule.** 一个页面只用两族：Inter Tight 负责所有标题与正文，IBM Plex Mono 负责所有元数据。没有第三种，也没有衬线。
 
-**The Label Must Be A Label Rule.** 11px 大写加字距的文字只能是分区标题或元信息。它不是标题上方的眉标（eyebrow），也不在它下面紧跟一个更大的标题——那样两句话在抢同一件事。
+**The Mono Is Metadata Rule.** 等宽只出现在标签、日期、坐标、图注、代码和数字里。不用它排正文，不用它排大标题，不用它制造「技术感」。
 
-**The Display Stays Under Six Rem Rule.** 展示体上限 4.5rem；再大就是海报，不是刊物。
+**The Display Stays Under Six Rem Rule.** 展示体上限 5.75rem；再大就是海报，不是规格表。
+
+**The No Italic Rule.** 中文没有真斜体。强调靠字重、信号橙、下划线或一块底色，不用 `italic`。
+
+**The Index Is Not an Eyebrow Rule.** 大标题上方的 `01 — Profile` 是版面索引，用等宽小字；它不是营销眉标，下面必须紧跟一个真正的大标题，一屏只出现一次。
 
 ### Table of Contents
-- **Style:** 11px 大写「目录」+ 底部一条 `rule`；条目左侧 1px 细线，当前项换成朱砂、文字转墨色。
+- **Style:** 11px 等宽「目录」+ 1px 左轨；当前项换成信号橙、文字转墨色。
 - **Placement:** 桌面端 sticky 在右栏（正文 8 / 目录 4）；窄屏折成正文上方的 `<details>`，不重复渲染两份。
-- **Source:** 目录由正文标题自动生成，文章正文里不要再手写一份目录。
+- **Source:** 目录由正文标题自动生成，文章正文里不要再手写一份。
 
 ## Layout
 
-**版心。** 全站一条 `72rem`（1152px）容器，两侧内边距 20px（`sm` 以上 32px），所有页面共用同一个 `PageContainer`。页面里的每一栏都从这条容器派生，不另起宽度。
+**版心。** 全站一条 `77.5rem`（1240px）容器，两侧内边距 20px（`sm` 以上 40px），所有页面共用同一个 `PageContainer`。
 
-**栅格。** 内容页是 12 栏：正文占 8 栏（行宽 68ch），右栏占 4 栏放目录或元信息；首页首屏是 8 / 4 分栏，左栏大标题，右栏竖排三项元信息（所在地、技术栈、其他入口）。窄屏全部塌成单栏，右栏的元信息移到标题下方。
+**栅格。** 12 栏。首页首屏是 2 / 7 / 3：左栏竖排 ROLE / BASE / STACK，中栏大标题与说明，右栏是 PROJECTS / ESSAYS / PACKAGES / UPDATED 规格表。详情页标题区是 2 / 10，正文与目录是 8 / 4。窄屏全部塌成 6 栏，再窄塌成单栏；规格表横过来放在标题下方。
 
-**节奏。** 段间距只有一档：`--spacing-section: 7rem`（桌面 112px），移动端降到 5rem。分区内部的小间距用 `--spacing-block: 3rem`。分区之间永远比分区内的大。
+**节奏。** 分区之间 `--spacing-section: 6rem`，分区内部 `--spacing-block: 3rem`。分区之间永远比分区内的大。
 
-**分隔。** 分区之间用一条 1px 的 `rule` 细线 + 留白，不用底色块切割，也不用卡片包裹。条目列表靠细线分条，最后一条没有线。
+**分隔。** 两层线：分区标题下方一条 1px 墨线；条目之间一条 1px 细灰线。墨线分「章」，灰线分「行」。不用底色块切割，也不用卡片包裹。
+
+**行式索引。** 作品与文章都按行排：编号 / 标题 + 副行 / 技术栈 / 年份 / 箭头。悬停时整行反色（墨底纸字），这是全站唯一的大面积反色交互。
+
+**裁切标记。** 宽屏（≥1280px）四角有 12px 的印刷裁切标记，纯装饰，`pointer-events-none`，不参与点击。
 
 ## Elevation & Depth
 
-**平面优先。** 静止的表面上没有阴影，也没有边框 + 阴影的组合。深度靠三档纸色（纸白 / 纸面 / 下沉面）和字号跳跃表达；一个元素需要「浮起来」的唯一理由是它真的离开了文档流——弹层、抽屉、Select 面板、Toast。
+**平面优先。** 静止的表面上没有阴影，也没有边框 + 阴影的组合。深度靠纸色三档、墨线层级和字号跳跃表达；一个元素需要「浮起来」的唯一理由是它真的离开了文档流——弹层、抽屉、Select 面板、Toast。
 
 ### Named Rules
-**The Tonal Depth Rule.** 需要层级时，先换纸色，再调字号，最后才考虑阴影。三级之内解决不了的问题，通常是内容该拆，而不是需要更多阴影。
+**The Tonal Depth Rule.** 需要层级时，先换纸色，再调字号，最后才考虑阴影。三级之内解决不了的问题，通常是内容该拆。
 
 **The One Elevation Rule.** 一个元素要么有边界（1px 细线），要么有阴影，不同时具备两者。
 
 ## Shapes
 
-**方角为主。** 内容元素（封面图、条目、分区块）一律直角，圆角为 0。只有真正的控件（按钮、输入框、弹层、标签）才有圆角，且很小：`--radius` 6px，`sm` 4px，`md` 5px，`xl` 10px 只给抽屉顶部。
+**直角。** `--radius: 0`。内容、按钮、输入框、弹层一律直角。没有 4px，也没有 6px——圆角不是这套系统的语法。
 
-**细线。** 1px 是排版工具：分节、分条、分栏。它不用来给卡片勾边——需要边界的地方用纸色阶差。
+**细线。** 1px 是排版工具：分章、分条、分栏。它不用来给卡片勾边——这套系统里没有卡片。
 
-**块面。** 首屏图片按 4:3 裁切、直角、贴齐左边缘；图片是平面印刷的插页，不是浮起的卡片。
+**块面。** 封面图 16:9、直角、1px 边线，图注在下方，等宽 9px 大写。图片是规格表里的 FIG，不是浮起的卡片。
 
 ## Components
 
 ### Buttons
-- **Shape:** 小圆角（5px），高 36px（`default`）/ 32px（`sm`）/ 40px（`lg`）。
-- **Primary:** 墨底纸字（`bg-primary text-primary-foreground`），无阴影、无渐变，hover 时底色降到 90% 不透明度。
-- **Outline:** 纸底 + `rule-strong` 细线 + 墨字，hover 换成下沉面。
-- **Ghost:** 透明底 + `ink-secondary` 字，hover 换成下沉面。图标按钮同尺寸方形。
-- **Focus:** 原生可聚焦元素（链接、按钮、`summary`）由 base 层统一给 `2px` 朱砂外描边、`2px` 偏移；shadcn 组件继续用 `focus-visible:ring-1 ring-ring`。两者不叠加，也不做外发光。
+- **Shape:** 直角，高 40px（`px-4 py-2.5`）。
+- **Primary:** 墨底纸字，等宽 10px 大写；hover 换成信号橙底白字。
+- **Outline:** 透明底 + 墨色 1px 线；hover 换成墨底纸字。
+- **Ghost:** 透明底 + 墨次字；hover 换成下沉面。
+- **Focus:** 原生可聚焦元素由 base 层统一给 2px 信号橙外描边、2px 偏移。shadcn 组件继续用 `focus-visible:ring-1 ring-ring`，两者不叠加。
 - **Disabled:** `opacity-50`，不改颜色，不动布局。
 
 ### Tags / Labels
-- **Style:** 11px 大写加字距的无衬线文字，墨微色，斜杠分隔（`TypeScript / Vue / Nuxt`），没有底色和边框，不用等宽字体。
+- **Style:** 等宽 9–10px 大写，字距 `0.06–0.1em`，墨微色，斜杠分隔（`Python / FastAPI / PostgreSQL`）。
+- **No pills.** 没有底色、没有边框、没有圆角。标签是注脚，不是徽章。
 - **While in a list:** 最多三项，超出截断，不换行。
 
-### Cards / Containers
-- **Corner Style:** 直角（0）。
-- **Entry title:** 作品标题统一是「名字 — 一句说明」：名字用展示体，说明退成小字，两者拆开排，避免三列网格里出现一堵长标题的墙。
-- **Background:** 透明或纸面，靠留白与细线分组。
-- **Shadow Strategy:** 静止时无阴影（见 Elevation & Depth）。
-- **Border:** 只在列表条目之间用 1px `rule`。
-- **Internal Padding:** 条目纵向 1.75rem，横向 0——文字始终贴齐版心。
-
-### Inputs / Fields
-- **Style:** 纸底、`rule-strong` 1px 线、5px 圆角、高 36px。
-- **Focus:** 边框换成朱砂环，不改变尺寸、不加阴影。
-- **Error / Disabled:** 错误用 `destructive` 描边 + 说明文字在下方；禁用降到 50% 不透明度。
-
-### Navigation
-- **Style:** 刊头式页眉，底部一条 `rule` 细线。左侧头像（34px 圆形，1px 纸色环）+ 名字 + 一句定位，右侧 2–3 个文字入口加主题切换。
-- **Typography:** 入口用 `small`（14px）墨次色，hover 换成下沉面底；当前页转墨色并加一条贴着文字下缘的朱砂细线（`after:` 伪元素，1px）。`aria-current="page"` 由 NuxtLink 自动带上，视觉与语义同时成立。
-- **Mobile:** 不折叠成汉堡菜单；藏掉定位语与 GitHub，保留两个入口与主题切换，单行不换行。
+### Rows / Entries
+- **Structure:** `编号 | 标题 + 副行 | 技术栈 | 年份 | 箭头`，五列，底部 1px `rule`。
+- **Title:** Inter Tight 500，21–24px，负字距 -0.025em；副行 13px 墨次，单行截断。
+- **Hover:** 整行 `bg-foreground text-background`；编号转亮橙，副行与元数据降到 60–70% 纸色。
+- **Padding:** 纵向 1.25rem，横向 0——文字始终贴齐版心。
+- **No thumbnail in the row.** 封面留给分区里的 FIG 大图，行里只放文字。
 
 ### Section Heading
-- **Style:** 11px 大写加字距的分区名（墨色）+ 右侧可选操作，底部一条 1px `rule`，间距 1rem。
-- **No numbering:** 分区不编号。位置和字号已经说明顺序，01 / 02 / 03 只是装饰。
+- **Style:** `编号（等宽 10px 信号橙） + 中文名（20px 500） + 英文注脚（等宽 10px 墨微） + 右侧操作`，底部一条 1px 墨线。
+- **Numbering:** 分区编号是版面索引，从 01 开始，跨页连续；不要为了「好看」跳号。
+
+### Navigation
+- **Style:** 54px 吸顶规格线，底部一条 `rule` 细线，纸底不透明，不做毛玻璃。
+- **Left:** 9px 信号橙方块 + `Bennett` 字标 + 等宽 `PORTFOLIO / 2026`。
+- **Center:** 等宽 10px 大写入口（作品 / 写作 / GitHub），当前页在栏底压一条 2px 信号橙线。
+- **Right:** 状态点 + `中国 / 远程 · UTC+8`（≥1024px）、主题切换、语言切换（ZH / EN 等宽小字）。
+- **Mobile:** 不折叠成汉堡菜单；藏掉期号、状态与 GitHub，保留两个入口、主题与语言，单行不换行。
+
+### Inputs / Fields
+- **Style:** 纸底、`rule-strong` 1px 线、直角、高 36px。
+- **Focus:** 边框换成信号橙环，不改变尺寸、不加阴影。
+- **Error / Disabled:** 错误用 `destructive` 描边 + 说明文字在下方；禁用降到 50% 不透明度。
+
+## Motion
+
+**三档时长，一种缓动。** `--duration-fast: 120ms`（hover / 颜色）、`--duration-base: 200ms`（面板 / 展开）、`--duration-slow: 420ms`（首屏 / 大图）。缓动统一 `cubic-bezier(0.2, 0, 0, 1)`：快、稳、不回弹。
+
+**允许的动效：** 颜色与底色的切换、行悬停反色、箭头位移 2–4px、图片 `scale(1.02)`、主题切换的圆形扩散、路由淡入淡出 240ms。
+
+**禁止的动效：** 视差、滚动劫持、弹跳、发光、逐字打字机（终端提示符除外）、超过 500ms 的首屏等待。
+
+**Reduced motion:** `prefers-reduced-motion: reduce` 下关掉位移与缩放，只保留颜色变化。
+
+## Accessibility
+
+- **Contrast:** 正文墨色 ≥16:1；墨次 6.3:1；墨微 4.86:1（纸底）/ 4.55:1（下沉面）；小字信号橙用 `#c9350c`（4.68:1），图形用 `#ff481c`（3.0:1）。所有小字过 AA。
+- **Focus:** base 层统一 2px 外描边；skip link 在第一个 Tab 出现，落在 `#main-content`。
+- **Labels:** 11px 是元数据下限，12px 是正文下限；再小就不可读，不是「更精致」。
+- **TOC:** 只在 ≥1024px 挂滚动监听；移动端目录是 `<details>`，不参与高亮计算。
+- **Motion:** 所有位移动画在 reduced-motion 下关闭。
+- **Semantics:** `aria-current` 由 NuxtLink 自带；装饰性编号、裁切标记、页脚字标一律 `aria-hidden`。
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** 用 `bg-background` / `text-foreground` / `text-muted-foreground` / `border-border` 这些语义类，色值只在 `tailwindcss.css` 的令牌层定义。
-- **Do** 让正文落在墨色上；需要退后一级时用 `ink-secondary`（8:1 以上），不要用 `ink-faint`。
-- **Do** 用字号和留白建立层级：一个大标题，一个小标签，中间不要第三档。
-- **Do** 只在链接、选中文字、需要被指出的词上用朱砂；一屏最多两处。
-- **Do** 给每个可交互元素键盘焦点：优先靠 base 层的外描边，组件内自定义时用 `focus-visible:ring-1 ring-ring`；不要 `outline-none` 之后什么都不给。
+- **Do** 用墨线分章、灰线分行；线的粗细只有 1px 和 2px（当前导航）两种。
+- **Do** 让正文落在墨色上；需要退后一级时用 `ink-secondary`（6.3:1），元信息才用 `ink-faint`。
+- **Do** 用字号、字重和留白建立层级：一个大标题，一个等宽标签，中间不要第三档。
+- **Do** 只在编号、链接、当前目录项和悬停反色上用信号橙；一屏最多两处。
+- **Do** 给每个可交互元素键盘焦点；不要 `outline-none` 之后什么都不给。
 - **Do** 标题最多两行；放不下先删字，再考虑加宽版心。
-- **Do** 一个页面一种字族组合：展示体 + 正文体，代码才用等宽。
+- **Do** 保持 0 圆角；需要「软」的时候用留白，不用半径。
 
 ### Don't:
-- **Don't** 用纯白底、纯黑字或中性灰（`gray-*`、`slate-*`、`zinc-*`）——它们不在纸墨体系里。
+- **Don't** 用衬线、暖米纸或朱砂——旧方向已经退役，不要混进来。
+- **Don't** 用纯白底、纯黑字或中性灰（`gray-*`、`slate-*`、`zinc-*`）。
 - **Don't** 给静止元素加阴影，也不要「1px 边框 + 大阴影」这种双重层级的卡片。
-- **Don't** 用渐变、玻璃模糊、彩色发光当作装饰。
-- **Don't** 用卡片网格承载列表；条目用细线分隔，图片直角贴边。
-- **Don't** 在标题上方加眉标、徽章或「New ·」标签；分区名只能出现在分区标题的位置。
-- **Don't** 把等宽字体当成技术感的装饰；它只属于代码和数据。
-- **Don't** 给正文段落用灰色小字——正文永远 17px、墨色、1.75 行高。
-- **Don't** 在圆角上做文章：内容直角，控件 4–6px，别额外发明半径档位。
+- **Don't** 用渐变、玻璃模糊、彩色发光、噪点纹理当作装饰。
+- **Don't** 用卡片网格承载列表；条目用行和细线，图片直角贴边。
+- **Don't** 用胶囊标签、圆角徽章、`New ·` 角标。
+- **Don't** 把等宽字体当成技术感的装饰；它只属于元数据、代码和数字。
+- **Don't** 给正文段落用灰色小字——正文永远 16px、墨色、1.75 行高。
+- **Don't** 在标题上玩字体大小之外的把戏：没有描边字、没有渐变字、没有阴影字。

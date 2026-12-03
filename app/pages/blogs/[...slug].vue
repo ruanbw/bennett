@@ -88,46 +88,62 @@ useHead({
   <PageContainer v-if="doc">
     <nav
       aria-label="面包屑"
-      class="flex items-center gap-1.5 pt-10 text-caption text-faint sm:pt-14"
+      class="flex items-center gap-2 pt-10 font-mono text-[10px] tracking-[0.08em] text-faint uppercase sm:pt-14"
     >
-      <NuxtLink to="/" class="text-muted-foreground transition-colors hover:text-foreground">
+      <NuxtLink to="/" class="transition-colors hover:text-foreground">
         首页
       </NuxtLink>
       <span aria-hidden="true">/</span>
-      <NuxtLink to="/blogs" class="text-muted-foreground transition-colors hover:text-foreground">
+      <NuxtLink to="/blogs" class="transition-colors hover:text-foreground">
         写作
       </NuxtLink>
     </nav>
 
     <article>
-      <header class="border-b border-border pt-8 pb-8">
-        <h1 class="font-display text-title text-balance">
-          {{ doc.title }}
-        </h1>
-        <p v-if="doc.description" class="mt-5 max-w-[62ch] text-body text-muted-foreground">
-          {{ doc.description }}
-        </p>
-        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-faint">
-          <time
-            v-if="doc.date"
-            :datetime="new Date(doc.date as string | Date).toISOString()"
-            class="tabular-nums"
-          >
-            {{ formatDate(doc.date as string | Date) }}
-          </time>
-          <span v-if="tags.length" aria-hidden="true">/</span>
-          <span v-if="tags.length" class="text-label uppercase">
-            {{ tags.join(' / ') }}
-          </span>
+      <header class="border-b border-foreground pt-8 pb-10">
+        <div class="grid grid-cols-6 gap-x-6 gap-y-8 lg:grid-cols-12">
+          <div class="col-span-6 lg:col-span-2">
+            <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+              Published
+            </p>
+            <time
+              v-if="doc.date"
+              :datetime="new Date(doc.date as string | Date).toISOString()"
+              class="mt-1.5 block font-mono text-[11px] tabular-nums"
+            >
+              {{ formatDate(doc.date as string | Date) }}
+            </time>
+            <template v-if="tags.length">
+              <p class="mt-6 font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+                Tags
+              </p>
+              <p class="mt-1.5 font-mono text-[10px] leading-relaxed tracking-[0.06em] text-muted-foreground uppercase">
+                {{ tags.join(' / ') }}
+              </p>
+            </template>
+          </div>
+
+          <div class="col-span-6 lg:col-span-10">
+            <p class="mb-6 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+              <span class="h-0.5 w-5 bg-brand-bright" aria-hidden="true" />
+              02 — Essay
+            </p>
+            <h1 class="text-title text-balance">
+              {{ doc.title }}
+            </h1>
+            <p v-if="doc.description" class="mt-5 max-w-[62ch] text-body leading-relaxed text-muted-foreground">
+              {{ doc.description }}
+            </p>
+          </div>
         </div>
       </header>
 
       <!-- 移动端：目录折叠在正文上方（桌面端由右侧 sticky 栏承担） -->
       <details
         v-if="tocLinks.length"
-        class="mt-8 rounded-md border border-border p-4 lg:hidden"
+        class="mt-8 border border-border p-4 lg:hidden"
       >
-        <summary class="cursor-pointer text-label font-medium uppercase text-muted-foreground">
+        <summary class="cursor-pointer font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
           目录
         </summary>
         <div class="mt-3">
@@ -136,7 +152,7 @@ useHead({
       </details>
 
       <!-- 正文 + 右侧目录 -->
-      <div class="mt-10 grid gap-x-16 lg:grid-cols-12">
+      <div class="mt-10 grid gap-x-12 lg:grid-cols-12">
         <!-- min-w-0：grid 子项默认 min-width:auto，会被正文里长代码行的
              min-content 宽度撑开，导致移动端整页横向溢出 -->
         <div class="prose min-w-0 max-w-[var(--container-measure)] lg:col-span-8">
@@ -145,52 +161,25 @@ useHead({
 
         <!-- 桌面端右侧 sticky 目录 -->
         <aside v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
-          <div class="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto pb-8">
+          <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
             <TableOfContents :links="tocLinks" />
           </div>
         </aside>
       </div>
     </article>
 
-    <section v-if="related.length" class="pt-16 pb-16">
-      <SectionHeading title="相关阅读">
+    <section v-if="related.length" class="mt-16 border-t border-foreground pt-12 pb-14">
+      <SectionHeading index="03" title="相关阅读" en="Related">
         <NuxtLink
           to="/blogs"
-          class="text-caption text-muted-foreground transition-colors hover:text-foreground"
+          class="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase transition-colors hover:text-foreground"
         >
           全部文章 →
         </NuxtLink>
       </SectionHeading>
-      <ul>
-        <li
-          v-for="post in related"
-          :key="post.path"
-          class="border-b border-border last:border-b-0"
-        >
-          <NuxtLink
-            :to="post.path"
-            class="group grid gap-1 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-          >
-            <time
-              :datetime="new Date(post.date as string | Date).toISOString()"
-              class="text-caption tabular-nums text-faint sm:col-span-2"
-            >
-              {{ formatDate(post.date as string | Date) }}
-            </time>
-            <div class="sm:col-span-10">
-              <h3 class="font-display text-heading leading-snug transition-colors group-hover:text-brand">
-                {{ post.title }}
-              </h3>
-              <p
-                v-if="post.description"
-                class="mt-1.5 max-w-[62ch] text-small text-muted-foreground"
-              >
-                {{ post.description }}
-              </p>
-            </div>
-          </NuxtLink>
-        </li>
-      </ul>
+      <div class="mt-0">
+        <PostRow v-for="post in related" :key="post.path" :post="post" />
+      </div>
     </section>
   </PageContainer>
 </template>

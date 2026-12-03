@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /**
- * 页眉：刊物刊头。左侧头像 + 名字 + 一句定位，右侧文字导航与主题切换。
- * 不用图标按钮承担导航——图标没有可读的名字，也撑不起「刊物」这个形态。
+ * 页眉：一条 54px 的规格线。
+ * 左侧品牌（色块 + 字标 + 期号），中间导航，右侧状态、主题与语言。
+ * 导航用文字，不用图标；吸顶但不做毛玻璃，保持纸面的平。
  */
 const navs = [
   { name: '作品', href: '/projects' },
@@ -10,33 +11,21 @@ const navs = [
 </script>
 
 <template>
-  <header class="border-b border-border">
-    <PageContainer class="flex min-h-18 items-center justify-between gap-6">
-      <NuxtLink to="/" class="flex shrink-0 items-center gap-3" aria-label="首页">
-        <NuxtImg
-          src="/avatar.jpg"
-          alt="Bennett"
-          width="34"
-          height="34"
-          sizes="34px"
-          densities="1x 2x"
-          quality="80"
-          format="webp"
-          preload
-          fetchpriority="high"
-          decoding="async"
-          class="size-[34px] rounded-full object-cover ring-1 ring-border"
-        />
-        <span class="font-display text-lg leading-none">Bennett</span>
+  <header class="sticky top-0 z-40 border-b border-border bg-background">
+    <PageContainer class="flex h-[54px] items-center justify-between gap-5">
+      <NuxtLink to="/" class="flex shrink-0 items-baseline gap-2.5" aria-label="Bennett 首页">
+        <span class="size-[9px] shrink-0 translate-y-[-1px] bg-brand-bright" aria-hidden="true" />
+        <span class="text-[14px] leading-none font-semibold tracking-[0.01em]">Bennett</span>
+        <span class="hidden font-mono text-[9px] tracking-[0.12em] text-faint uppercase sm:inline">Portfolio / 2026</span>
       </NuxtLink>
 
-      <nav class="flex items-center gap-1" aria-label="主导航">
+      <nav class="flex items-center gap-0.5 sm:gap-1" aria-label="主导航">
         <NuxtLink
           v-for="nav in navs"
           :key="nav.href"
           :to="nav.href"
-          class="relative rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          active-class="font-medium text-foreground after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:bg-brand after:content-['']"
+          class="relative px-2 py-1.5 font-mono text-[10px] tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground sm:px-2.5"
+          active-class="text-foreground after:absolute after:inset-x-2 after:-bottom-[16px] after:h-[2px] after:bg-brand sm:after:inset-x-2.5"
         >
           {{ nav.name }}
         </NuxtLink>
@@ -44,10 +33,19 @@ const navs = [
           href="https://github.com/ruanbw"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden rounded-md px-2.5 py-1.5 text-small whitespace-nowrap text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+          class="hidden px-2.5 py-1.5 font-mono text-[10px] tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
         >GitHub</a>
-        <ThemeToggle />
       </nav>
+
+      <div class="flex shrink-0 items-center gap-3">
+        <span class="hidden items-center gap-1.5 font-mono text-[9px] tracking-[0.08em] text-muted-foreground uppercase lg:flex">
+          <span class="size-1.5 rounded-full bg-brand-bright" aria-hidden="true" />
+          中国 / 远程 · UTC+8
+        </span>
+        <span class="hidden h-4 w-px bg-border lg:block" aria-hidden="true" />
+        <ThemeToggle />
+        <LanguageSwitcher />
+      </div>
     </PageContainer>
   </header>
 </template>

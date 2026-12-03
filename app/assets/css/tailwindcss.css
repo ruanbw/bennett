@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ══════════════════════════════════════════════════════════════
-   主题：技术刊物 · 纸墨（DESIGN.md 是这套令牌的说明书）
+   主题：工程规格表（DESIGN.md 是这套令牌的说明书）
 
    三层结构，改动时按顺序往下走：
      1. 原始色  --paper-* / --ink-* / --rule-* / --brand-*
@@ -16,65 +16,67 @@
    ══════════════════════════════════════════════════════════════ */
 
 @theme {
-  /* 字体：Instrument Serif 只做展示级标题，DM Sans 承担正文与 UI，
-     JetBrains Mono 只出现在代码与数字对齐处。中文标题按 fallback 落到宋体，
-     与衬线展示体同一气质。 */
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --font-display: "Instrument Serif", ui-serif, Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 字体：一套无衬线负责标题、正文与 UI，等宽只做元数据、标签与数字。
+     标题靠字重和负字距立住，不靠第二种字族。 */
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* 字号阶梯：全站只保留六档。页面标题用 display / title，
-     分区标题与日期用 label，正文尺寸由 .prose 统一。 */
-  --text-display: clamp(2.4rem, 7vw, 4.5rem);
+  /* 字号阶梯：展示体压紧字距，正文保持 16px / 1.75 的阅读节奏。 */
+  --text-display: clamp(2.25rem, 10.5vw, 5.75rem);
   --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.02em;
-  /* 报头：页脚只出现一次的名字，比 display 更大一档 */
-  --text-masthead: clamp(2.5rem, 9vw, 5rem);
-  --text-masthead--line-height: 0.95;
-  --text-masthead--letter-spacing: -0.03em;
-  --text-title: clamp(1.9rem, 4.6vw, 2.75rem);
-  --text-title--line-height: 1.04;
-  --text-title--letter-spacing: -0.018em;
-  --text-heading: 1.375rem;
-  --text-heading--line-height: 1.35;
-  --text-subhead: 1.75rem;
-  --text-subhead--line-height: 1.25;
-  --text-body: 1.0625rem;
+  --text-display--letter-spacing: -0.055em;
+  --text-display--font-weight: 500;
+  /* 报头：页脚只出现一次的字标，横向撑满并裁掉下缘 */
+  --text-masthead: clamp(3.25rem, 15vw, 13.125rem);
+  --text-masthead--line-height: 0.76;
+  --text-masthead--letter-spacing: -0.07em;
+  --text-masthead--font-weight: 600;
+  --text-title: clamp(2.25rem, 5vw, 4rem);
+  --text-title--line-height: 1.02;
+  --text-title--letter-spacing: -0.045em;
+  --text-title--font-weight: 500;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-heading--font-weight: 500;
+  --text-subhead: 2rem;
+  --text-subhead--line-height: 1.15;
+  --text-subhead--letter-spacing: -0.03em;
+  --text-body: 1rem;
   --text-body--line-height: 1.75;
-  --text-small: 0.875rem;
+  --text-small: 0.8125rem;
   --text-small--line-height: 1.6;
   --text-label: 0.6875rem;
   --text-label--line-height: 1.2;
-  --text-label--letter-spacing: 0.16em;
+  --text-label--letter-spacing: 0.12em;
 
-  /* 辅助档：日期、面包屑、说明性元信息。比分档更小，但必须仍是可读正文，
-     所以字号不低于 12px，颜色走 --ink-3（已调到 4.5:1 以上）。 */
+  /* 辅助档：日期、坐标、计数。12px 是可读下限，颜色走 --ink-3（≥4.5:1）。 */
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.5;
-  /* 规格值：首页与列表页 dl 里的地名、篇数、时间跨度
-     （0.9375rem 落在 body 与 small 之间，单列一档免得再出现魔数） */
-  --text-note: 0.9375rem;
+  --text-note: 0.8125rem;
   --text-note--line-height: 1.6;
-  /* 统计数字：展示体 + 等宽数字，比 heading 大、比 subhead 小 */
-  --text-stat: 1.75rem;
-  --text-stat--line-height: 1.1;
-  --text-stat--letter-spacing: -0.01em;
+  /* 统计数字：比标题更紧，配 tabular-nums 对齐 */
+  --text-stat: clamp(2.25rem, 4vw, 3.5rem);
+  --text-stat--line-height: 1;
+  --text-stat--letter-spacing: -0.05em;
+  --text-stat--font-weight: 500;
 
   /* 版心与节奏：一个页面只用一个版心，段间距只有一档 */
-  --container-page: 72rem;
+  --container-page: 77.5rem;
   --container-measure: 68ch;
-  --spacing-section: 7rem;
+  --spacing-section: 6rem;
   --spacing-block: 3rem;
 
-  /* 线性缓动：纸张翻动的观感，不用弹性回弹 */
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  /* 直线缓动：规格表要快、要稳，不要回弹 */
+  --ease-editorial: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: calc(var(--radius) - 1px);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -99,6 +101,7 @@
   /* 主题自有语义色 */
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-bright: var(--brand-bright);
   --color-rule: var(--rule);
   --color-faint: var(--ink-3);
   --color-rule-strong: var(--rule-strong);
@@ -120,22 +123,22 @@
 }
 
 :root {
-  /* ── 1. 原始色：暖纸与墨 ───────────────────────────────── */
-  --paper-0: oklch(0.987 0.003 95); /* 页面底：暖白纸，不用纯白 */
-  --paper-1: oklch(0.973 0.004 93); /* 浮起面：卡片、弹层、目录栏 */
-  --paper-2: oklch(0.953 0.005 90); /* 下沉面：代码块、行内码、按钮底 */
-  --ink-1: oklch(0.205 0.012 75); /* 标题与正文，铜版墨 */
-  --ink-2: oklch(0.44 0.012 78); /* 次要文字：摘要、说明、导航 */
-  /* 0.52 是「最淡但仍可读」的下限：纸底 5.3:1、下沉面 4.8:1，
-     小字号元信息（日期、面包屑）过得了 WCAG AA。 */
-  --ink-3: oklch(0.52 0.011 80); /* 仅限标签、占位、装饰性编号 */
-  --rule: oklch(0.9 0.006 88); /* 排版细线 */
-  --rule-strong: oklch(0.66 0.008 85); /* 3:1：链接下划线、输入框描边、滚动条 */
-  --brand-ink: oklch(0.5 0.16 32); /* 朱砂：全站唯一强调色 */
-  --brand-wash: oklch(0.5 0.16 32 / 0.12);
+  /* ── 1. 原始色：冷纸与炭墨 ─────────────────────────────── */
+  --paper-0: #f2f2ee; /* 页面底：偏灰的纸，不用纯白 */
+  --paper-1: #ecece6; /* 浮起面：弹层、卡片、输入面板 */
+  --paper-2: #e5e5de; /* 下沉面：代码块、行内码、悬停面 */
+  --ink-1: #0e0e0c; /* 标题与正文 */
+  --ink-2: #5a5a52; /* 次要文字：摘要、导航、说明 */
+  /* 0. 6a6a61 在纸底 4.86:1、下沉面 4.55:1，12px 元信息仍过 AA。 */
+  --ink-3: #6a6a61; /* 标签、坐标、计数 */
+  --rule: #d7d7cf; /* 排版细线 */
+  --rule-strong: #8a8a80; /* 3.1:1：输入框、表头、链接下划线 */
+  --brand-ink: #c9350c; /* 信号橙的文字安全版：纸底 4.68:1 */
+  --brand-bright: #ff481c; /* 信号橙：只用于大字号、色块与图形 */
+  --brand-wash: rgb(255 72 28 / 0.12);
 
   /* ── 2. 语义角色 ───────────────────────────────────────── */
-  --radius: 0.375rem;
+  --radius: 0rem; /* 规格表没有圆角：直角是版面的基线 */
   --background: var(--paper-0);
   --foreground: var(--ink-1);
   --card: var(--paper-1);
@@ -153,17 +156,17 @@
   --brand: var(--brand-ink);
   --brand-foreground: var(--paper-0);
   --highlight: var(--brand-wash);
-  --destructive: oklch(0.55 0.2 27);
+  --destructive: #b42318;
   --destructive-foreground: var(--paper-0);
   --border: var(--rule);
   --input: var(--rule-strong);
   --ring: var(--brand-ink);
 
-  --chart-1: oklch(0.55 0.14 32);
-  --chart-2: oklch(0.55 0.09 190);
-  --chart-3: oklch(0.62 0.1 130);
-  --chart-4: oklch(0.72 0.12 85);
-  --chart-5: oklch(0.5 0.04 250);
+  --chart-1: #c9350c;
+  --chart-2: #5a5a52;
+  --chart-3: #8a8a80;
+  --chart-4: #c9c9c0;
+  --chart-5: #0e0e0c;
 
   --sidebar: var(--paper-1);
   --sidebar-foreground: var(--ink-1);
@@ -175,31 +178,32 @@
   --sidebar-ring: var(--brand-ink);
 
   /* 3. 动效：三档时长，一种缓动 */
-  --duration-fast: 150ms;
-  --duration-base: 280ms;
-  --duration-slow: 520ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 420ms;
 }
 
 .dark {
-  /* 暗色不是把亮色反相：纸变成暖炭，墨变成暖白，朱砂提亮以保住对比度 */
-  --paper-0: oklch(0.168 0.006 75);
-  --paper-1: oklch(0.205 0.007 76);
-  --paper-2: oklch(0.24 0.008 78);
-  --ink-1: oklch(0.925 0.006 90);
-  --ink-2: oklch(0.745 0.008 86);
-  --ink-3: oklch(0.66 0.008 82);
-  --rule: oklch(0.315 0.008 78);
-  --rule-strong: oklch(0.5 0.009 78);
-  --brand-ink: oklch(0.735 0.135 34);
-  --brand-wash: oklch(0.735 0.135 34 / 0.18);
+  /* 暗色不是反相：纸变成暖炭，墨变成暖白，信号橙提亮以保住对比度 */
+  --paper-0: #0c0d0b;
+  --paper-1: #131511;
+  --paper-2: #191c17;
+  --ink-1: #ecebe3;
+  --ink-2: #a4a49a;
+  --ink-3: #7f8176;
+  --rule: #272a23;
+  --rule-strong: #6f7467;
+  --brand-ink: #ff6a3d;
+  --brand-bright: #ff8a63;
+  --brand-wash: rgb(255 106 61 / 0.16);
 
-  --destructive: oklch(0.68 0.17 25);
+  --destructive: #ff7b72;
 
-  --chart-1: oklch(0.735 0.135 34);
-  --chart-2: oklch(0.74 0.09 190);
-  --chart-3: oklch(0.76 0.1 130);
-  --chart-4: oklch(0.8 0.11 85);
-  --chart-5: oklch(0.68 0.04 250);
+  --chart-1: #ff6a3d;
+  --chart-2: #a4a49a;
+  --chart-3: #6f7467;
+  --chart-4: #3d4238;
+  --chart-5: #ecebe3;
 }
 
 @layer base {
@@ -210,14 +214,6 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-  }
-
-  body {
-    @apply bg-background font-sans text-foreground antialiased;
-    caret-color: var(--brand);
-  }
-
-  html {
     scrollbar-color: var(--rule-strong) var(--background);
     scrollbar-width: thin;
     /* 换页时文档高度会变，滚动条出现/消失会让整页横向挪一截；
@@ -225,18 +221,22 @@
     scrollbar-gutter: stable;
   }
 
-  /* 代码与数字：等宽只在真代码里出现，正文永远用正文族 */
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    caret-color: var(--brand);
+  }
+
+  /* 代码与数字：等宽只在真代码、标签和需要对齐的数字里出现 */
   :where(code, kbd, samp, pre) {
     font-family: var(--font-mono);
     font-feature-settings: "liga" 0;
   }
 
-  /* 键盘可见性：只给原生可聚焦元素一个统一的环，组件里显式 outline-none
-     的（shadcn 按钮等）继续用自己的 box-shadow ring，两套不叠加。 */
+  /* 键盘可见性：只给原生可聚焦元素一个统一的环 */
   :where(a, button, [role='button'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
   }
 
   ::selection {
@@ -254,9 +254,8 @@
 /* ══════════════════════════════════════════════════════════════
    正文排版（博客与项目详情共用一套）
 
-   排版插件的默认色是 Tailwind 自带的中性灰，这里全部换成本主题令牌；
-   暗色不再靠 prose-invert 另开一套色，令牌本身会翻转，所以 invert 变量
-   跟亮色指向同一组值。
+   标题与正文同一字族，靠字重、负字距和上方留白分层；
+   引用用一条 2px 信号橙左线，不做斜体。
    ══════════════════════════════════════════════════════════════ */
 .prose {
   --tw-prose-body: var(--foreground);
@@ -297,11 +296,11 @@
   line-height: 1.8;
 }
 
-/* 正文标题也走展示体，与页面标题同一气质 */
+/* 正文标题与全站同一族，靠字重和负字距立住 */
 .prose :where(h2, h3, h4) {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.012em;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.025em;
   /* 标题断行求均，避免末行剩一个孤字 */
   text-wrap: balance;
 }
@@ -312,24 +311,24 @@
 }
 
 .prose :where(h2) {
-  font-size: var(--text-subhead);
-  line-height: 1.25;
-  margin-top: 2.6em;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 2.4em;
 }
 
 .prose :where(h3) {
-  font-size: var(--text-heading);
+  font-size: 1.25rem;
   line-height: 1.3;
 }
 
-/* MDC 会在标题里生成锚点链接：标题颜色必须跟正文标题一致，不能被链接色染成朱砂 */
+/* MDC 会在标题里生成锚点链接：标题颜色必须跟正文标题一致，不能被链接色染成信号橙 */
 .prose :where(h1, h2, h3, h4, h5, h6) a,
 .prose :where(h1, h2, h3, h4, h5, h6) a:hover {
   color: inherit;
   text-decoration: none;
 }
 
-/* 链接用朱砂 + 一条随字走的细下划线，不靠颜色加粗加亮 */
+/* 链接用信号橙 + 一条随字走的细下划线 */
 .prose :where(a) {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -344,7 +343,7 @@
 
 .prose :where(code):not(:where(pre *)) {
   background: var(--paper-2);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding: 0.16em 0.36em;
   font-size: 0.875em;
   font-weight: 400;
@@ -357,20 +356,20 @@
 
 .prose :where(pre) {
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 0;
 }
 
-/* 引用不做斜体（中文斜体是伪斜），也不用彩色左侧粗线：
-   一条上方细线加留白，是刊物里拉版引文的做法。 */
+/* 引用不做斜体（中文斜体是伪斜），也不用彩色粗线铺满：
+   2px 左线 + 缩进，像规格书里的备注。 */
 .prose :where(blockquote) {
-  font-family: var(--font-display);
-  font-size: 1.25em;
+  font-family: var(--font-sans);
+  font-size: 1.0625em;
   font-style: normal;
-  color: var(--foreground);
+  color: var(--ink-2);
   border: 0;
-  border-top: 1px solid var(--border);
-  padding: 1.2em 0 0;
-  margin-inline: 0;
+  border-left: 2px solid var(--brand);
+  padding: 0.15em 0 0.15em 1.25rem;
+  margin: 2em 0;
 }
 
 .prose :where(blockquote) > p:first-child {
@@ -387,7 +386,10 @@
 }
 
 .prose :where(figcaption) {
-  font-size: var(--text-small);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
 }
 
 .prose :where(table) {

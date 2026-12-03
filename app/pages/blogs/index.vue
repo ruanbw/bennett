@@ -41,14 +41,6 @@ const postsByYear = computed(() => {
   return [...map.entries()].sort((a, b) => b[0] - a[0])
 })
 
-/** 年份已经在分区标题上，条目里只留月日 */
-function monthDay(v: string | Date | number) {
-  const d = new Date(v)
-  if (Number.isNaN(d.getTime()))
-    return ''
-  return `${String(d.getUTCMonth() + 1).padStart(2, '0')}.${String(d.getUTCDate()).padStart(2, '0')}`
-}
-
 const latest = computed(() => {
   const first = posts.value?.[0]
   return first ? formatDate(first.date as string | Date) : ''
@@ -57,28 +49,52 @@ const latest = computed(() => {
 
 <template>
   <PageContainer>
-    <header class="pt-14 sm:pt-22">
-      <h1 class="font-display text-display text-balance">
-        写作
-      </h1>
-      <div class="mt-7 grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <p class="max-w-[50ch] text-body text-muted-foreground lg:col-span-8">
+    <header class="grid grid-cols-6 gap-x-6 gap-y-10 border-b border-foreground pt-12 pb-12 sm:pt-16 lg:grid-cols-12">
+      <div class="col-span-6 flex flex-wrap gap-x-10 gap-y-5 lg:col-span-2 lg:flex-col lg:justify-between lg:gap-10">
+        <div>
+          <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+            Writing
+          </p>
+          <p class="mt-1.5 text-[13px] font-medium tabular-nums">
+            {{ String(posts?.length ?? 0).padStart(2, '0') }} essays
+          </p>
+          <p v-if="latest" class="mt-1 font-mono text-[9px] tracking-[0.08em] text-faint">
+            Last {{ latest }}
+          </p>
+        </div>
+        <p class="hidden font-mono text-[9px] leading-[1.8] tracking-[0.08em] text-faint uppercase lg:block">
+          Engineering notes<br>SSR / Performance
+        </p>
+      </div>
+
+      <div class="col-span-6 lg:col-span-8">
+        <p class="mb-6 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+          <span class="h-0.5 w-5 bg-brand-bright" aria-hidden="true" />
+          01 — Writing
+        </p>
+        <h1 class="text-display text-balance">
+          写作
+        </h1>
+        <p class="mt-7 max-w-[50ch] text-body leading-relaxed text-muted-foreground">
           前端工程化、Vue/Nuxt SSR、性能优化与开发者体验的实践记录。尽量写清结论怎么来的，而不只是结论。
         </p>
-        <dl class="grid gap-5 border-t border-border pt-5 lg:col-span-4 lg:content-end lg:justify-items-end lg:border-t-0 lg:pt-0 lg:text-right">
-          <div>
-            <dt class="text-label uppercase text-muted-foreground">
-              篇数
+      </div>
+
+      <div class="col-span-6 lg:col-span-2 lg:self-end">
+        <dl class="border-t border-foreground">
+          <div class="grid grid-cols-[64px_1fr] gap-3 border-b border-border py-2.5">
+            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+              Count
             </dt>
-            <dd class="mt-1 text-note tabular-nums">
-              {{ posts?.length || 0 }}
+            <dd class="text-[13px] font-medium tabular-nums">
+              {{ posts?.length ?? 0 }}
             </dd>
           </div>
-          <div v-if="latest">
-            <dt class="text-label uppercase text-muted-foreground">
-              最近更新
+          <div v-if="latest" class="grid grid-cols-[64px_1fr] gap-3 border-b border-border py-2.5">
+            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+              Latest
             </dt>
-            <dd class="mt-1 text-note tabular-nums">
+            <dd class="text-[13px] font-medium tabular-nums">
               {{ latest }}
             </dd>
           </div>
@@ -94,43 +110,23 @@ const latest = computed(() => {
       <section
         v-for="([year, items], i) in postsByYear"
         :key="year"
-        class="pb-12"
-        :class="i ? 'pt-4' : 'pt-12'"
+        class="pt-12 pb-14"
       >
-        <SectionHeading :title="String(year)" :label="`${year} 年`">
-          <span class="text-caption text-faint">{{ items.length }} 篇</span>
-        </SectionHeading>
+        <SectionHeading
+          :index="String(i + 2).padStart(2, '0')"
+          :title="String(year)"
+          :label="`${year} 年`"
+          :en="`${items.length} posts`"
+        />
 
-        <ul>
-          <li
+        <div class="mt-0">
+          <PostRow
             v-for="post in items"
             :key="post.path"
-            class="border-b border-border last:border-b-0"
-          >
-            <NuxtLink
-              :to="post.path"
-              class="group grid gap-1 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-7"
-            >
-              <time
-                :datetime="new Date(post.date as string | Date).toISOString()"
-                class="text-caption tabular-nums text-faint sm:col-span-2"
-              >
-                {{ monthDay(post.date as string | Date) }}
-              </time>
-              <div class="sm:col-span-10">
-                <h3 class="font-display text-heading leading-snug transition-colors group-hover:text-brand">
-                  {{ post.title }}
-                </h3>
-                <p
-                  v-if="post.description"
-                  class="mt-1.5 max-w-[62ch] text-small text-muted-foreground"
-                >
-                  {{ post.description }}
-                </p>
-              </div>
-            </NuxtLink>
-          </li>
-        </ul>
+            :post="post"
+            date-format="month-day"
+          />
+        </div>
       </section>
     </template>
   </PageContainer>

@@ -64,56 +64,50 @@ watch(
 </script>
 
 <template>
-  <footer class="mt-12 border-t border-border pt-14 pb-10">
+  <footer class="mt-16 border-t border-border pt-10 pb-6">
     <PageContainer>
-      <!-- 页脚是一次收尾，不是站点地图：名字回到整幅宽度 -->
-      <p class="font-display text-masthead">
-        Bennett
-      </p>
-
-      <div class="mt-10 grid gap-6 border-t border-border pt-6 sm:grid-cols-[1fr_auto] sm:items-start">
-        <nav class="flex flex-wrap gap-x-5 gap-y-2 text-small" aria-label="页脚导航">
-          <NuxtLink to="/projects" class="text-muted-foreground transition-colors hover:text-foreground">
-            作品
-          </NuxtLink>
-          <NuxtLink to="/blogs" class="text-muted-foreground transition-colors hover:text-foreground">
-            写作
-          </NuxtLink>
-          <a
-            href="https://github.com/ruanbw"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted-foreground transition-colors hover:text-foreground"
-          >GitHub</a>
-          <a
-            href="https://www.npmjs.com/~ruanbw"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-muted-foreground transition-colors hover:text-foreground"
-          >npm</a>
-          <NuxtLink to="/demos/components" class="text-muted-foreground transition-colors hover:text-foreground">
-            组件演示
-          </NuxtLink>
-        </nav>
-        <p class="max-w-[26ch] text-small text-muted-foreground">
-          前端工程化、SSR 与性能优化。写代码，也写清楚为什么这么写。
+      <!-- 版权页：一句定位、字体与构建信息、版权 -->
+      <div class="grid gap-8 pb-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
+        <p class="max-w-[34ch] text-small leading-relaxed text-muted-foreground">
+          前端工程化、SSR 与性能优化。<br>写代码，也写清楚为什么这么写。
+        </p>
+        <p class="font-mono text-[9px] leading-[1.9] tracking-[0.1em] text-faint uppercase">
+          Type: Inter Tight / IBM Plex Mono<br>Built with Nuxt 4 · 2026.12
+        </p>
+        <p class="font-mono text-[9px] leading-[1.9] tracking-[0.1em] text-faint uppercase sm:text-right">
+          © 2026 Bennett<br>All rights reserved
         </p>
       </div>
 
-      <div class="mt-7 flex flex-wrap gap-x-4 gap-y-1 text-caption text-muted-foreground">
-        <ClientOnly>
-          <span id="busuanzi_container_site_pv" style="display: none;">
-            总访问量
-            <span id="busuanzi_value_site_pv" class="tabular-nums text-foreground">--</span>
-            次
+      <!-- 报头：横向撑满并裁掉下缘，全站只出现一次 -->
+      <div class="h-[clamp(54px,11.4vw,160px)] overflow-hidden" aria-hidden="true">
+        <p class="text-masthead tracking-[-0.07em] whitespace-nowrap">
+          BENNET<span class="text-brand-bright">T</span>
+        </p>
+      </div>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-foreground pt-3">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] tracking-[0.09em] text-muted-foreground uppercase">
+          <span class="flex items-center gap-1.5">
+            <span class="size-1 bg-brand-bright" aria-hidden="true" />
+            中国 / 远程
           </span>
-          <span id="busuanzi_container_site_uv" style="display: none;">
-            总访客数
-            <span id="busuanzi_value_site_uv" class="tabular-nums text-foreground">--</span>
-            人
-          </span>
-        </ClientOnly>
-        <span>© 2026 Bennett</span>
+          <span>UTC+8</span>
+          <span class="hidden sm:inline">End of sheet</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] tracking-[0.06em] text-faint">
+          <ClientOnly>
+            <span id="busuanzi_container_site_pv" class="flex items-center gap-1" style="display: none;">
+              PV
+              <span id="busuanzi_value_site_pv" class="tabular-nums text-muted-foreground">--</span>
+            </span>
+            <span id="busuanzi_container_site_uv" class="flex items-center gap-1" style="display: none;">
+              UV
+              <span id="busuanzi_value_site_uv" class="tabular-nums text-muted-foreground">--</span>
+            </span>
+          </ClientOnly>
+          <span>2026</span>
+        </div>
       </div>
     </PageContainer>
   </footer>

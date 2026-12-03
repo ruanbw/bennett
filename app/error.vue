@@ -26,35 +26,47 @@ function goHome() {
     <Header />
     <main class="relative z-10 flex-1">
       <PageContainer>
-        <div class="mx-auto max-w-xl py-16 text-center sm:py-24">
-          <p class="text-sm font-medium tracking-[0.2em] text-muted-foreground uppercase">
-            {{ statusCode }}
-          </p>
-          <h1 class="mt-3 text-3xl font-semibold tracking-tight text-foreground">
-            {{ is404 ? '这个页面走丢了' : '这里出了点问题' }}
-          </h1>
-          <p class="mx-auto mt-3 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
-            {{ is404 ? '链接可能过期或地址输错了，别担心，从下面挑一个地方继续逛。' : (props.error?.message || '稍后再试一次，或者先回首页看看。') }}
-          </p>
-          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <button
-              class="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
-              @click="goHome"
-            >
-              回到首页
-            </button>
-            <NuxtLink
-              to="/blogs"
-              class="inline-flex h-10 items-center justify-center rounded-full border border-border bg-background px-5 text-sm font-medium transition-colors hover:bg-muted/60"
-            >
-              看看博客
-            </NuxtLink>
-            <NuxtLink
-              to="/projects"
-              class="inline-flex h-10 items-center justify-center rounded-full border border-border bg-background px-5 text-sm font-medium transition-colors hover:bg-muted/60"
-            >
-              看看项目
-            </NuxtLink>
+        <div class="grid grid-cols-6 gap-x-6 gap-y-8 border-b border-foreground py-16 lg:grid-cols-12 lg:py-24">
+          <div class="col-span-6 lg:col-span-2">
+            <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
+              Error
+            </p>
+            <p class="mt-1.5 font-mono text-[11px] tabular-nums">
+              {{ statusCode }}
+            </p>
+          </div>
+
+          <div class="col-span-6 lg:col-span-10">
+            <p class="mb-6 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+              <span class="h-0.5 w-5 bg-brand-bright" aria-hidden="true" />
+              {{ is404 ? 'Not Found' : 'Unexpected' }}
+            </p>
+            <h1 class="text-display text-balance">
+              {{ is404 ? '这个页面走丢了' : '这里出了点问题' }}
+            </h1>
+            <p class="mt-7 max-w-[46ch] text-body leading-relaxed text-muted-foreground">
+              {{ is404 ? '链接可能过期或地址输错了，别担心，从下面挑一个地方继续逛。' : (props.error?.message || '稍后再试一次，或者先回首页看看。') }}
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button
+                class="inline-flex items-center gap-2 bg-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-background uppercase transition-colors hover:bg-brand hover:text-background"
+                @click="goHome"
+              >
+                回到首页 <span aria-hidden="true">→</span>
+              </button>
+              <NuxtLink
+                to="/blogs"
+                class="inline-flex items-center border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors hover:bg-foreground hover:text-background"
+              >
+                看看博客
+              </NuxtLink>
+              <NuxtLink
+                to="/projects"
+                class="inline-flex items-center border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors hover:bg-foreground hover:text-background"
+              >
+                看看项目
+              </NuxtLink>
+            </div>
           </div>
         </div>
       </PageContainer>

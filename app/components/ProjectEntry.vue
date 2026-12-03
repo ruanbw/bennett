@@ -1,80 +1,78 @@
 <script setup lang="ts">
 /**
- * 作品条目：直角封面 + 展示体标题 + 两行说明 + 大写标签，无卡片、无阴影。
- * 首页、作品列表共用；wide 用于单数收尾时横跨两栏。
+ * 作品条目：规格表里的一行。
+ * 编号 / 名称 + 一句说明 / 技术栈 / 年份 / 箭头；悬停整行反色。
+ * 无卡片、无封面缩略图——封面留给分区里的 FIG 大图。
  */
 export interface ProjectEntryData {
   path: string
   title: string
   description: string
-  cover: string
+  cover?: string
   tags?: string[]
+  date?: string | Date
 }
 
 const props = defineProps<{
   project: ProjectEntryData
-  /** 横跨整行的通栏版本（21:9） */
-  wide?: boolean
+  /** 从 1 开始的行号，显示为 01 / 02 */
+  index?: number
 }>()
 
 /**
- * 内容里的标题统一是「名字 — 一句说明」。名字用展示体，说明退成小字，
- * 免得三列网格里出现一堵长标题的墙。
+ * 内容里的标题统一是「名字 — 一句说明」。名字走标题字号，
+ * 说明退成一行小字，避免行式索引里出现一堵长标题。
  */
 const split = computed(() => {
   const [name, ...rest] = props.project.title.split(' — ')
   return { name, subtitle: rest.join(' — ') }
 })
+
+const subline = computed(() => split.value.subtitle || props.project.description)
+
+const year = computed(() => {
+  if (!props.project.date)
+    return '—'
+  const d = new Date(props.project.date)
+  return Number.isNaN(d.getTime()) ? '—' : String(d.getUTCFullYear())
+})
+
+const tags = computed(() => (props.project.tags ?? []).slice(0, 3).join(' / '))
 </script>
 
 <template>
   <NuxtLink
     :to="project.path"
-    class="group block focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none"
-    :class="wide && 'sm:col-span-2'"
+    class="group grid grid-cols-[26px_minmax(0,1fr)_16px] items-baseline gap-x-4 gap-y-1 border-b border-border py-5 transition-colors duration-150 hover:bg-foreground hover:text-background sm:grid-cols-[40px_minmax(0,1fr)_230px_60px_16px] sm:items-center sm:gap-x-6"
   >
-    <div
-      class="overflow-hidden bg-muted"
-      :class="wide ? 'aspect-[21/9]' : 'aspect-[4/3]'"
-    >
-      <NuxtImg
-        :src="project.cover"
-        :alt="project.title"
-        width="1200"
-        height="900"
-        sizes="100vw sm:50vw lg:33vw"
-        quality="80"
-        format="webp"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-      />
-    </div>
+    <span
+      v-if="index"
+      class="font-mono text-[10px] tracking-[0.06em] text-faint transition-colors group-hover:text-background/60"
+      aria-hidden="true"
+    >{{ String(index).padStart(2, '0') }}</span>
+    <span v-else aria-hidden="true" />
 
-    <div class="mt-4 flex items-baseline justify-between gap-4">
-      <h3 class="font-display text-heading leading-snug">
+    <span class="min-w-0">
+      <span class="block text-[21px] leading-[1.15] font-medium tracking-[-0.025em] sm:text-[24px]">
         {{ split.name }}
-      </h3>
-      <Icon
-        name="carbon:arrow-up-right"
-        class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
-        aria-hidden="true"
-      />
-    </div>
+      </span>
+      <span class="mt-1 block truncate text-small text-muted-foreground transition-colors group-hover:text-background/70">
+        {{ subline }}
+      </span>
+    </span>
 
-    <p v-if="split.subtitle" class="mt-1 truncate text-small text-muted-foreground">
-      {{ split.subtitle }}
-    </p>
+    <span class="hidden text-right font-mono text-[10px] leading-relaxed tracking-[0.06em] text-faint uppercase transition-colors group-hover:text-background/60 sm:block">
+      {{ tags }}
+    </span>
 
-    <p class="mt-2 line-clamp-2 text-small text-muted-foreground">
-      {{ project.description }}
-    </p>
+    <span class="hidden text-right font-mono text-[10px] text-muted-foreground tabular-nums transition-colors group-hover:text-background/70 sm:block">
+      {{ year }}
+    </span>
 
-    <p
-      v-if="project.tags?.length"
-      class="mt-3 truncate text-label uppercase text-faint"
-    >
-      {{ project.tags.slice(0, 3).join(' / ') }}
-    </p>
+    <Icon
+      name="carbon:arrow-up-right"
+      class="size-4 justify-self-end text-muted-foreground transition-colors group-hover:text-background"
+      aria-hidden="true"
+    />
   </NuxtLink>
 </template>

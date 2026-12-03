@@ -3,14 +3,14 @@ import type { TocLink } from '@nuxtjs/mdc'
 
 /**
  * 文章目录：桌面端作为右侧 sticky 栏，移动端折叠为顶部的 <details>。
- * 视觉：大写小标签 + 左侧细线（当前项换成朱砂），与正文的细线体系一致。
+ * 视觉：等宽小标签 + 左侧 1px 细线（当前项换成信号橙）。
  */
 const props = defineProps<{
   links: TocLink[]
 }>()
 
 /** 滚到标题上方多少 px 算「已读」，与吸顶 header 的高度相关 */
-const SCROLL_OFFSET = 96
+const SCROLL_OFFSET = 88
 
 const activeId = ref('')
 
@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
 
 <template>
   <nav v-if="flat.length" aria-label="目录">
-    <p class="border-b border-border pb-3 text-label font-medium uppercase text-muted-foreground">
+    <p class="border-b border-border pb-3 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
       目录
     </p>
     <ul class="mt-3">
@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
           :href="`#${link.id}`"
           class="-ml-px block border-l py-1.5 leading-snug transition-colors"
           :class="[
-            depth > 2 ? 'pl-6 text-caption' : 'pl-3 text-small',
+            depth > 2 ? 'pl-5 text-caption' : 'pl-3 text-small',
             activeId === link.id
               ? 'border-brand text-foreground'
               : 'border-transparent text-muted-foreground hover:text-foreground',
