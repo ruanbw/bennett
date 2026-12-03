@@ -1,14 +1,14 @@
 /* 页面切换过渡（与 nuxt.config.ts 中的 pageTransition 同名）。
    只动 opacity；偏好减少动效时整段不生效。 */
 @media (prefers-reduced-motion: no-preference) {
-  /* 回退路径与 View Transitions 保持同一节奏：只淡，不移位。
-     移位会让新旧两页在文档流里互相推挤，正是「抖动」的来源。 */
+  /* 只淡，不移位。mode=out-in，所以两页不会同时在文档流里互相推挤；
+     滚动复位发生在 swap 那一帧（enter 的 opacity 还是 0），因此看不见。 */
   .page-enter-active {
-    transition: opacity 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.24s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .page-leave-active {
-    transition: opacity 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 0.16s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .page-enter-from,

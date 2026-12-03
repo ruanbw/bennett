@@ -173,13 +173,15 @@ export default defineNuxtConfig({
       script: [
         {
           key: 'theme-init',
-          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode?mode==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var root=document.documentElement;root.classList.toggle('dark',dark);root.style.colorScheme=dark?'dark':'light';if(document.startViewTransition)root.classList.add('vt')}catch(_){}})();`,
+          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode?mode==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var root=document.documentElement;root.classList.toggle('dark',dark);root.style.colorScheme=dark?'dark':'light'}catch(_){}})();`,
         },
       ],
     },
     pageTransition: {
       name: 'page',
-      // 性能：去掉 out-in，避免新页面等待旧页面 300ms 离场动画，体感更快
+      // out-in：新旧页面不同时占据文档流。同时存在时高度翻倍、滚动锚点乱跳，
+      // 那正是切换时看得见的「抖」。顺序淡出淡入把滚动复位藏在 opacity 0 那一帧。
+      mode: 'out-in',
     },
   },
   runtimeConfig: {
@@ -205,7 +207,6 @@ export default defineNuxtConfig({
     payloadExtraction: true,
     renderJsonPayloads: true,
     inlineRouteRules: true,
-    viewTransition: true,
     // 性能：客户端组件仅在客户端渲染时才包含其 JS（减少首屏）
     // （Nuxt 4 已移除 experimental.treeshakeClientOnly，行为由 clientFallback 接管）
     clientFallback: true,
