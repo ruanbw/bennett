@@ -31,5 +31,31 @@
   },
   "layouts": {
     "title": "Bennett Website"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "home": "Bennett home",
+    "projects": "Work",
+    "blogs": "Writing",
+    "github": "GitHub"
+  },
+  "footer": {
+    "tagline1": "Frontend architecture, SSR and performance.",
+    "tagline2": "I write code, and I write down why.",
+    "location": "China / Remote",
+    "endOfSheet": "End of sheet",
+    "rights": "All rights reserved"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundDesc": "This page does not exist or has moved. Try the home page, writing or work list.",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "The page failed to load. Try heading back home.",
+    "home": "Back home",
+    "lostTitle": "This page went missing",
+    "lostBody": "The link may be stale or mistyped. Pick a place below and keep reading.",
+    "errorBody": "Try again in a moment, or head back home.",
+    "toBlogs": "Read the blog",
+    "toProjects": "See the work"
   }
 }

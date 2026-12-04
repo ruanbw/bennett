@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { Toaster } from '@/components/ui/sonner'
-import 'vue-sonner/style.css'
+// 提示条（vue-sonner）全站没有调用点，已移除；需要时再按需装回。
 </script>
 
 <template>
@@ -8,11 +7,4 @@ import 'vue-sonner/style.css'
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
-  <Toaster
-    position="top-center"
-    :theme="isDark ? 'dark' : 'light'"
-    :toast-options="{ duration: 3000 }"
-  />
 </template>
-
-<style scoped></style>

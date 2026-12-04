@@ -110,23 +110,12 @@ export default defineNuxtConfig({
     clientBundle: {
       // 扫描源码 + 显式声明：避免 SSR 时 Icon 需走 /api/_nuxt_icon 而报 failed to load
       scan: true,
+      // 只列源码里真正用到的（scan 之外再显式兜一层，避免 SSR 时走 /api/_nuxt_icon）
       icons: [
-        'carbon:renew',
-        'carbon:download',
-        'carbon:calendar-heat-map',
-        'carbon:calendar',
+        'carbon:arrow-right',
         'carbon:arrow-up-right',
-        'carbon:checkmark',
-        'carbon:information',
-        'carbon:warning',
-        'carbon:error',
+        'carbon:renew',
         'carbon:circle-dash',
-        'carbon:close',
-        'carbon:chevron-down',
-        'carbon:chevron-up',
-        'carbon:star-filled',
-        'carbon:user',
-        'carbon:group',
       ],
     },
   },

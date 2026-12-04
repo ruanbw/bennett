@@ -6,13 +6,14 @@ const props = defineProps<{
   error?: { statusCode?: number, statusMessage?: string, message?: string }
 }>()
 
+const { t } = useI18n()
 const statusCode = computed(() => props.error?.statusCode ?? 404)
 const is404 = computed(() => statusCode.value === 404)
 
 // 注意：不包 <NuxtLayout>（default 布局内部的 <Title> 会覆盖这里的标题），直接复用 Header/Footer
 useSeoMeta({
-  title: is404.value ? '页面未找到' : '出错了',
-  description: is404.value ? '你要找的页面不存在或已被移动，试试回到首页、博客或项目列表。' : '页面加载时出了点问题，试试回到首页。',
+  title: () => (is404.value ? t('errors.notFoundTitle') : t('errors.errorTitle')),
+  description: () => (is404.value ? t('errors.notFoundDesc') : t('errors.errorDesc')),
   robots: 'noindex, follow',
 })
 
@@ -44,29 +45,29 @@ function goHome() {
               {{ is404 ? 'Not Found' : 'Unexpected' }}
             </p>
             <h1 class="text-display text-balance">
-              {{ is404 ? '这个页面走丢了' : '这里出了点问题' }}
+              {{ is404 ? t('errors.lostTitle') : t('errors.errorTitle') }}
             </h1>
             <p class="mt-7 max-w-[46ch] text-body leading-relaxed text-muted-foreground">
-              {{ is404 ? '链接可能过期或地址输错了，别担心，从下面挑一个地方继续逛。' : (props.error?.message || '稍后再试一次，或者先回首页看看。') }}
+              {{ is404 ? t('errors.lostBody') : (props.error?.message || t('errors.errorBody')) }}
             </p>
             <div class="mt-8 flex flex-wrap gap-3">
               <button
                 class="inline-flex items-center gap-2 bg-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-background uppercase transition-colors hover:bg-brand hover:text-background"
                 @click="goHome"
               >
-                回到首页 <span aria-hidden="true">→</span>
+                {{ t('errors.home') }} <span aria-hidden="true">→</span>
               </button>
               <NuxtLink
                 to="/blogs"
                 class="inline-flex items-center border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors hover:bg-foreground hover:text-background"
               >
-                看看博客
+                {{ t('errors.toBlogs') }}
               </NuxtLink>
               <NuxtLink
                 to="/projects"
                 class="inline-flex items-center border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] uppercase transition-colors hover:bg-foreground hover:text-background"
               >
-                看看项目
+                {{ t('errors.toProjects') }}
               </NuxtLink>
             </div>
           </div>

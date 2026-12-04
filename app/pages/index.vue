@@ -297,7 +297,7 @@ const figures = computed(() => {
                 :alt="`${fig.name} 界面`"
                 width="1200"
                 height="675"
-                sizes="100vw sm:50vw"
+                sizes="sm:50vw xl:50vw"
                 quality="80"
                 format="webp"
                 loading="lazy"

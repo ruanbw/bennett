@@ -166,7 +166,8 @@ useHead({
             decoding="async"
             format="webp"
             quality="80"
-            sizes="100vw sm:100vw"
+            sizes="sm:100vw xl:100vw"
+            densities="1x"
           />
         </div>
         <figcaption class="mt-2 flex justify-between gap-4 border-t border-border pt-2 font-mono text-[9px] tracking-[0.09em] text-faint uppercase">
@@ -234,7 +235,7 @@ useHead({
                 decoding="async"
                 format="webp"
                 quality="80"
-                sizes="100vw sm:50vw"
+                sizes="sm:50vw xl:50vw"
               />
             </div>
             <figcaption class="mt-2 border-t border-border pt-2 font-mono text-[9px] tracking-[0.09em] text-faint uppercase">

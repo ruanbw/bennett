@@ -31,5 +31,31 @@
   },
   "layouts": {
     "title": "Bennett 网站"
+  },
+  "nav": {
+    "main": "主导航",
+    "home": "Bennett 首页",
+    "projects": "作品",
+    "blogs": "写作",
+    "github": "GitHub"
+  },
+  "footer": {
+    "tagline1": "前端工程化、SSR 与性能优化。",
+    "tagline2": "写代码，也写清楚为什么这么写。",
+    "location": "中国 / 远程",
+    "endOfSheet": "End of sheet",
+    "rights": "All rights reserved"
+  },
+  "errors": {
+    "notFoundTitle": "页面未找到",
+    "notFoundDesc": "你要找的页面不存在或已被移动，试试回到首页、博客或项目列表。",
+    "errorTitle": "出错了",
+    "errorDesc": "页面加载时出了点问题，试试回到首页。",
+    "home": "回到首页",
+    "lostTitle": "这个页面走丢了",
+    "lostBody": "链接可能过期或地址输错了，别担心，从下面挑一个地方继续逛。",
+    "errorBody": "稍后再试一次，或者先回首页看看。",
+    "toBlogs": "看看博客",
+    "toProjects": "看看项目"
   }
 }

@@ -2,6 +2,7 @@
 import { nextTick, onMounted, watch } from 'vue'
 
 const route = useRoute()
+const { t } = useI18n()
 
 /**
  * 访问量统计（不蒜子）不在关键路径上：
@@ -69,13 +70,13 @@ watch(
       <!-- 版权页：一句定位、字体与构建信息、版权 -->
       <div class="grid gap-8 pb-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
         <p class="max-w-[34ch] text-small leading-relaxed text-muted-foreground">
-          前端工程化、SSR 与性能优化。<br>写代码，也写清楚为什么这么写。
+          {{ t('footer.tagline1') }}<br>{{ t('footer.tagline2') }}
         </p>
         <p class="font-mono text-[9px] leading-[1.9] tracking-[0.1em] text-faint uppercase">
           Type: Inter Tight / IBM Plex Mono<br>Built with Nuxt 4 · 2026.12
         </p>
         <p class="font-mono text-[9px] leading-[1.9] tracking-[0.1em] text-faint uppercase sm:text-right">
-          © 2026 Bennett<br>All rights reserved
+          © 2026 Bennett<br>{{ t('footer.rights') }}
         </p>
       </div>
 
@@ -90,10 +91,10 @@ watch(
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[9px] tracking-[0.09em] text-muted-foreground uppercase">
           <span class="flex items-center gap-1.5">
             <span class="size-1 bg-brand-bright" aria-hidden="true" />
-            中国 / 远程
+            {{ t('footer.location') }}
           </span>
           <span>UTC+8</span>
-          <span class="hidden sm:inline">End of sheet</span>
+          <span class="hidden sm:inline">{{ t('footer.endOfSheet') }}</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[9px] tracking-[0.06em] text-faint">
           <ClientOnly>
