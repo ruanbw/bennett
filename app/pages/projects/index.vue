@@ -19,83 +19,71 @@ useHead({
   ],
 })
 
+/** 列表页只要名字、一句话与元数据，不取封面正文 */
 const { data: projects } = await useAsyncData('projects-list', () =>
-  queryCollection('projects').select('title', 'description', 'url', 'cover', 'tags', 'path', 'date').order('date', 'DESC').all())
+  queryCollection('projects')
+    .select('title', 'description', 'tags', 'path', 'date')
+    .order('date', 'DESC')
+    .all())
 
 type ProjectItem = NonNullable<typeof projects.value>[number]
 
-/** 第一个项目做「开篇」：图文分栏，其余进行式索引 */
-const featured = computed<ProjectItem | undefined>(() => projects.value?.[0])
-const rest = computed<ProjectItem[]>(() => projects.value?.slice(1) ?? [])
+/** 标题统一是「名字 — 一句定位」，拆成两行：名字走标题字号，定位退成小字 */
+function splitTitle(title: string) {
+  const [name, ...rest] = title.split(' — ')
+  return { name, subtitle: rest.join(' — ') }
+}
 
-/** 标题统一是「名字 — 一句说明」，开篇拆成两行 */
-const featuredName = computed(() => (featured.value?.title ?? '').split(' — ')[0])
-const featuredSubtitle = computed(() => (featured.value?.title ?? '').split(' — ').slice(1).join(' — '))
-const featuredYear = computed(() => {
-  if (!featured.value?.date)
+function yearOf(item: ProjectItem) {
+  if (!item.date)
     return '—'
-  const y = new Date(featured.value.date).getUTCFullYear()
-  return Number.isNaN(y) ? '—' : String(y)
-})
+  const d = new Date(item.date as string | Date)
+  return Number.isNaN(d.getTime()) ? '—' : String(d.getUTCFullYear())
+}
 
 const span = computed(() => {
-  const dates = (projects.value ?? []).map(p => new Date(p.date as string | Date).getUTCFullYear()).filter(y => Number.isFinite(y))
-  if (!dates.length)
+  const years = (projects.value ?? [])
+    .map(p => new Date(p.date as string | Date).getUTCFullYear())
+    .filter(y => Number.isFinite(y))
+  if (!years.length)
     return ''
-  const min = Math.min(...dates)
-  const max = Math.max(...dates)
-  return min === max ? String(max) : `${min} — ${max}`
+  const min = Math.min(...years)
+  const max = Math.max(...years)
+  return min === max ? String(max) : `${min}—${max}`
 })
 </script>
 
 <template>
   <PageContainer>
-    <header class="grid grid-cols-6 gap-x-6 gap-y-10 border-b border-foreground pt-12 pb-12 sm:pt-16 lg:grid-cols-12">
-      <div class="col-span-6 flex flex-wrap gap-x-10 gap-y-5 lg:col-span-2 lg:flex-col lg:justify-between lg:gap-10">
+    <!-- 头部压成一行：标题 + 可核对的计数，剩下的高度全留给索引 -->
+    <header class="border-b border-foreground pt-8 pb-5 sm:pt-10">
+      <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-            Index
+          <p class="font-mono text-[10px] tracking-[0.12em] text-faint uppercase">
+            01 — Index
           </p>
-          <p class="mt-1.5 text-[13px] font-medium tabular-nums">
-            {{ String(projects?.length ?? 0).padStart(2, '0') }} projects
-          </p>
-          <p v-if="span" class="mt-1 font-mono text-[9px] tracking-[0.08em] text-faint">
-            {{ span }}
+          <h1 class="mt-2 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.045em]">
+            作品
+          </h1>
+          <p class="mt-3 max-w-[48ch] text-small leading-relaxed text-muted-foreground">
+            {{ $t('pages.projects.subtitle') }}
           </p>
         </div>
-        <p class="hidden font-mono text-[9px] leading-[1.8] tracking-[0.08em] text-faint uppercase lg:block">
-          Selected work<br>2024 — 2026
-        </p>
-      </div>
 
-      <div class="col-span-6 lg:col-span-8">
-        <p class="mb-6 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-          <span class="h-0.5 w-5 bg-brand-bright" aria-hidden="true" />
-          01 — Index
-        </p>
-        <h1 class="text-display text-balance">
-          作品
-        </h1>
-        <p class="mt-7 max-w-[48ch] text-body leading-relaxed text-muted-foreground">
-          {{ $t('pages.projects.subtitle') }} 从视频点播到 AI 对话、从 macOS 工具到全景漫游，大部分项目都从一条明确的边界开始。
-        </p>
-      </div>
-
-      <div class="col-span-6 lg:col-span-2 lg:self-end">
-        <dl class="border-t border-foreground">
-          <div class="grid grid-cols-[64px_1fr] gap-3 border-b border-border py-2.5">
+        <dl class="flex items-baseline gap-7 pb-1">
+          <div class="flex items-baseline gap-2.5">
             <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
               Count
             </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
-              {{ projects?.length ?? 0 }}
+            <dd class="text-[20px] leading-none font-medium tracking-[-0.03em] tabular-nums">
+              {{ String(projects?.length ?? 0).padStart(2, '0') }}
             </dd>
           </div>
-          <div v-if="span" class="grid grid-cols-[64px_1fr] gap-3 border-b border-border py-2.5">
+          <div v-if="span" class="flex items-baseline gap-2.5">
             <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
               Span
             </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
+            <dd class="font-mono text-[11px] tracking-[0.06em] tabular-nums">
               {{ span }}
             </dd>
           </div>
@@ -107,77 +95,55 @@ const span = computed(() => {
       {{ $t('pages.projects.empty') }}
     </p>
 
-    <template v-else>
-      <!-- 开篇：一个项目用图文分栏，和下面的行式索引不同构 -->
-      <section v-if="featured" class="border-b border-foreground pt-12 pb-12">
-        <div class="grid gap-7 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <NuxtLink
-            :to="featured.path"
-            class="group block border border-border bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none lg:col-span-8"
-          >
-            <div class="aspect-[16/9] overflow-hidden">
-              <NuxtImg
-                :src="featured.cover"
-                :alt="featured.title"
-                width="1400"
-                height="788"
-                sizes="lg:58vw xl:58vw"
-                densities="1x"
-                quality="80"
-                format="webp"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
-              />
-            </div>
-          </NuxtLink>
+    <!-- 双栏规格索引：一屏看完项目总数与每个项目的一句话介绍 -->
+    <ul v-else class="grid border-b border-foreground lg:grid-cols-2">
+      <li
+        v-for="(project, i) in projects"
+        :key="project.path"
+        class="group h-full border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-foreground hover:text-background lg:odd:border-r"
+      >
+        <NuxtLink
+          :to="project.path"
+          class="grid h-full grid-cols-[22px_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 py-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none lg:odd:pr-9 lg:even:pl-9"
+        >
+          <span
+            class="font-mono text-[10px] leading-[1.9] tracking-[0.06em] text-faint tabular-nums transition-colors group-hover:text-background/60"
+            aria-hidden="true"
+          >{{ String(i + 1).padStart(2, '0') }}</span>
 
-          <div class="grid content-end gap-4 lg:col-span-4">
-            <p class="flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              <span class="size-1.5 bg-brand-bright" aria-hidden="true" />
-              Featured / {{ featuredYear }}
-            </p>
-            <h2 class="text-[30px] leading-[1.05] font-medium tracking-[-0.03em]">
-              <NuxtLink :to="featured.path" class="transition-colors hover:text-brand">
-                {{ featuredName }}
-              </NuxtLink>
-            </h2>
-            <p v-if="featuredSubtitle" class="-mt-2 text-small text-muted-foreground">
-              {{ featuredSubtitle }}
-            </p>
-            <p class="max-w-[42ch] text-small leading-relaxed text-muted-foreground">
-              {{ featured.description }}
-            </p>
-            <p v-if="featured.tags?.length" class="font-mono text-[9px] tracking-[0.08em] text-faint uppercase">
-              {{ featured.tags.slice(0, 4).join(' / ') }}
-            </p>
-            <NuxtLink
-              :to="featured.path"
-              class="group mt-1 inline-flex w-fit items-center gap-2 border-b border-foreground pb-1 font-mono text-[10px] tracking-[0.08em] uppercase"
-            >
-              看项目的边界设计
-              <Icon
-                name="carbon:arrow-right"
-                class="size-3.5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
-                aria-hidden="true"
-              />
-            </NuxtLink>
-          </div>
-        </div>
-      </section>
+          <span class="flex min-w-0 items-start gap-3">
+            <span class="min-w-0 flex-1">
+              <span class="block text-[19px] leading-[1.2] font-medium tracking-[-0.025em]">
+                {{ splitTitle(project.title).name }}
+              </span>
+              <span
+                v-if="splitTitle(project.title).subtitle"
+                class="mt-1 block truncate text-[12px] leading-snug text-muted-foreground transition-colors group-hover:text-background/70"
+              >
+                {{ splitTitle(project.title).subtitle }}
+              </span>
+            </span>
+            <Icon
+              name="carbon:arrow-up-right"
+              class="mt-1 size-3.5 shrink-0 text-faint transition-all duration-150 group-hover:text-background motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
 
-      <section class="pt-12 pb-14">
-        <SectionHeading index="02" title="全部作品" en="Index">
-          <span class="font-mono text-[10px] tracking-[0.08em] text-faint tabular-nums">{{ projects?.length ?? 0 }} entries</span>
-        </SectionHeading>
+          <p class="col-start-2 line-clamp-2 text-[13px] leading-[1.5] text-muted-foreground transition-colors group-hover:text-background/75">
+            {{ project.description }}
+          </p>
 
-        <ul class="mt-0">
-          <li v-for="(project, i) in rest" :key="project.path">
-            <ProjectEntry :project="project" :index="i + 2" />
-          </li>
-        </ul>
-      </section>
-    </template>
+          <span class="col-start-2 flex items-baseline justify-between gap-4 pt-0.5">
+            <span class="truncate font-mono text-[9px] tracking-[0.08em] text-faint uppercase transition-colors group-hover:text-background/60">
+              {{ (project.tags ?? []).slice(0, 3).join(' / ') }}
+            </span>
+            <span class="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground transition-colors group-hover:text-background/70">
+              {{ yearOf(project) }}
+            </span>
+          </span>
+        </NuxtLink>
+      </li>
+    </ul>
   </PageContainer>
 </template>
