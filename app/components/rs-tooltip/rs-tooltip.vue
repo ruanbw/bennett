@@ -26,7 +26,7 @@ withDefaults(defineProps<Props>(), {
 <template>
   <TooltipProvider :delay-duration="delayDuration">
     <Tooltip>
-      <TooltipTrigger as-child tabindex="-1">
+      <TooltipTrigger as-child>
         <slot name="trigger" />
       </TooltipTrigger>
       <TooltipContent

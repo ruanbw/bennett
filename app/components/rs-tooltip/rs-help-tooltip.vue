@@ -16,14 +16,13 @@ defineProps<{ triggerClass?: string }>()
   <Tooltip :delay-duration="300" side="right">
     <template #trigger>
       <slot name="trigger">
-        <CircleHelp
-          :class="
-            cn(
-              'inline-flex size-5 cursor-pointer text-foreground/80 hover:text-foreground',
-              triggerClass,
-            )
-          "
-        />
+        <button
+          type="button"
+          aria-label="帮助"
+          :class="cn('inline-flex cursor-pointer text-foreground/80 hover:text-foreground', triggerClass)"
+        >
+          <CircleHelp class="size-5" />
+        </button>
       </slot>
     </template>
     <slot />
