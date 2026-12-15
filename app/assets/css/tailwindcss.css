@@ -258,6 +258,28 @@
   }
 }
 
+/* 标准 scrollbar-color 未支持的浏览器（如旧 Safari）回退到 ::-webkit-scrollbar；
+   颜色走同一套语义令牌，亮暗自动跟随。必须重置 scrollbar-width: thin，
+   否则支持 width 但不支持 color 的浏览器会把伪元素样式顶掉。 */
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--rule-strong);
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+}
+
 /* ══════════════════════════════════════════════════════════════
    正文排版（博客与项目详情共用一套）
 
