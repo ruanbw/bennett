@@ -74,6 +74,8 @@ function onTransitionEnd() {
   >
     <div
       v-if="renderSpinner"
+      role="progressbar"
+      aria-label="加载中"
       :class="{ paused: !renderSpinner }"
       class="loader relative size-12 before:absolute before:left-0 before:top-[60px] before:h-[5px] before:w-12 before:rounded-[50%] before:bg-primary/50 before:content-[''] after:absolute after:left-0 after:top-0 after:h-full after:w-full after:rounded after:bg-primary after:content-['']"
     />
@@ -121,6 +123,19 @@ function onTransitionEnd() {
 
   100% {
     transform: translateY(0) rotate(90deg);
+  }
+}
+
+/* 减动效偏好下不完全停转（还要传达忙碌），把跳动/影子动画放慢 4 倍 */
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    &::before {
+      animation-duration: 2s;
+    }
+
+    &::after {
+      animation-duration: 2s;
+    }
   }
 }
 

@@ -77,7 +77,7 @@ function onTransitionEnd() {
     " @transitionend="onTransitionEnd"
   >
     <slot v-if="renderSpinner" name="icon">
-      <span class="dot relative inline-block size-9 text-3xl">
+      <span role="progressbar" aria-label="加载中" class="dot relative inline-block size-9 text-3xl">
         <i
           v-for="index in 4" :key="index"
           class="absolute block size-4 origin-[50%_50%] scale-75 rounded-full bg-primary opacity-30"
@@ -123,6 +123,17 @@ function onTransitionEnd() {
   bottom: 0;
   left: 0;
   animation-delay: 1.2s;
+}
+
+/* 减动效偏好下放慢旋转与脉动（保留状态可感知），不完全静止 */
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    animation-duration: 4.8s;
+  }
+
+  .dot i {
+    animation-duration: 4s;
+  }
 }
 
 @keyframes rotate-ani {
