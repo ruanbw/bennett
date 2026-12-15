@@ -181,9 +181,14 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 420ms;
+
+  /* 原生 UI（滚动条、表单控件、初始画布）跟当前模式走：
+     支持的方案由 meta color-scheme 声明，这里按 .dark 类给出当前值 */
+  color-scheme: light;
 }
 
 .dark {
+  color-scheme: dark;
   /* 暗色不是反相：纸变成暖炭，墨变成暖白，信号橙提亮以保住对比度 */
   --paper-0: #0c0d0b;
   --paper-1: #131511;
@@ -219,6 +224,8 @@
     /* 换页时文档高度会变，滚动条出现/消失会让整页横向挪一截；
        预留槽位后高度变化不再牵动横向布局 */
     scrollbar-gutter: stable;
+    /* 原生控件（复选框、滑杆、select 箭头底色）用品牌色，亮暗都走语义层 */
+    accent-color: var(--brand);
   }
 
   body {

@@ -158,6 +158,8 @@ export default defineNuxtConfig({
         { name: 'description', content: siteDescription },
         { name: 'keywords', content: 'Bennett,前端,Vue,Nuxt,SSR,性能优化,开源,前端工程化' },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
+        // 页面支持亮/暗两套配色：原生 UI 默认跟系统走，当前实际模式由 .dark 类的 color-scheme 决定
+        { name: 'color-scheme', content: 'light dark' },
         // 浏览器界面色跟鞋纸走（亮/暗分开声明，移动端地址栏不再跳白）
         { name: 'theme-color', content: '#f2f2ee', media: '(prefers-color-scheme: light)' },
         { name: 'theme-color', content: '#0c0d0b', media: '(prefers-color-scheme: dark)' },
@@ -198,7 +200,7 @@ export default defineNuxtConfig({
       script: [
         {
           key: 'theme-init',
-          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode?mode==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var root=document.documentElement;root.classList.toggle('dark',dark);root.style.colorScheme=dark?'dark':'light'}catch(_){}})();`,
+          innerHTML: `(function(){try{var key='vueuse-color-scheme';var mode=localStorage.getItem(key);var dark=mode==='dark'||((!mode||mode==='auto')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dark)}catch(_){}})();`,
         },
       ],
     },
