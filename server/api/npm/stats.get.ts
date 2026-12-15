@@ -47,14 +47,9 @@ function parseWhitelist(raw: string): string[] {
 }
 
 async function fetchWithTimeout<T>(url: string, ms = 5000): Promise<T> {
-  const ctrl = new AbortController()
-  const t = setTimeout(() => ctrl.abort(), ms)
-  try {
-    return await $fetch<T>(url, { signal: ctrl.signal })
-  }
-  finally {
-    clearTimeout(t)
-  }
+  return await $fetch<T>(url, {
+    signal: AbortSignal.timeout(ms),
+  })
 }
 
 async function pMapLimit<T, R>(
@@ -72,7 +67,9 @@ async function pMapLimit<T, R>(
       ret[cur] = await fn(items[cur]!, cur)
     }
   }
-  const workers = Array.from({ length: Math.min(limit, items.length) }, () => worker())
+  const workers = Array.from({
+    length: Math.min(limit, items.length),
+  }, () => worker())
   await Promise.all(workers)
   return ret
 }
@@ -112,7 +109,9 @@ export default defineCachedEventHandler(async (event): Promise<NpmStatsPayload> 
       }
     }
     catch (e) {
-      console.warn(`[npm-stats] search failed q=${q}`, e instanceof Error ? e.message : e)
+      console.warn(`[npm-stats] search failed q=${q}`, e instanceof Error
+        ? e.message
+        : e)
     }
   }
 
@@ -137,7 +136,9 @@ export default defineCachedEventHandler(async (event): Promise<NpmStatsPayload> 
     throw createError({ statusCode: 502, statusMessage: 'Failed to load npm package list' })
   }
 
-  const packagesMeta = [...discovered.values()]
+  const packagesMeta = [
+    ...discovered.values(),
+  ]
 
   // 2) fetch downloads point for each package (week + month + total), concurrency 5
   const today = new Date().toISOString().slice(0, 10)
