@@ -196,7 +196,7 @@ useHead({
         </div>
         <!-- 目录只是版面右栏，不是独立的 complementary landmark：用 div，避免 aside 嵌在 main 里 -->
         <div v-if="tocLinks.length" class="hidden min-w-0 lg:col-span-4 lg:block">
-          <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pb-8">
+          <div class="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pb-8">
             <TableOfContents :links="tocLinks" />
           </div>
         </div>

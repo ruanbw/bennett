@@ -56,7 +56,7 @@ const localeMetas = computed(() => (head.value.meta ?? []) as HeadMeta[])
       </template>
     </Head>
     <Body>
-      <div class="flex min-h-screen flex-col bg-background">
+      <div class="flex min-h-dvh flex-col bg-background">
         <!-- 键盘用户第一个 Tab 即可跳过页眉与导航。
              始终 absolute：不参与流式布局，展开时不会把页面推下去 -->
         <a
