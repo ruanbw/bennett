@@ -226,6 +226,9 @@
     scrollbar-gutter: stable;
     /* 原生控件（复选框、滑杆、select 箭头底色）用品牌色，亮暗都走语义层 */
     accent-color: var(--brand);
+    /* 54px 吸顶页眉 + 1rem 呼吸位：锚点跳转后标题不躲在页眉下面。
+       目录 scrollspy 的 88px 阅读线与此独立，互不影响 */
+    scroll-padding-top: calc(54px + 1rem);
   }
 
   body {

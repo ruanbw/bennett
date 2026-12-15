@@ -1,6 +1,11 @@
 /* 页面切换过渡（与 nuxt.config.ts 中的 pageTransition 同名）。
    只动 opacity；偏好减少动效时整段不生效。 */
 @media (prefers-reduced-motion: no-preference) {
+  /* 锚点跳转平滑滚动；减少动效偏好时保持瞬时定位 */
+  html {
+    scroll-behavior: smooth;
+  }
+
   /* 只淡，不移位。mode=out-in，所以两页不会同时在文档流里互相推挤；
      滚动复位发生在 swap 那一帧（enter 的 opacity 还是 0），因此看不见。 */
   .page-enter-active {
