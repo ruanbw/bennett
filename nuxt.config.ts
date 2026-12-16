@@ -79,8 +79,18 @@ export default defineNuxtConfig({
     langDir: '../locales/',
     defaultLocale: 'zh',
     locales: [
-      { code: 'zh', language: 'zh-CN', name: 'Chinese (简体中文)', file: 'zh.json' },
-      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      {
+        code: 'zh',
+        language: 'zh-CN',
+        name: 'Chinese (简体中文)',
+        file: 'zh.json',
+      },
+      {
+        code: 'en',
+        language: 'en-US',
+        name: 'English',
+        file: 'en.json',
+      },
     ],
     detectBrowserLanguage: {
       useCookie: true,
@@ -150,7 +160,9 @@ export default defineNuxtConfig({
       // SAFETY: unhead 运行时接受函数式 titleTemplate（已在本仓库 SSR 验证）；
       // Nuxt 的配置类型只声明了 string，故断言，行为不变。
       titleTemplate: ((title?: string) =>
-        !title || title.includes('Bennett') ? (title ?? '') : `${title} · Bennett`) as unknown as string,
+        !title || title.includes('Bennett')
+          ? (title ?? '')
+          : `${title} · Bennett`) as unknown as string,
       htmlAttrs: {
         lang: 'zh-CN',
       },
@@ -158,6 +170,7 @@ export default defineNuxtConfig({
         { name: 'description', content: siteDescription },
         { name: 'keywords', content: 'Bennett,前端,Vue,Nuxt,SSR,性能优化,开源,前端工程化' },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
+        { name: 'google-site-verification', content: 'SSrc72HnVvvqPFhZhQGVfaTcb4JjJey3EqyxRqplIX4' },
         // 页面支持亮/暗两套配色：原生 UI 默认跟系统走，当前实际模式由 .dark 类的 color-scheme 决定
         { name: 'color-scheme', content: 'light dark' },
         // 浏览器界面色跟鞋纸走（亮/暗分开声明，移动端地址栏不再跳白）
@@ -187,7 +200,12 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/favicon.ico' },
-        { rel: 'alternate', type: 'application/rss+xml', title: `${siteName} RSS`, href: `${siteUrl}/rss.xml` },
+        {
+          rel: 'alternate',
+          type: 'application/rss+xml',
+          title: `${siteName} RSS`,
+          href: `${siteUrl}/rss.xml`,
+        },
         // 字体：只预加载首屏标题用的那一档，其余由 CSS 发现；同源，无需 preconnect
         {
           rel: 'preload',
@@ -225,7 +243,15 @@ export default defineNuxtConfig({
       // OgImage 模板（app/components/OgImage/Introduction.takumi.vue）读取的站点信息
       siteTitle: siteName,
       siteDescription,
-      siteKeywords: ['前端', 'Vue', 'Nuxt', 'SSR', '性能优化', '开源', '前端工程化'],
+      siteKeywords: [
+        '前端',
+        'Vue',
+        'Nuxt',
+        'SSR',
+        '性能优化',
+        '开源',
+        '前端工程化',
+      ],
       /** 站点绝对地址（去掉尾斜杠），页面 canonical / JSON-LD / RSS 统一读这里 */
       siteUrl: siteUrl.replace(/\/$/, ''),
     },
@@ -294,7 +320,11 @@ export default defineNuxtConfig({
     },
     oxc: {
       // 性能：生产环境移除 console/debugger
-      ...(isProd ? { drop: ['console', 'debugger'] } : {}),
+      ...(isProd
+        ? {
+            drop: ['console', 'debugger'],
+          }
+        : {}),
     } as any,
     // tailwindcss() 返回的插件类型在当前依赖组合下与 Vite 的类型不完全匹配（纯类型问题）。
     // 这里做类型断言以避免 TS/IDE 报错，不影响运行时行为。
