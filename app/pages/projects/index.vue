@@ -19,10 +19,10 @@ useHead({
   ],
 })
 
-/** 列表页只要名字、一句话与元数据，不取封面正文 */
+/** 列表页只要名字、一句话、封面与元数据，不取正文 */
 const { data: projects } = await useAsyncData('projects-list', () =>
   queryCollection('projects')
-    .select('title', 'description', 'tags', 'path', 'date')
+    .select('title', 'description', 'cover', 'tags', 'path', 'date')
     .order('date', 'DESC')
     .all())
 
@@ -31,14 +31,19 @@ type ProjectItem = NonNullable<typeof projects.value>[number]
 /** 标题统一是「名字 — 一句定位」，拆成两行：名字走标题字号，定位退成小字 */
 function splitTitle(title: string) {
   const [name, ...rest] = title.split(' — ')
-  return { name, subtitle: rest.join(' — ') }
+  return {
+    name,
+    subtitle: rest.join(' — '),
+  }
 }
 
 function yearOf(item: ProjectItem) {
   if (!item.date)
     return '—'
   const d = new Date(item.date as string | Date)
-  return Number.isNaN(d.getTime()) ? '—' : String(d.getUTCFullYear())
+  return Number.isNaN(d.getTime())
+    ? '—'
+    : String(d.getUTCFullYear())
 }
 
 const span = computed(() => {
@@ -49,7 +54,9 @@ const span = computed(() => {
     return ''
   const min = Math.min(...years)
   const max = Math.max(...years)
-  return min === max ? String(max) : `${min}—${max}`
+  return min === max
+    ? String(max)
+    : `${min}—${max}`
 })
 </script>
 
@@ -95,53 +102,67 @@ const span = computed(() => {
       {{ $t('pages.projects.empty') }}
     </p>
 
-    <!-- 双栏规格索引：一屏看完项目总数与每个项目的一句话介绍 -->
-    <ul v-else class="grid border-b border-foreground lg:grid-cols-2">
+    <!-- 单栏行式索引：封面缩略图在前，一屏看完项目总数与每个项目的一句话介绍 -->
+    <ul v-else class="border-b border-foreground">
       <li
         v-for="(project, i) in projects"
         :key="project.path"
-        class="group h-full border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-foreground hover:text-background lg:odd:border-r"
+        class="group border-b border-border transition-colors duration-150 last:border-b-0 hover:bg-foreground hover:text-background"
       >
         <NuxtLink
           :to="project.path"
-          class="grid h-full grid-cols-[22px_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 py-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none lg:odd:pr-9 lg:even:pl-9"
+          class="grid grid-cols-[20px_88px_minmax(0,1fr)_14px] items-start gap-x-3 gap-y-2 py-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset focus-visible:outline-none sm:grid-cols-[40px_152px_minmax(0,1fr)_56px_16px] sm:items-center sm:gap-x-6 sm:py-5 lg:grid-cols-[40px_192px_minmax(0,1fr)_56px_16px]"
         >
           <span
             class="font-mono text-[10px] leading-[1.9] tracking-[0.06em] text-faint tabular-nums transition-colors group-hover:text-background/60"
             aria-hidden="true"
           >{{ String(i + 1).padStart(2, '0') }}</span>
 
-          <span class="flex min-w-0 items-start gap-3">
-            <span class="min-w-0 flex-1">
-              <span class="block text-[19px] leading-[1.2] font-medium tracking-[-0.025em]">
-                {{ splitTitle(project.title).name }}
-              </span>
-              <span
-                v-if="splitTitle(project.title).subtitle"
-                class="mt-1 block truncate text-[12px] leading-snug text-muted-foreground transition-colors group-hover:text-background/70"
-              >
-                {{ splitTitle(project.title).subtitle }}
-              </span>
-            </span>
-            <Icon
-              name="carbon:arrow-up-right"
-              class="mt-1 size-3.5 shrink-0 text-faint transition-all duration-150 group-hover:text-background motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
-              aria-hidden="true"
+          <span class="block aspect-[16/9] overflow-hidden border border-border bg-muted transition-colors group-hover:border-background/30">
+            <NuxtImg
+              :src="project.cover"
+              :alt="`${splitTitle(project.title).name} 界面`"
+              width="480"
+              height="270"
+              sizes="88px sm:152px lg:192px"
+              quality="75"
+              format="webp"
+              fit="cover"
+              :modifiers="{ position: 'top' }"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02] motion-reduce:transition-none"
             />
           </span>
 
-          <p class="col-start-2 line-clamp-2 text-[13px] leading-[1.5] text-muted-foreground transition-colors group-hover:text-background/75">
-            {{ project.description }}
-          </p>
-
-          <span class="col-start-2 flex items-baseline justify-between gap-4 pt-0.5">
-            <span class="truncate font-mono text-[9px] tracking-[0.08em] text-faint uppercase transition-colors group-hover:text-background/60">
-              {{ (project.tags ?? []).slice(0, 3).join(' / ') }}
+          <span class="min-w-0">
+            <span class="block text-[17px] leading-[1.2] font-medium tracking-[-0.025em] sm:text-[21px]">
+              {{ splitTitle(project.title).name }}
             </span>
-            <span class="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground transition-colors group-hover:text-background/70">
-              {{ yearOf(project) }}
+            <span
+              v-if="splitTitle(project.title).subtitle"
+              class="mt-1 block truncate text-[12px] leading-snug text-muted-foreground transition-colors group-hover:text-background/70"
+            >
+              {{ splitTitle(project.title).subtitle }}
+            </span>
+            <p class="mt-1.5 line-clamp-2 max-w-[72ch] text-[13px] leading-[1.5] text-muted-foreground transition-colors group-hover:text-background/75 sm:mt-2">
+              {{ project.description }}
+            </p>
+            <span class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-[9px] tracking-[0.08em] text-faint uppercase transition-colors group-hover:text-background/60">
+              <span class="truncate">{{ (project.tags ?? []).slice(0, 3).join(' / ') }}</span>
+              <span class="tabular-nums sm:hidden">{{ yearOf(project) }}</span>
             </span>
           </span>
+
+          <span class="hidden text-right font-mono text-[10px] tabular-nums text-muted-foreground transition-colors group-hover:text-background/70 sm:block">
+            {{ yearOf(project) }}
+          </span>
+
+          <Icon
+            name="carbon:arrow-up-right"
+            class="size-3.5 justify-self-end text-faint transition-all duration-150 group-hover:text-background sm:size-4 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </NuxtLink>
       </li>
     </ul>
