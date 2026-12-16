@@ -1,4 +1,46 @@
 {
+  "home": {
+    "hero": {
+      "titleLine1": "Useful products,",
+      "titleLine2": "",
+      "titleAccent": "clear",
+      "titleLine2End": " essays.",
+      "summary": "I build across the whole stack — interface, backend and deployment: web, admin panels, mini programs, desktop apps, browser extensions and AI agents.",
+      "ctaWork": "View work",
+      "ctaBlogs": "Read essays",
+      "statsProjects": "projects",
+      "statsEssays": "essays",
+      "statsPackages": "npm packages"
+    },
+    "capabilities": {
+      "heading": "Capabilities",
+      "note": "",
+      "ai": {
+        "label": "AI Applications",
+        "note": "",
+        "items": "Agent platforms · multi-model routing & failover · tool-call approval · sandboxed execution · long-context governance · behavioral regression evals",
+        "stack": "PydanticAI / LiteLLM / MCP / SSE"
+      },
+      "frontend": {
+        "label": "Frontend & Multi-platform",
+        "note": "",
+        "items": "Web · admin dashboards · mini programs & H5 · iOS / macOS · desktop · browser extensions · local-first sync · i18n · SEO",
+        "stack": "TypeScript / Vue 3 / Nuxt 4 / React 19 / Vite / SwiftUI / Go·Wails / WXT"
+      },
+      "backend": {
+        "label": "Java Backend",
+        "note": "",
+        "items": "REST APIs · auth & RBAC · object storage · gateway auth · playback token signing · validation & API docs",
+        "stack": "Java 17/21 / Spring Boot / MyBatis-Plus / MySQL / Redis / Sa-Token"
+      },
+      "runtime": {
+        "label": "Runtime & Delivery",
+        "note": "",
+        "items": "Server-side development · containerized deployment · one shared data layer across clients",
+        "stack": "Python (FastAPI / SQLAlchemy) / Go / PostgreSQL / SQLite / Redis / S3 / Docker"
+      }
+    }
+  },
   "pages": {
     "title": {
       "top": "Home",

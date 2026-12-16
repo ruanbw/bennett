@@ -3,6 +3,8 @@ definePageMeta({
   title: 'pages.title.top',
 })
 
+const { t } = useI18n()
+
 useSeoMeta({
   title: 'Bennett - 前端工程化、Vue/Nuxt 实战与开源',
   description: 'Bennett 的个人网站，专注前端工程化与 Vue/Nuxt 实战，分享 SSR 服务端渲染、性能优化与开发者体验心得，记录开源项目与 NPM 工具库的实践经验。',
@@ -116,7 +118,10 @@ const refreshing = ref(false)
 async function refreshAll() {
   refreshing.value = true
   try {
-    await Promise.all([refreshStars(), refreshNpm()])
+    await Promise.all([
+      refreshStars(),
+      refreshNpm(),
+    ])
   }
   finally {
     refreshing.value = false
@@ -125,18 +130,28 @@ async function refreshAll() {
 
 /* ---------- 展示辅助 ---------- */
 
+/** 能力地图的四组内容：顺序固定，文案放在 locales 里（zh / en） */
+const capabilityKeys = ['ai', 'frontend', 'backend', 'runtime'] as const
+const capabilities = computed(() => capabilityKeys.map(key => ({
+  key,
+  label: t(`home.capabilities.${key}.label`),
+  note: t(`home.capabilities.${key}.note`),
+  items: t(`home.capabilities.${key}.items`),
+  stack: t(`home.capabilities.${key}.stack`),
+})))
+
 function fmtInt(n: number) {
   return new Intl.NumberFormat(undefined).format(n)
 }
 
 function fmtCompact(n: number) {
   return new Intl.NumberFormat(undefined, {
-    notation: n >= 10000 ? 'compact' : 'standard',
+    notation: n >= 10000
+      ? 'compact'
+      : 'standard',
     maximumFractionDigits: 1,
   }).format(n)
 }
-
-const topLanguages = computed(() => (ghProfile.value?.topLanguages ?? []).slice(0, 3).map(l => l.name).join(' · '))
 
 const statsUpdated = computed(() => {
   const raw = npmStats.value?.updatedAt || ghStars.value?.updatedAt
@@ -156,112 +171,88 @@ const figures = computed(() => {
     .map((project) => {
       const p = project!
       const name = p.title.split(' — ')[0]
-      const year = p.date ? new Date(p.date).getUTCFullYear() : ''
-      return { src: p.cover, name, year: Number.isNaN(year) ? '' : year, path: p.path }
+      const year = p.date
+        ? new Date(p.date).getUTCFullYear()
+        : ''
+      return {
+        src: p.cover,
+        name,
+        year: Number.isNaN(year)
+          ? ''
+          : year,
+        path: p.path,
+      }
     })
 })
 </script>
 
 <template>
   <PageContainer>
-    <!-- ══ 首屏：规格表头 ══ -->
-    <section class="grid grid-cols-6 gap-x-6 gap-y-10 border-b border-foreground pt-12 pb-12 sm:pt-16 lg:grid-cols-12">
-      <div class="col-span-6 flex flex-wrap gap-x-10 gap-y-5 lg:col-span-2 lg:flex-col lg:justify-between lg:gap-10">
-        <div class="flex flex-wrap gap-x-10 gap-y-5 lg:block">
-          <div>
-            <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Role
-            </p>
-            <p class="mt-1.5 text-[13px] leading-snug font-medium">
-              前端工程师<br>
-              <span class="text-muted-foreground">Frontend Engineer</span>
-            </p>
-          </div>
-          <div class="lg:mt-6">
-            <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Base
-            </p>
-            <p class="mt-1.5 text-[13px] font-medium">
-              中国 · 远程
-            </p>
-          </div>
-          <div class="lg:mt-6">
-            <p class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Stack
-            </p>
-            <p class="mt-1.5 text-[13px] leading-snug font-medium">
-              TypeScript / Vue / Nuxt<br>
-              <span class="text-muted-foreground">{{ topLanguages || 'SSR · Performance' }}</span>
-            </p>
-          </div>
-        </div>
-        <p class="hidden font-mono text-[9px] leading-[1.8] tracking-[0.08em] text-faint uppercase lg:block">
-          China / Remote<br>UTC+8
-        </p>
-      </div>
-
-      <div class="col-span-6 lg:col-span-7">
-        <p class="mb-6 flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
+    <!-- ══ 首屏：主叙事 + 能力地图 ══ -->
+    <section class="border-b border-foreground pt-10 pb-10 sm:pt-12 sm:pb-12">
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <p class="flex items-center gap-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
           <span class="h-0.5 w-5 bg-brand-bright" aria-hidden="true" />
           01 — Profile
         </p>
-        <h1 class="text-display">
-          造好用的产品，<br>写<span
-            class="underline decoration-brand-bright whitespace-nowrap"
-            style="text-decoration-thickness: 0.06em; text-underline-offset: 0.12em;"
-          >清楚</span>的博客。
-        </h1>
-        <p class="mt-7 max-w-[46ch] text-body leading-relaxed text-muted-foreground">
-          前端工程化、Vue / Nuxt SSR 与性能优化。做过视频点播平台、Telegram Bot 工具链和 AI 对话平台，也把踩过的坑写成了文章。
+        <p class="font-mono text-[10px] tracking-[0.08em] text-faint uppercase tabular-nums">
+          {{ String(projectTotal).padStart(2, '0') }} {{ t('home.hero.statsProjects') }}
+          <span aria-hidden="true">·</span>
+          {{ String(postTotal).padStart(2, '0') }} {{ t('home.hero.statsEssays') }}
+          <span aria-hidden="true">·</span>
+          {{ npmStats ? fmtInt(npmStats.totals.packageCount) : '—' }} {{ t('home.hero.statsPackages') }}
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <NuxtLink
-            to="/projects"
-            class="inline-flex items-center gap-2 bg-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-background uppercase transition-colors hover:bg-brand hover:text-background"
-          >
-            查看作品 <span aria-hidden="true">→</span>
-          </NuxtLink>
-          <NuxtLink
-            to="/blogs"
-            class="inline-flex items-center gap-2 border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
-          >
-            写点东西
-          </NuxtLink>
-        </div>
       </div>
 
-      <div class="col-span-6 lg:col-span-3 lg:self-end">
-        <dl class="border-t border-foreground">
-          <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5">
-            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Projects
+      <h1 class="mt-6 text-display">
+        {{ t('home.hero.titleLine1') }}<br>{{ t('home.hero.titleLine2') }}<span
+          class="underline decoration-brand-bright whitespace-nowrap"
+          style="text-decoration-thickness: 0.06em; text-underline-offset: 0.12em;"
+        >{{ t('home.hero.titleAccent') }}</span>{{ t('home.hero.titleLine2End') }}
+      </h1>
+
+      <p class="mt-7 max-w-[54ch] text-body leading-relaxed text-muted-foreground">
+        {{ t('home.hero.summary') }}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <NuxtLink
+          to="/projects"
+          class="inline-flex items-center gap-2 bg-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-background uppercase transition-colors hover:bg-brand hover:text-background"
+        >
+          {{ t('home.hero.ctaWork') }} <span aria-hidden="true">→</span>
+        </NuxtLink>
+        <NuxtLink
+          to="/blogs"
+          class="inline-flex items-center gap-2 border border-foreground px-4 py-2.5 font-mono text-[10px] tracking-[0.08em] text-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+        >
+          {{ t('home.hero.ctaBlogs') }}
+        </NuxtLink>
+      </div>
+
+      <div class="mt-10">
+        <SectionHeading
+          id="section-capabilities"
+          :title="t('home.capabilities.heading')"
+          :en="t('home.capabilities.note')"
+        />
+        <dl class="divide-y divide-border">
+          <div
+            v-for="cap in capabilities"
+            :key="cap.key"
+            class="grid gap-x-6 gap-y-2 py-4 sm:grid-cols-12 sm:py-5"
+          >
+            <dt class="sm:col-span-2">
+              <span class="text-[13px] leading-snug font-medium text-foreground">{{ cap.label }}</span>
+              <span v-if="cap.note" class="mt-1 block font-mono text-[9px] tracking-[0.1em] text-faint uppercase">{{ cap.note }}</span>
             </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
-              {{ String(projectTotal).padStart(2, '0') }} shipped
-            </dd>
-          </div>
-          <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5">
-            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Essays
-            </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
-              {{ String(postTotal).padStart(2, '0') }} published
-            </dd>
-          </div>
-          <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5">
-            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Packages
-            </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
-              {{ npmStats ? `${npmStats.totals.packageCount} on npm` : '—' }}
-            </dd>
-          </div>
-          <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5">
-            <dt class="font-mono text-[10px] tracking-[0.1em] text-faint uppercase">
-              Updated
-            </dt>
-            <dd class="text-[13px] font-medium tabular-nums">
-              {{ statsUpdated || '—' }}
+            <dd class="sm:col-span-10">
+              <p class="text-[13px] leading-relaxed text-muted-foreground">
+                {{ cap.items }}
+              </p>
+              <p class="mt-1.5 font-mono text-[10px] leading-relaxed tracking-[0.05em] text-faint uppercase">
+                {{ cap.stack }}
+              </p>
             </dd>
           </div>
         </dl>

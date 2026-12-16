@@ -1,4 +1,46 @@
 {
+  "home": {
+    "hero": {
+      "titleLine1": "造好用的产品，",
+      "titleLine2": "写",
+      "titleAccent": "清楚",
+      "titleLine2End": "的博客。",
+      "summary": "从界面到后端、部署都能独立完成：Web、后台、小程序、桌面端、浏览器扩展与 AI Agent 都有完整项目。",
+      "ctaWork": "查看作品",
+      "ctaBlogs": "写点东西",
+      "statsProjects": "个项目",
+      "statsEssays": "篇文章",
+      "statsPackages": "个 npm 包"
+    },
+    "capabilities": {
+      "heading": "我会什么",
+      "note": "Capabilities",
+      "ai": {
+        "label": "AI 应用",
+        "note": "AI Applications",
+        "items": "Agent 平台 · 多模型接入与容灾 · 工具调用与审批 · 沙箱隔离执行 · 长会话上下文治理 · 行为回归评测",
+        "stack": "PydanticAI / LiteLLM / MCP / SSE"
+      },
+      "frontend": {
+        "label": "前端与多端",
+        "note": "Frontend & Multi-platform",
+        "items": "Web · 后台系统 · 小程序与 H5 · iOS / macOS · 桌面端 · 浏览器扩展 · 本地优先同步 · i18n · SEO",
+        "stack": "TypeScript / Vue 3 / Nuxt 4 / React 19 / Vite / SwiftUI / Go·Wails / WXT"
+      },
+      "backend": {
+        "label": "Java 后端",
+        "note": "Java Backend",
+        "items": "REST 接口 · 鉴权与 RBAC · 对象存储 · 网关鉴权 · 播放凭证签发 · 参数校验与接口文档",
+        "stack": "Java 17/21 / Spring Boot / MyBatis-Plus / MySQL / Redis / Sa-Token"
+      },
+      "runtime": {
+        "label": "工程与运行时",
+        "note": "Runtime & Delivery",
+        "items": "服务端开发 · 容器化部署 · 多端共用同一数据层",
+        "stack": "Python（FastAPI / SQLAlchemy）/ Go / PostgreSQL / SQLite / Redis / S3 / Docker"
+      }
+    }
+  },
   "pages": {
     "title": {
       "top": "首页",
