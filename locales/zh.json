@@ -41,6 +41,20 @@
       }
     }
   },
+  "seo": {
+    "home": {
+      "title": "前端工程化、Vue / Nuxt SSR 与性能优化 {'|'} Bennett",
+      "description": "Bennett 的个人站：记录前端工程化、Vue / Nuxt SSR 与性能优化实战，以及 AI 应用、开源项目和多端交付的完整实践。"
+    },
+    "projects": {
+      "title": "项目作品：Vue / Nuxt、AI Agent 与全栈实战 {'|'} Bennett",
+      "description": "Bennett 的项目作品：Nuxt / Vue 独立站、AI Agent 平台、桌面端与浏览器扩展，覆盖前端、Java 后端与部署交付的完整实践。"
+    },
+    "blogs": {
+      "title": "博客：Vue / Nuxt、SSR 与性能优化实战 {'|'} Bennett",
+      "description": "Bennett 的博客：分享前端工程化、Vue / Nuxt SSR、性能优化与开发工具实战，记录项目里踩过的坑与解决方案。"
+    }
+  },
   "pages": {
     "title": {
       "top": "首页",

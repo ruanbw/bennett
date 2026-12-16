@@ -5,7 +5,7 @@ definePageMeta({
 
 const route = useRoute()
 const { t } = useI18n()
-const contentPath = route.path
+const contentPath = route.path.replace(/\/+$/, '') || '/'
 
 const { data: doc } = await useAsyncData(`project${contentPath}`, () => queryCollection('projects').path(contentPath).first())
 
@@ -18,9 +18,15 @@ if (!doc.value) {
 
 const SITE_URL = useSiteUrl()
 // canonical 必须是本站绝对地址；doc.url 是站外演示地址，仅保留为页面“访问项目”外链
-const canonicalUrl = `${SITE_URL}${route.path}`
-const coverImage = doc.value.cover.startsWith('http') ? doc.value.cover : `${SITE_URL}${doc.value.cover}`
-const publishedTime = doc.value.date ? new Date(doc.value.date).toISOString() : undefined
+const canonicalUrl = `${SITE_URL}${contentPath === '/'
+  ? '/'
+  : contentPath}`
+const coverImage = doc.value.cover.startsWith('http')
+  ? doc.value.cover
+  : `${SITE_URL}${doc.value.cover}`
+const publishedTime = doc.value.date
+  ? new Date(doc.value.date).toISOString()
+  : undefined
 
 // 相关项目：同集合按时间倒序取 3 个（排除当前）
 const { data: relatedProjects } = await useAsyncData(`project-related${contentPath}`, () =>
@@ -29,21 +35,27 @@ const related = computed(() => (relatedProjects.value ?? []).filter(p => p.path 
 
 const tocLinks = computed(() => doc.value?.body?.toc?.links ?? [])
 
-const year = computed(() => (doc.value?.date ? new Date(doc.value.date as string | Date).getUTCFullYear() : ''))
+const year = computed(() => (doc.value?.date
+  ? new Date(doc.value.date as string | Date).getUTCFullYear()
+  : ''))
 
 const titleParts = computed(() => {
   const [name, ...rest] = (doc.value?.title ?? '').split(' — ')
-  return { name, subtitle: rest.join(' — ') }
+  return {
+    name,
+    subtitle: rest.join(' — '),
+  }
 })
 
 useSeoMeta({
   title: doc.value.title,
   description: doc.value.description,
-  ogType: 'website',
+  ogType: 'article',
   ogTitle: doc.value.title,
   ogDescription: doc.value.description,
   ogImage: coverImage,
   ogUrl: canonicalUrl,
+  articlePublishedTime: publishedTime,
   author: 'Bennett',
   twitterCard: 'summary_large_image',
   twitterTitle: doc.value.title,
@@ -53,20 +65,25 @@ useSeoMeta({
 
 useHead({
   // 标题只由 useSeoMeta 提供，统一走全局 titleTemplate '%s · Bennett'，避免双后缀
-  link: [{ rel: 'canonical', href: canonicalUrl }],
+  link: [
+    { rel: 'canonical', href: canonicalUrl },
+  ],
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#work`,
         'name': doc.value.title,
         'description': doc.value.description,
         // url 可选：未公开上架的项目（如仅内部/审核中的 App）不编造外链，直接不渲染入口
-        'url': doc.value.url || undefined,
+        'url': doc.value.url || canonicalUrl,
         'image': coverImage,
         'datePublished': publishedTime,
-        'author': { '@type': 'Person', 'name': 'Bennett' },
+        'author': { '@type': 'Person', 'name': 'Bennett', 'url': `${SITE_URL}/` },
+        'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl },
+        'inLanguage': 'zh-CN',
       }),
     },
     {
@@ -75,9 +92,24 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': `${SITE_URL}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': '项目', 'item': `${SITE_URL}/projects` },
-          { '@type': 'ListItem', 'position': 3, 'name': doc.value.title, 'item': canonicalUrl },
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': '首页',
+            'item': `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': '项目',
+            'item': `${SITE_URL}/projects`,
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': doc.value.title,
+            'item': canonicalUrl,
+          },
         ],
       }),
     },

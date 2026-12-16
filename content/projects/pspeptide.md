@@ -2,12 +2,12 @@
 title: Pspeptide — 肽类跨境电商独立站
 description: 生化科研肽类（Peptide）跨境电商独立站。Nuxt 4 SSR + Element Plus/Headless UI 前台，Spring Boot 3.3.4 + Sa-Token 双体系后端，支持 5 语种（含阿语）、分销佣金分润、SKU 规格矩阵与快捷 Token 结算。
 url: https://pspeptide.com/
-cover: /projects/images/pspeptide-home.webp
-video: /projects/videos/pspeptide.mp4
+cover: /media/images/pspeptide-home.webp
+video: /media/videos/pspeptide.mp4
 images:
-  - /projects/images/pspeptide-coa.webp
-  - /projects/images/pspeptide-product.webp
-  - /projects/images/pspeptide-cart.webp
+  - /media/images/pspeptide-coa.webp
+  - /media/images/pspeptide-product.webp
+  - /media/images/pspeptide-cart.webp
 tags:
   - Nuxt 4
   - Spring Boot 3.3.4

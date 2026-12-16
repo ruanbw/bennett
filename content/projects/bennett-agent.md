@@ -2,13 +2,13 @@
 title: Bennett Agent — 自托管多租户 AI 对话平台
 description: PydanticAI + LiteLLM 装配的 Agent 主循环、FastAPI SSE 类型化事件流、OpenSandbox 按用户租约的隔离执行环境、客户端 IndexedDB 增量同步与上下文两级压缩。把「模型能跑代码」做成一个可核对、可回收、可运维的产品。
 url: https://github.com/ruanbw/bennett-agent
-cover: /projects/images/bennett-agent-cover.webp
-video: /projects/videos/bennett-agent.mp4
+cover: /media/images/bennett-agent-cover.webp
+video: /media/videos/bennett-agent.mp4
 images:
-  - /projects/images/bennett-agent-1.webp
-  - /projects/images/bennett-agent-2.webp
-  - /projects/images/bennett-agent-3.webp
-  - /projects/images/bennett-agent-4.webp
+  - /media/images/bennett-agent-1.webp
+  - /media/images/bennett-agent-2.webp
+  - /media/images/bennett-agent-3.webp
+  - /media/images/bennett-agent-4.webp
 tags:
   - Python
   - PydanticAI

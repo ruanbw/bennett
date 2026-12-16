@@ -2,12 +2,12 @@
 title: JobDesk — 三站求职工作台
 description: 浏览器扩展（WXT + React）与桌面端（Go + Wails）共用一份本地数据：BOSS 直聘 / 猎聘 / 智联的岗位入库、匹配评估、打招呼语与投递看板走同一条链路；聊天面板跑随包的 pi 运行时，用 MCP 工具直接改简历设计草稿。站点差异收在四份适配器里，离线写入走幂等 outbox。
 url: https://github.com/ruanbw/jobdesk
-cover: /projects/images/jobdesk-cover.webp
+cover: /media/images/jobdesk-cover.webp
 images:
-  - /projects/images/jobdesk-1.webp
-  - /projects/images/jobdesk-2.webp
-  - /projects/images/jobdesk-3.webp
-  - /projects/images/jobdesk-4.webp
+  - /media/images/jobdesk-1.webp
+  - /media/images/jobdesk-2.webp
+  - /media/images/jobdesk-3.webp
+  - /media/images/jobdesk-4.webp
 tags:
   - Browser Extension
   - WXT

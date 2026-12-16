@@ -2,13 +2,13 @@
 title: Bsklux — 在线视频点播平台
 description: 全球化在线视频点播（VOD）平台。短时签名防盗链、OpenResty 纯 Lua 动态改写 m3u8 与 cosocket 5秒热热控 CDN、FFmpeg 四档 ABR + AES-128 加密转码、双币池钱包与 5 分钟对账。
 url: https://bsklux.com/
-cover: /projects/images/bsklux-home.webp
-video: /projects/videos/bsklux.mp4
+cover: /media/images/bsklux-home.webp
+video: /media/videos/bsklux.mp4
 images:
-  - /projects/images/bsklux-1.webp
-  - /projects/images/bsklux-2.webp
-  - /projects/images/bsklux-3.webp
-  - /projects/images/bsklux-4.webp
+  - /media/images/bsklux-1.webp
+  - /media/images/bsklux-2.webp
+  - /media/images/bsklux-3.webp
+  - /media/images/bsklux-4.webp
 tags:
   - Spring Boot 3.2.5
   - Nuxt 4

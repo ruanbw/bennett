@@ -2,12 +2,12 @@
 title: Mosaic — 同一份 brief，多个模型并排跑
 description: 浏览器内的多模型网页生成工作台：一次提示词分发到多个模型并行生成，产物按静态页与 Vite 工程两态隔离预览，模型来自 models.dev 的 310 家平台目录（选平台即得协议与地址），用自己的密钥从浏览器直连、不经过任何中转。
 url: https://mosaic-model-studio-ruanbws-projects.vercel.app
-cover: /projects/images/mosaic-model-studio-cover.webp
+cover: /media/images/mosaic-model-studio-cover.webp
 images:
-  - /projects/images/mosaic-model-studio-1.webp
-  - /projects/images/mosaic-model-studio-2.webp
-  - /projects/images/mosaic-model-studio-3.webp
-  - /projects/images/mosaic-model-studio-4.webp
+  - /media/images/mosaic-model-studio-1.webp
+  - /media/images/mosaic-model-studio-2.webp
+  - /media/images/mosaic-model-studio-3.webp
+  - /media/images/mosaic-model-studio-4.webp
 tags:
   - React 19
   - TypeScript

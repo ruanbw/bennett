@@ -1,6 +1,6 @@
 ---
 title: 浏览器 DevTools 开启检测
-description: 浏览器控制台检测技术深度解析
+description: 浏览器 DevTools 开启检测：对比 console.table 与 console.log 的性能差异，拆解几种主流检测方法的原理，并附可直接运行的示例代码。
 date: 2026-04-21
 ---
 

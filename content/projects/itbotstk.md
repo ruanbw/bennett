@@ -2,12 +2,12 @@
 title: Itbotstk — SHEIN 风格跨境电商
 description: SHEIN 视觉复刻的普通商品零售跨境电商。Nuxt 4 SSR 双端组件独立壳层分流、静态复刻数据离线兜底防白屏、useCheckoutIdempotency 幂等结算、自研 @session/sdk 会话控制与 URL 状态驱动。
 url: https://itbotstk.com/
-cover: /projects/images/itbotstk-home.webp
-video: /projects/videos/itbotstk.mp4
+cover: /media/images/itbotstk-home.webp
+video: /media/videos/itbotstk.mp4
 images:
-  - /projects/images/itbotstk-list.webp
-  - /projects/images/itbotstk-category.webp
-  - /projects/images/itbotstk-product.webp
+  - /media/images/itbotstk-list.webp
+  - /media/images/itbotstk-category.webp
+  - /media/images/itbotstk-product.webp
 tags:
   - Nuxt 4
   - Vue 3

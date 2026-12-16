@@ -3,19 +3,24 @@ definePageMeta({
   title: 'pages.title.projects',
 })
 
+const { t } = useI18n()
+const siteUrl = useSiteUrl()
+const canonicalUrl = `${siteUrl}/projects`
+
 useSeoMeta({
-  title: '项目 | Bennett',
-  description: 'Bennett 的开源项目列表，汇总基于 Vue/Nuxt 的实战项目、前端工程化工具与 NPM 包，展示 SSR、性能优化与开发者体验方面的实践成果。',
+  title: () => t('seo.projects.title'),
+  description: () => t('seo.projects.description'),
   ogType: 'website',
-  ogTitle: '项目 | Bennett',
-  ogDescription: 'Bennett 的开源项目列表，汇总基于 Vue/Nuxt 的实战项目、前端工程化工具与 NPM 包，展示 SSR、性能优化与开发者体验方面的实践成果。',
-  twitterTitle: '项目 | Bennett',
-  twitterDescription: '项目 | Bennett',
+  ogTitle: () => t('seo.projects.title'),
+  ogDescription: () => t('seo.projects.description'),
+  ogUrl: canonicalUrl,
+  twitterTitle: () => t('seo.projects.title'),
+  twitterDescription: () => t('seo.projects.description'),
 })
 
 useHead({
   link: [
-    { rel: 'canonical', href: `${useSiteUrl()}/projects` },
+    { rel: 'canonical', href: canonicalUrl },
   ],
 })
 

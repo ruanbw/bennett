@@ -2,12 +2,12 @@
 title: Vista — 360° 全景漫游内容工作台
 description: 一张等距柱状全景图进来，一条可拖动的漫游链接出去。Supabase Auth + Storage 签名直传（单张 ≤100 MB、单项目 ≤50 场景、每批 ≤8）、客户端按长边 4096 重编码 WebP、three.js 手写全景查看器（拖动 / 双指缩放 / 自动环视 / 全屏）、幂等分享令牌与中英双语路由。
 url: https://vr-preview.vercel.app/
-cover: /projects/images/vr-preview-cover.webp
+cover: /media/images/vr-preview-cover.webp
 images:
-  - /projects/images/vr-preview-1.webp
-  - /projects/images/vr-preview-2.webp
-  - /projects/images/vr-preview-3.webp
-  - /projects/images/vr-preview-4.webp
+  - /media/images/vr-preview-1.webp
+  - /media/images/vr-preview-2.webp
+  - /media/images/vr-preview-3.webp
+  - /media/images/vr-preview-4.webp
 tags:
   - Nuxt 4
   - Vue 3

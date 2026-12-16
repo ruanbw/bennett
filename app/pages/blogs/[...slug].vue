@@ -7,7 +7,7 @@ definePageMeta({
 
 const route = useRoute()
 const { t } = useI18n()
-const contentPath = route.path
+const contentPath = route.path.replace(/\/+$/, '') || '/'
 
 const { data: doc } = await useAsyncData(`blog${contentPath}`, () => queryCollection('blog').path(contentPath).first())
 
@@ -19,14 +19,20 @@ if (!doc.value) {
 }
 
 const SITE_URL = useSiteUrl()
-const canonicalUrl = `${SITE_URL}${route.path}`
+const canonicalUrl = `${SITE_URL}${contentPath === '/'
+  ? '/'
+  : contentPath}`
 // blog 集合目前无封面字段：有则用绝对地址，否则回退站内默认分享图。
 // 原来回退到 avatar.jpg——一张 460×460 头像被塞进 1.91:1 的分享卡，会被平台裁成一条。
 const docCover = (doc.value as { cover?: unknown }).cover
 const ogImage = typeof docCover === 'string' && docCover.length > 0
-  ? (docCover.startsWith('http') ? docCover : `${SITE_URL}${docCover}`)
+  ? (docCover.startsWith('http')
+      ? docCover
+      : `${SITE_URL}${docCover}`)
   : `${SITE_URL}/og-image.png`
-const publishedTime = doc.value.date ? new Date(doc.value.date).toISOString() : undefined
+const publishedTime = doc.value.date
+  ? new Date(doc.value.date).toISOString()
+  : undefined
 
 // 相关阅读：同集合按时间倒序取 3 篇（排除当前）
 const { data: relatedPosts } = await useAsyncData(`blog-related${contentPath}`, () =>
@@ -56,17 +62,25 @@ useSeoMeta({
 
 useHead({
   // 标题只由 useSeoMeta 提供，统一走全局 titleTemplate '%s · Bennett'，避免双后缀
-  link: [{ rel: 'canonical', href: canonicalUrl }],
+  link: [
+    { rel: 'canonical', href: canonicalUrl },
+  ],
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
+        '@id': `${canonicalUrl}#article`,
         'headline': doc.value.title,
         'description': doc.value.description,
+        'image': ogImage,
         'datePublished': publishedTime,
-        'author': { '@type': 'Person', 'name': 'Bennett' },
+        'author': { '@type': 'Person', 'name': 'Bennett', 'url': `${SITE_URL}/` },
+        'publisher': { '@type': 'Person', 'name': 'Bennett', 'url': `${SITE_URL}/` },
+        'url': canonicalUrl,
+        'mainEntityOfPage': { '@type': 'WebPage', '@id': canonicalUrl },
+        'inLanguage': 'zh-CN',
       }),
     },
     {
@@ -75,9 +89,24 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': '首页', 'item': `${SITE_URL}/` },
-          { '@type': 'ListItem', 'position': 2, 'name': '博客', 'item': `${SITE_URL}/blogs` },
-          { '@type': 'ListItem', 'position': 3, 'name': doc.value.title, 'item': canonicalUrl },
+          {
+            '@type': 'ListItem',
+            'position': 1,
+            'name': '首页',
+            'item': `${SITE_URL}/`,
+          },
+          {
+            '@type': 'ListItem',
+            'position': 2,
+            'name': '博客',
+            'item': `${SITE_URL}/blogs`,
+          },
+          {
+            '@type': 'ListItem',
+            'position': 3,
+            'name': doc.value.title,
+            'item': canonicalUrl,
+          },
         ],
       }),
     },

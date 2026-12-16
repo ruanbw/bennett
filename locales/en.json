@@ -41,6 +41,20 @@
       }
     }
   },
+  "seo": {
+    "home": {
+      "title": "Frontend engineering, Vue / Nuxt SSR and performance {'|'} Bennett",
+      "description": "Bennett's site: notes on frontend engineering, Vue / Nuxt SSR and performance optimization, plus AI applications, open-source projects and multi-platform delivery."
+    },
+    "projects": {
+      "title": "Projects: Vue / Nuxt, AI agents and full-stack work {'|'} Bennett",
+      "description": "Selected projects by Bennett: Nuxt / Vue sites, AI agent platforms, desktop apps and browser extensions — from interface to Java backend and deployment."
+    },
+    "blogs": {
+      "title": "Essays: Vue / Nuxt, SSR and performance {'|'} Bennett",
+      "description": "Bennett's essays on frontend engineering, Vue / Nuxt SSR, performance optimization and developer tooling, with lessons from real projects."
+    }
+  },
   "pages": {
     "title": {
       "top": "Home",

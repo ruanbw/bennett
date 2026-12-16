@@ -1,11 +1,11 @@
 ---
 title: DefaultAppManager — macOS 默认应用与文件扩展名配置管理器
 description: 原生 SwiftUI 打造的 macOS 系统级默认应用与文件类型关联管理器。深度封装 LaunchServices 底层 API，内置 150+ 扩展名目录与 UTI 智能解析，支持 Editor/Viewer 角色细分、URL 协议定制与批量预设配置。
-cover: /projects/images/default-app-manager-cover.webp
-video: /projects/videos/default-app-manager.mp4
+cover: /media/images/default-app-manager-cover.webp
+video: /media/videos/default-app-manager.mp4
 images:
-  - /projects/images/default-app-manager-1.webp
-  - /projects/images/default-app-manager-2.webp
+  - /media/images/default-app-manager-1.webp
+  - /media/images/default-app-manager-2.webp
 tags:
   - macOS
   - SwiftUI

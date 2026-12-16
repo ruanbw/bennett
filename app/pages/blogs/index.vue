@@ -5,19 +5,24 @@ definePageMeta({
   title: 'pages.title.blog',
 })
 
+const { t } = useI18n()
+const siteUrl = useSiteUrl()
+const canonicalUrl = `${siteUrl}/blogs`
+
 useSeoMeta({
-  title: '博客 | Bennett',
-  description: 'Bennett 的博客列表，分享前端工程化、Vue/Nuxt 实战、SSR 与性能优化心得，记录开源项目与开发体验的思考。',
+  title: () => t('seo.blogs.title'),
+  description: () => t('seo.blogs.description'),
   ogType: 'website',
-  ogTitle: '博客 | Bennett',
-  ogDescription: 'Bennett 的博客列表，分享前端工程化、Vue/Nuxt 实战、SSR 与性能优化心得，记录开源项目与开发体验的思考。',
-  twitterTitle: '博客 | Bennett',
-  twitterDescription: '博客 | Bennett',
+  ogTitle: () => t('seo.blogs.title'),
+  ogDescription: () => t('seo.blogs.description'),
+  ogUrl: canonicalUrl,
+  twitterTitle: () => t('seo.blogs.title'),
+  twitterDescription: () => t('seo.blogs.description'),
 })
 
 useHead({
   link: [
-    { rel: 'canonical', href: `${useSiteUrl()}/blogs` },
+    { rel: 'canonical', href: canonicalUrl },
   ],
 })
 
@@ -38,12 +43,16 @@ const postsByYear = computed(() => {
     else
       map.set(y, [post])
   }
-  return [...map.entries()].sort((a, b) => b[0] - a[0])
+  return [
+    ...map.entries(),
+  ].sort((a, b) => b[0] - a[0])
 })
 
 const latest = computed(() => {
   const first = posts.value?.[0]
-  return first ? formatDate(first.date as string | Date) : ''
+  return first
+    ? formatDate(first.date as string | Date)
+    : ''
 })
 </script>
 

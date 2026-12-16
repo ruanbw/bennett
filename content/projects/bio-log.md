@@ -1,12 +1,12 @@
 ---
 title: Bio Log — 肽类个人记录本 iOS App
 description: local-first 的 SwiftUI 肽类记录 App。SwiftData 端侧存储 + StoreKit 2 双轨会员、U-100 针筒刻度化计算器、AI 归纳助手（Node.js/Vercel 代理），SSL 证书固定 + Keychain 零遥测，10 个 XCTest 套件与 xcconfig 构建期环境校验。
-cover: /projects/images/bio-log-cover.webp
-video: /projects/videos/bio-log.mp4
+cover: /media/images/bio-log-cover.webp
+video: /media/videos/bio-log.mp4
 images:
-  - /projects/images/bio-log-1.webp
-  - /projects/images/bio-log-2.webp
-  - /projects/images/bio-log-3.webp
+  - /media/images/bio-log-1.webp
+  - /media/images/bio-log-2.webp
+  - /media/images/bio-log-3.webp
 tags:
   - SwiftUI
   - SwiftData

@@ -4,18 +4,18 @@ definePageMeta({
 })
 
 const { t } = useI18n()
+const siteUrl = useSiteUrl()
 
 useSeoMeta({
-  title: 'Bennett - 前端工程化、Vue/Nuxt 实战与开源',
-  description: 'Bennett 的个人网站，专注前端工程化与 Vue/Nuxt 实战，分享 SSR 服务端渲染、性能优化与开发者体验心得，记录开源项目与 NPM 工具库的实践经验。',
+  title: () => t('seo.home.title'),
+  description: () => t('seo.home.description'),
   ogType: 'website',
-  ogTitle: 'Bennett - 前端工程化、Vue/Nuxt 实战与开源',
-  ogDescription: 'Bennett 的个人网站，专注前端工程化与 Vue/Nuxt 实战，分享 SSR 服务端渲染、性能优化与开发者体验心得，记录开源项目与 NPM 工具库的实践经验。',
-  twitterTitle: 'Bennett - 前端工程化、Vue/Nuxt 实战与开源',
-  twitterDescription: 'Bennett 的个人网站，专注前端工程化与 Vue/Nuxt 实战，分享 SSR 服务端渲染、性能优化与开发者体验心得，记录开源项目与 NPM 工具库的实践经验。',
+  ogTitle: () => t('seo.home.title'),
+  ogDescription: () => t('seo.home.description'),
+  ogUrl: `${siteUrl}/`,
+  twitterTitle: () => t('seo.home.title'),
+  twitterDescription: () => t('seo.home.description'),
 })
-
-const siteUrl = useSiteUrl()
 
 useHead({
   link: [
@@ -27,8 +27,11 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
         'name': 'Bennett',
         'url': `${siteUrl}/`,
+        'description': t('seo.home.description'),
+        'inLanguage': 'zh-CN',
       }),
     },
     {
@@ -36,9 +39,22 @@ useHead({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Person',
+        '@id': `${siteUrl}/#person`,
         'name': 'Bennett',
         'url': `${siteUrl}/`,
+        'image': `${siteUrl}/avatar.jpg`,
         'jobTitle': '前端工程师',
+        'knowsAbout': [
+          '前端工程化',
+          'Vue',
+          'Nuxt',
+          'TypeScript',
+          'SSR',
+          '性能优化',
+          'AI Agent',
+          'Java',
+          'Spring Boot',
+        ],
         'sameAs': [
           'https://github.com/ruanbw',
           'https://www.npmjs.com/~ruanbw',
